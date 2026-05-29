@@ -119,7 +119,7 @@ export default function Footer() {
         {/* Bottom Section: Socials & Copyright */}
         <div className="flex flex-col sm:flex-row items-center justify-between pt-8 gap-4">
           <p className="text-xs text-[#EAF7EF]/50">
-            &copy; {currentYear} EcoTrack Ltd. All rights reserved. Built for transparent global reforestation.
+            &copy; {currentYear} EnviroonLtd. All rights reserved. Built for transparent global reforestation.
           </p>
           
           {/* Social Links */}
