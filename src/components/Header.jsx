@@ -43,7 +43,7 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            {["Home", "Solutions", "Technology", "Impact", "Contact"].map((item) => (
+            {["Home", "Our Project", "Technology", "Impact", "Contact"].map((item) => (
               <a
                 key={item}
                 href={`#${item.toLowerCase()}`}

@@ -23,7 +23,7 @@ export default function Footer() {
                 <Leaf className="w-5 h-5 text-white" />
               </div>
               <span className="text-xl font-bold text-white tracking-tight">
-                Eco<span className="text-[#1F7A4D]">Track</span>
+                Envir<span className="text-[#1F7A4D]">oon</span>
               </span>
             </div>
             
