@@ -1,39 +1,98 @@
 "use client";
 
 import React, { useState } from "react";
-import { VscAccount } from "react-icons/vsc";
 import { 
-  Mail, Phone, MapPin, Send, HelpCircle, 
-  Twitter, Instagram, Linkedin,
+  Mail, Phone, MapPin, Send, HelpCircle,
   MessageSquare, TreePine, CheckCircle2 
 } from "lucide-react";
-import { FaGithub, FaInstagram, FaLinkedin   } from "react-icons/fa";
+import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
+
+const initialFormState = {
+  name: "",
+  email: "",
+  subject: "General Inquiry",
+  message: "",
+};
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function validateContactForm(values) {
+  const errors = {};
+
+  if (!values.name.trim()) {
+    errors.name = "Please enter your name.";
+  } else if (values.name.trim().length < 2) {
+    errors.name = "Name must be at least 2 characters.";
+  }
+
+  if (!values.email.trim()) {
+    errors.email = "Please enter your email address.";
+  } else if (!emailPattern.test(values.email.trim())) {
+    errors.email = "Please enter a valid email address.";
+  }
+
+  if (!values.subject.trim()) {
+    errors.subject = "Please choose a contact category.";
+  }
+
+  if (values.message.trim().length > 2000) {
+    errors.message = "Message must be 2,000 characters or fewer.";
+  }
+
+  return errors;
+}
+
 export default function ContactUsPage() {
-  const [formState, setFormState] = useState({
-    name: "",
-    email: "",
-    subject: "General Inquiry",
-    message: "",
-  });
+  const [formState, setFormState] = useState(initialFormState);
+  const [errors, setErrors] = useState({});
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    const nextErrors = validateContactForm(formState);
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+
     setIsSubmitting(true);
-    
-    // Simulate API Network Request delay cycle
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setErrors({});
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formState),
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        setErrors(result.errors || { form: "Something went wrong. Please try again." });
+        return;
+      }
+
       setIsSubmitted(true);
-      setFormState({ name: "", email: "", subject: "General Inquiry", message: "" });
-    }, 1800);
+      setFormState(initialFormState);
+    } catch {
+      setErrors({
+        form: "Your message could not be sent. Please check your connection and try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormState((prev) => ({ ...prev, [name]: value }));
+    setErrors((prev) => {
+      if (!prev[name]) return prev;
+      const { [name]: _removed, ...rest } = prev;
+      return rest;
+    });
   };
 
   return (
@@ -164,18 +223,24 @@ export default function ContactUsPage() {
               
               {/* Success Screen Mask View State Overlay */}
               {isSubmitted ? (
-                <div className="text-center py-12 px-4 space-y-4 animate-fade-in">
-                  <div className="w-16 h-16 bg-[#EAF7EF] text-[var(--color-primary-green)] rounded-full flex items-center justify-center mx-auto border border-[var(--color-primary-green)]/20 shadow-md">
-                    <CheckCircle2 className="w-8 h-8" />
+                <div className="text-center py-12 px-4 space-y-5 animate-fade-in">
+                  <div className="relative w-20 h-20 mx-auto">
+                    <div className="absolute inset-0 rounded-full bg-[#1F7A4D]/20 animate-ping" />
+                    <div className="relative w-20 h-20 bg-[#EAF7EF] text-[var(--color-primary-green)] rounded-full flex items-center justify-center border border-[var(--color-primary-green)]/20 shadow-xl shadow-[#1F7A4D]/10">
+                      <CheckCircle2 className="w-8 h-8" />
+                    </div>
                   </div>
-                  <div className="space-y-1.5">
-                    <h3 className="text-xl font-black text-stone-900 tracking-tight">Transmission Secured</h3>
+                  <div className="space-y-2">
+                    <h3 className="text-2xl font-black text-stone-900 tracking-tight">Message Planted Successfully</h3>
                     <p className="text-xs text-stone-500 max-w-sm mx-auto leading-relaxed">
-                      Your packet has successfully hit our verification pipes. A green specialist will route a contextual follow-up to your terminal inside a 12-hour window.
+                      Your note is on its way to Enviroon. We also sent a copy to your inbox so you have the full trail.
                     </p>
                   </div>
                   <button
-                    onClick={() => setIsSubmitted(false)}
+                    onClick={() => {
+                      setIsSubmitted(false);
+                      setErrors({});
+                    }}
                     className="text-xs font-black text-[var(--color-primary-green)] bg-[var(--color-mint-bg)] border border-[var(--color-primary-green)]/20 px-4 py-2 rounded-xl hover:bg-[var(--color-primary-green)] hover:text-white transition-all uppercase tracking-wide"
                   >
                     Send Another Transmission
@@ -183,7 +248,13 @@ export default function ContactUsPage() {
                 </div>
               ) : (
                 /* Primary Active Reactive Interactive Contact HTML Form Element */
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+                  {errors.form ? (
+                    <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-bold text-red-700">
+                      {errors.form}
+                    </div>
+                  ) : null}
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* User Full Name Input Field Row */}
                     <div className="space-y-1">
@@ -196,8 +267,15 @@ export default function ContactUsPage() {
                         value={formState.name}
                         onChange={handleInputChange}
                         placeholder="e.g., Alex Mercer"
-                        className="w-full bg-stone-50 border border-[var(--color-border-soft)] rounded-xl px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#1F7A4D] focus:bg-white text-stone-800 transition-colors shadow-inner"
+                        aria-invalid={Boolean(errors.name)}
+                        aria-describedby={errors.name ? "name-error" : undefined}
+                        className={`w-full bg-stone-50 border rounded-xl px-4 py-3 text-xs font-medium focus:outline-none focus:bg-white text-stone-800 transition-colors shadow-inner ${
+                          errors.name ? "border-red-300 focus:border-red-500" : "border-[var(--color-border-soft)] focus:border-[#1F7A4D]"
+                        }`}
                       />
+                      {errors.name ? (
+                        <p id="name-error" className="text-[11px] font-bold text-red-600">{errors.name}</p>
+                      ) : null}
                     </div>
 
                     {/* Return Destination Identity Electronic Address Mailbox */}
@@ -211,8 +289,15 @@ export default function ContactUsPage() {
                         value={formState.email}
                         onChange={handleInputChange}
                         placeholder="e.g., alex@domain.com"
-                        className="w-full bg-stone-50 border border-[var(--color-border-soft)] rounded-xl px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#1F7A4D] focus:bg-white text-stone-800 transition-colors shadow-inner"
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? "email-error" : undefined}
+                        className={`w-full bg-stone-50 border rounded-xl px-4 py-3 text-xs font-medium focus:outline-none focus:bg-white text-stone-800 transition-colors shadow-inner ${
+                          errors.email ? "border-red-300 focus:border-red-500" : "border-[var(--color-border-soft)] focus:border-[#1F7A4D]"
+                        }`}
                       />
+                      {errors.email ? (
+                        <p id="email-error" className="text-[11px] font-bold text-red-600">{errors.email}</p>
+                      ) : null}
                     </div>
                   </div>
 
@@ -222,30 +307,45 @@ export default function ContactUsPage() {
                     <select
                       id="subject"
                       name="subject"
+                      required
                       value={formState.subject}
                       onChange={handleInputChange}
-                      className="w-full bg-stone-50 border border-[var(--color-border-soft)] rounded-xl px-4 py-3 text-xs font-bold focus:outline-none focus:border-[#1F7A4D] focus:bg-white text-stone-800 transition-colors shadow-inner cursor-pointer"
+                      aria-invalid={Boolean(errors.subject)}
+                      aria-describedby={errors.subject ? "subject-error" : undefined}
+                      className={`w-full bg-stone-50 border rounded-xl px-4 py-3 text-xs font-bold focus:outline-none focus:bg-white text-stone-800 transition-colors shadow-inner cursor-pointer ${
+                        errors.subject ? "border-red-300 focus:border-red-500" : "border-[var(--color-border-soft)] focus:border-[#1F7A4D]"
+                      }`}
                     >
                       <option value="General Inquiry">General Platforms Inquiry</option>
                       <option value="Affiliate Partnership">Affiliate Merchant Onboarding</option>
                       <option value="Reforestation Audit">Reforestation Audit Ledger Sync</option>
                       <option value="Bug Report">Technical System Interface Exploit/Bug</option>
                     </select>
+                    {errors.subject ? (
+                      <p id="subject-error" className="text-[11px] font-bold text-red-600">{errors.subject}</p>
+                    ) : null}
                   </div>
 
                   {/* High Density Narrative Package Core Message Box */}
                   <div className="space-y-1">
-                    <label htmlFor="message" className="text-[11px] font-black text-stone-500 uppercase tracking-wide block">Core Message Payload</label>
+                    <label htmlFor="message" className="text-[11px] font-black text-stone-500 uppercase tracking-wide block">Core Message Payload <span className="text-stone-400">(Optional)</span></label>
                     <textarea
                       id="message"
                       name="message"
-                      required
                       rows={5}
                       value={formState.message}
                       onChange={handleInputChange}
                       placeholder="Outline the operational details of your inquiry request here..."
-                      className="w-full bg-stone-50 border border-[var(--color-border-soft)] rounded-xl px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#1F7A4D] focus:bg-white text-stone-800 transition-colors shadow-inner resize-none leading-relaxed"
+                      maxLength={2000}
+                      aria-invalid={Boolean(errors.message)}
+                      aria-describedby={errors.message ? "message-error" : undefined}
+                      className={`w-full bg-stone-50 border rounded-xl px-4 py-3 text-xs font-medium focus:outline-none focus:bg-white text-stone-800 transition-colors shadow-inner resize-none leading-relaxed ${
+                        errors.message ? "border-red-300 focus:border-red-500" : "border-[var(--color-border-soft)] focus:border-[#1F7A4D]"
+                      }`}
                     />
+                    {errors.message ? (
+                      <p id="message-error" className="text-[11px] font-bold text-red-600">{errors.message}</p>
+                    ) : null}
                   </div>
 
                   {/* Unified Dynamic Form Submission Action Switcher Button */}
@@ -255,7 +355,10 @@ export default function ContactUsPage() {
                     className="w-full bg-[#1F7A4D] hover:bg-[#0B3D2E] disabled:bg-stone-300 disabled:cursor-not-allowed text-white text-xs font-black tracking-wider uppercase py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center space-x-2 group relative overflow-hidden"
                   >
                     {isSubmitting ? (
-                      <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      <>
+                        <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                        <span>Sending Message</span>
+                      </>
                     ) : (
                       <>
                         <span>Transmit Message Payload</span>
