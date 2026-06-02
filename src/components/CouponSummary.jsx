@@ -54,12 +54,12 @@ export default function CouponSummary({ storeName }) {
         {summaries.map((item, index) => (
           <div 
             key={index}
-            className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 px-6 sm:px-8 py-5 items-center hover:bg-[var(--color-mint-bg)]/10 transition-colors group cursor-pointer"
+            className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 px-3  py-2 items-center hover:bg-[var(--color-mint-bg)]/10 transition-colors group cursor-pointer"
           >
             
             {/* Column 1: Custom Styled Badges */}
-            <div className="col-span-1 md:col-span-3 flex items-center">
-              <span className={`inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-black tracking-tight shadow-sm min-w-[90px] text-center text-[var(--color-white)] transition-transform group-hover:scale-105 duration-200 ${
+            <div className="col-span-1 md:col-span-2 flex items-center">
+              <span className={`inline-flex items-center justify-center px-2 py-1 rounded text-[.75rem] font-bold tracking-tight shadow-sm min-w-[90px] text-center text-[var(--color-white)] transition-transform group-hover:scale-105 duration-200 ${
                 item.type === "Exclusive" 
                   ? "bg-[var(--color-deep-green)] border border-[var(--color-primary-green)]/20" 
                   : item.badge === "30% Off" || item.badge === "20% Off"
@@ -77,7 +77,7 @@ export default function CouponSummary({ storeName }) {
 
             {/* Column 2: Coupon Title Description */}
             <div className="col-span-1 md:col-span-7">
-              <h3 className="text-sm sm:text-base font-bold text-[var(--color-dark-text)] group-hover:text-[var(--color-primary-green)] transition-colors leading-snug">
+              <h3 className="text-[.8rem] font-bold text-[var(--color-dark-text)] group-hover:text-[var(--color-primary-green)] transition-colors leading-snug">
                 {item.title}
               </h3>
             </div>
@@ -87,7 +87,7 @@ export default function CouponSummary({ storeName }) {
               <span className="md:hidden text-xs font-bold text-[var(--color-gray-text)]">Guaranteed Action:</span>
               <div className="inline-flex items-center space-x-1 text-xs font-extrabold text-[var(--color-primary-green)] bg-[var(--color-mint-bg)] group-hover:bg-[var(--color-primary-green)] group-hover:text-[var(--color-white)] px-3 py-2 rounded-xl border border-[var(--color-primary-green)]/10 transition-all">
                 <TreePine className="w-3.5 h-3.5" />
-                <span className="font-mono">+10 Trees</span>
+                <span className="font-mono whitespace-nowrap">+10 Trees</span>
                 <ArrowUpRight className="w-3 h-3 opacity-60" />
               </div>
             </div>

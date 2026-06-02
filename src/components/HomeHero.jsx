@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { ArrowRight, MapPin, TreePine, Globe, ShieldCheck, TrendingUp } from "lucide-react";
 
 export default function HomeHero() {
@@ -39,7 +40,9 @@ export default function HomeHero() {
                 <span>Start Planting</span>
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </button>
-              <button className="w-full sm:w-auto bg-white hover:bg-[#EAF7EF] text-[#0B3D2E] border border-[#1F7A4D]/20 px-8 py-4 rounded-full font-bold text-base shadow-sm transition-all duration-200">
+              <button 
+               
+                className="w-full sm:w-auto bg-white hover:bg-[#EAF7EF] text-[#0B3D2E] border border-[#1F7A4D]/20 px-8 py-4 rounded-full font-bold text-base shadow-sm transition-all duration-200">
                 Explore Platform
               </button>
             </div>

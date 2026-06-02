@@ -24,7 +24,7 @@ export default function RootLayout({ children }) {
       className="scroll-smooth">
     
      
-      <body className={`${montserrat.variable} font-montserrat antialiased `}>
+      <body className={`${montserrat.variable} font-montserrat antialiased selection:bg-[#1F7A4D] selection:text-white`}>
         <Header/>
           {children}
         <Footer/>

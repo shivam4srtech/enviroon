@@ -24,11 +24,11 @@ export default function HowItWorks() {
   ];
 
   return (
-    <section className="py-24 bg-[var(--color-white)] relative">
+    <section id="howItWork" className="py-10 bg-[var(--color-white)] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <div className="text-center max-w-3xl mx-auto mb-8 space-y-4">
           <h2 className="text-xs font-bold tracking-widest text-[var(--color-primary-green)] uppercase">
             Simple 3-Step Process
           </h2>

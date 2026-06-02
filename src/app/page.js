@@ -1,10 +1,9 @@
 import BrandBenefit from "@/components/BrandBenefit";
 import EcoCTA from "@/components/EcoCTA";
-import HomeHero from "@/components/HomeHero";
 import HowItWorks from "@/components/HowItWorks";
 import ImpactPromise from "@/components/ImpactPromise";
+import LatestEcoDeals from "@/components/LatestEcoDeals";
 import VisionHero from "@/components/VisionHero";
-import Image from "next/image";
 
 export default function Home() {
   return (
@@ -13,6 +12,7 @@ export default function Home() {
        <VisionHero/>
        <HowItWorks/>
        <ImpactPromise/>
+       <LatestEcoDeals/>
        <BrandBenefit/>
        <EcoCTA/>
 

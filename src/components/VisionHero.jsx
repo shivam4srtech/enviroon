@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { ArrowRight, ShoppingBag, ShieldCheck, TreePine, ArrowUpRight } from "lucide-react";
 
 export default function VisionHero() {
@@ -27,18 +28,23 @@ export default function VisionHero() {
               We Plant <span className="text-[var(--color-primary-green)] underline decoration-[var(--color-accent-yellow)] decoration-4 underline-offset-4">10 Trees</span> Every Time.
             </h1>
 
-            <p className="text-base sm:text-lg text-[var(--color-gray-text)] max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+            <p className="text-base sm:text-lg text-[var(--color-gray-text)] max-w-2xl mx-auto lg:mx-0 font-medium leading-relaxed">
               Welcome to <span className="font-bold text-[var(--color-deep-green)]">Enviroon.com</span>. Discover premier products and services across our platform. When you complete a qualified purchase via our links, the brand pays us a referral commission—which we instantly route to fund 10 native trees. 
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-              <button className="w-full sm:w-auto bg-[var(--color-primary-green)] hover:bg-[var(--color-deep-green)] text-[var(--color-white)] px-8 py-4 rounded-full font-bold text-base shadow-lg shadow-[var(--color-primary-green)]/20 hover:shadow-xl transition-all duration-300 flex items-center justify-center space-x-2 group">
+              <Link 
+              href={'#ecoDeals'}
+              
+              className="w-full sm:w-auto bg-[var(--color-primary-green)] hover:bg-[var(--color-deep-green)] text-[var(--color-white)] px-8 py-4 rounded-full font-bold text-base shadow-lg shadow-[var(--color-primary-green)]/20 hover:shadow-xl transition-all duration-300 flex items-center justify-center space-x-2 group">
                 <span>Explore Eco Deals</span>
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </button>
-              <button className="w-full sm:w-auto bg-[var(--color-white)] hover:bg-[var(--color-mint-bg)] text-[var(--color-deep-green)] border border-[var(--color-border-soft)] px-8 py-4 rounded-full font-bold text-base shadow-sm transition-all duration-300">
+              </Link>
+              <Link
+               href={'#howItWork'}
+                className="w-full sm:w-auto bg-[var(--color-white)] hover:bg-[var(--color-mint-bg)] text-[var(--color-deep-green)] border border-[var(--color-border-soft)] px-8 py-4 rounded-full font-bold text-base shadow-sm transition-all duration-300">
                 How It Works
-              </button>
+              </Link>
             </div>
           </div>
 

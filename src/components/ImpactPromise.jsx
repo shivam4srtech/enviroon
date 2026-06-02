@@ -39,7 +39,7 @@ export default function ImpactPromise() {
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--color-deep-green)] tracking-tight">
                 Every Qualified Purchase = 10 Trees
               </h2>
-              <p className="text-base text-[var(--color-gray-text)] leading-relaxed">
+              <p className="text-base text-[var(--color-gray-text)] leading-relaxed font-medium">
                 We believe tracking environmental contribution should be predictable, clean, and meaningful. No complex percentage computations, no vague fractional metrics.
               </p>
             </div>
