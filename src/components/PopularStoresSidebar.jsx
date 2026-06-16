@@ -1,128 +1,62 @@
 "use client";
+import Link from "next/link";
+import Image from "next/image";
 
-import React from "react";
-import { Flame, TreePine, ArrowRight, Star } from "lucide-react";
-
-export default function PopularStoresSidebar() {
-  // Mock Data for the most popular stores on the platform
+export default function PopularStoresAside() {
+  // Array holding 10 popular stores with their local path destinations
   const popularStores = [
-    {
-      name: "Amazon Eco",
-      discount: "Up to 30% Off",
-      rating: "4.9",
-      initials: "AZ",
-      bgGradient: "from-amber-500 to-orange-600",
-      totalPlanted: "124K",
-    },
-    {
-      name: "Patagonia",
-      discount: "Exclusive 20% Off",
-      rating: "5.0",
-      initials: "PT",
-      bgGradient: "from-emerald-600 to-[var(--color-deep-green)]",
-      totalPlanted: "98K",
-    },
-    {
-      name: "BestBuy Green",
-      discount: "Save $50 on Eco-Tech",
-      rating: "4.8",
-      initials: "BB",
-      bgGradient: "from-blue-600 to-indigo-700",
-      totalPlanted: "82K",
-    },
-    {
-      name: "Target Clean",
-      discount: "15% Sitewide Match",
-      rating: "4.7",
-      initials: "TG",
-      bgGradient: "from-rose-500 to-red-700",
-      totalPlanted: "64K",
-    },
-    {
-      name: "Allbirds",
-      discount: "Free Shipping + Deal",
-      rating: "4.9",
-      initials: "AB",
-      bgGradient: "from-stone-600 to-stone-900",
-      totalPlanted: "55K",
-    },
+    { id: 1, name: "Amazon", logo: "/images/amazon_logo.svg" },
+    { id: 2, name: "Walmart", logo: "/images/walmart_logo.png" },
+    { id: 3, name: "Target", logo: "/images/target_logo.svg" },
+    { id: 4, name: "Best Buy", logo: "/images/best_buy_logo.svg" },
+    { id: 5, name: "Expedia", logo: "/images/expedia.svg" },
+    { id: 6, name: "Nike", logo: "/images/neke_logo.svg" },
+    { id: 7, name: "Lululemon", logo: "/images/lululemon_logo.svg" },
+    { id: 8, name: "Adidas", logo: "/images/adidas_logo.svg" },
+    { id: 9, name: "Puma", logo: "/images/puma_logo.svg" },
   ];
 
   return (
-    <div className="bg-[var(--color-card-bg)] border border-[var(--color-border-soft)] rounded-3xl p-5 shadow-sm space-y-5 relative overflow-hidden">
-      {/* Decorative subtle element */}
-      <div className="absolute top-0 right-0 w-24 h-24 bg-[var(--color-accent-yellow)]/5 rounded-full blur-xl pointer-events-none" />
+    <div className="bg-white border border-stone-200/80 rounded-2xl p-5 sm:p-6 shadow-sm w-full max-w-sm text-left">
+      
+      {/* Component Title */}
+      <h3 className="text-base font-black text-stone-900 tracking-tight mb-5">
+        Popular Stores
+      </h3>
 
-      {/* Header Row */}
-      <div className="border-b border-[var(--color-border-soft)] pb-3 flex items-center justify-between">
-        <div className="flex items-center space-x-2">
-          <div className="p-1.5 bg-amber-50 rounded-lg border border-amber-200">
-            <Flame className="w-4 h-4 text-[var(--color-accent-yellow)] animate-pulse fill-[var(--color-accent-yellow)]" />
-          </div>
-          <div>
-            <h3 className="text-sm font-black text-[var(--color-deep-green)] uppercase tracking-wider">
-              Trending Stores
-            </h3>
-            <p className="text-[11px] text-[var(--color-gray-text)]">Most visited this week</p>
-          </div>
-        </div>
-        
-        <span className="text-[10px] font-bold text-[var(--color-primary-green)] bg-[var(--color-mint-bg)] px-2 py-0.5 rounded-full border border-[var(--color-primary-green)]/10">
-          Live Tracker
-        </span>
-      </div>
-
-      {/* Compressed Compact Stack List */}
-      <div className="space-y-3">
-        {popularStores.map((store, idx) => (
-          <div
-            key={idx}
-            className="p-3 rounded-xl border border-[var(--color-border-soft)] hover:border-[var(--color-primary-green)]/30 bg-[var(--color-white)] hover:bg-[var(--color-mint-bg)]/10 transition-all duration-200 flex items-center justify-between group cursor-pointer"
+      {/* 10-Store Symmetric Layout Grid */}
+      <div className="grid grid-cols-3 gap-x-2 gap-y-4">
+        {popularStores.map((store) => (
+          <button
+            key={store.id}
+            onClick={() => console.log(`Navigating to ${store.name} storefront`)}
+            className="flex flex-col items-center space-y-1.5 group focus:outline-hidden"
+            title={`View ${store.name} Coupons`}
           >
-            {/* Left: Logo & Identity info */}
-            <div className="flex items-center space-x-3 min-w-0">
-              {/* Dynamic Compact Logo Avatar */}
-              <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${store.bgGradient} text-white font-black text-xs flex items-center justify-center flex-shrink-0 shadow-sm shadow-black/5`}>
-                {store.initials}
-              </div>
-              
-              <div className="min-w-0">
-                <h4 className="text-xs font-bold text-[var(--color-dark-text)] group-hover:text-[var(--color-primary-green)] transition-colors truncate">
-                  {store.name}
-                </h4>
-                
-                {/* Secondary data metrics block */}
-                <div className="flex items-center space-x-2 mt-0.5 text-[10px] font-semibold text-[var(--color-gray-text)]">
-                  <span className="text-[var(--color-primary-green)] bg-[var(--color-mint-bg)] px-1 rounded font-bold">
-                    {store.discount}
-                  </span>
-                  <span className="flex items-center">
-                    <Star className="w-2.5 h-2.5 text-[var(--color-accent-yellow)] fill-[var(--color-accent-yellow)] mr-0.5" />
-                    {store.rating}
-                  </span>
-                </div>
-              </div>
+            {/* Circular Logo Mask Base */}
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-stone-200/70 bg-white flex items-center justify-center p-2.5 transition-all duration-200 shadow-3xs group-hover:border-[var(--color-primary-green)] group-hover:shadow-xs">
+              <Image
+                width={100}
+                height={100}
+                src={store.logo}
+                alt={`${store.name} brand emblem`}
+                className="max-w-full max-h-full object-contain transition-transform duration-200 group-hover:scale-105"
+                onError={(e) => {
+                  // Text badge fallback if asset is missing locally
+                  e.target.style.display = "none";
+                  e.target.parentNode.innerHTML = `<span class="text-[10px] font-black text-stone-400 tracking-tighter">${store.name.substring(0, 3).toUpperCase()}</span>`;
+                }}
+              />
             </div>
 
-            {/* Right: Micro Environmental Metric Output */}
-            <div className="text-right flex flex-col items-end justify-center flex-shrink-0 ml-2">
-              <div className="text-[10px] font-black text-[var(--color-deep-green)] flex items-center space-x-0.5 bg-[var(--color-soft-cream)] px-2 py-1 rounded-lg border border-[var(--color-accent-yellow)]/20">
-                <TreePine className="w-3 h-3 text-[var(--color-primary-green)]" />
-                <span>{store.totalPlanted}</span>
-              </div>
-              <p className="text-[9px] text-[var(--color-gray-text)] mt-0.5 font-medium group-hover:text-[var(--color-primary-green)] transition-colors flex items-center">
-                Shop <ArrowRight className="w-2.5 h-2.5 ml-0.5 transform group-hover:translate-x-0.5 transition-transform" />
-              </p>
-            </div>
-
-          </div>
+            {/* Truncated Text Title String */}
+            <span className="text-[10px] font-bold text-stone-500 tracking-tight text-center truncate w-full group-hover:text-stone-900 transition-colors">
+              {store.name}
+            </span>
+          </button>
         ))}
       </div>
 
-      {/* Sidebar Footer Call To Action element */}
-      <button className="w-full bg-[var(--color-mint-bg)] hover:bg-[var(--color-primary-green)] text-[var(--color-primary-green)] hover:text-white border border-[var(--color-primary-green)]/10 font-bold text-xs py-3 rounded-xl transition-all text-center block">
-        View All 500+ Partner Brands
-      </button>
     </div>
   );
 }
