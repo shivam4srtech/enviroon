@@ -1,9 +1,13 @@
-import CategoryCouponsPage from "@/components/CategoryCouponsPage";
+
+import CategoryCoupon from "@/components/CategoryCoupon";
+import CategoryHero from "@/components/CategoryHero";
 
 export default function SingleCoupponCategoryPage(){
     return(
         <>
-            <CategoryCouponsPage/>
+            {/* <CategoryCouponsPage/> */}
+            <CategoryHero/>
+            <CategoryCoupon/>
         </>
     )
 }
