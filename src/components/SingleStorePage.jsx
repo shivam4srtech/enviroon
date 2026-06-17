@@ -24,6 +24,7 @@ import WhyShopAside from "./WhyShopAside";
 import SavingTipsAside from "./SavindTipsAside";
 import RelatedStores from "./RelatedStores";
 import MakesImpact from "./MakesImpact";
+import AsideStoreReview from "./AsideStoreReview";
 
 export default function SingleStorePage() {
 
@@ -76,13 +77,14 @@ export default function SingleStorePage() {
             {/* About page */}
             <AboutStore/>
             
-            <CouponSummary/>
+            
 
           </main>
 
           {/* ASIDE BLOCK: Related Stores (4 Columns on Desktop) */}
           <aside className="lg:col-span-4 space-y-6">
             <AboutStrAside/>
+            <AsideStoreReview/>
             <WhyShopAside/>
             <SavingTipsAside/>
             

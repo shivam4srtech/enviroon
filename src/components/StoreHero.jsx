@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { ChevronRight, Star, Tag, ShieldCheck, TreePine, ExternalLink } from "lucide-react";
+import { ChevronRight, Star,  ExternalLink } from "lucide-react";
 
 export default function StoreHero({ storeName = "IUGA", logoSrc, storeUrl = "www.iuga.com" }) {
   return (
@@ -34,10 +34,10 @@ export default function StoreHero({ storeName = "IUGA", logoSrc, storeUrl = "www
         </nav>
 
         {/* ================= 3. HERO CONTENT GRID SPLIT ================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           
           {/* LEFT WRAPPER: Logo Shield + Core Store Text Metadata (Columns 1 to 8) */}
-          <div className="lg:col-span-8 flex flex-col md:flex-row gap-6 items-start">
+          <div className="md:col-span-8 flex flex-col md:flex-row gap-6 items-start">
             
             {/* Standardized Rigid Square Merchant Logo Plinth */}
             <div className="w-32 h-32 sm:w-40 sm:h-40 bg-white rounded-2xl border border-stone-200/70 shadow-sm p-4 flex items-center justify-center flex-shrink-0 relative group bg-[var(--color-white)]">
@@ -75,52 +75,7 @@ export default function StoreHero({ storeName = "IUGA", logoSrc, storeUrl = "www
                 Save on premium activewear from {storeName} and plant trees with every order. Every purchase helps restore forests and support a greener planet.
               </p>
 
-              {/* Four-Column Horizontal Meta Feature Ledger Row */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 py-2 border-y border-dashed border-stone-200/80 my-2">
-                
-                {/* Metric Unit 1: Rating */}
-                <div className="flex items-center space-x-2.5">
-                  <Star className="w-5 h-5 text-amber-400 fill-amber-400 flex-shrink-0" />
-                  <div>
-                    <p className="text-sm font-black text-stone-900 leading-none">4.8</p>
-                    <p className="text-[10px] text-stone-500 font-medium mt-1">(421 reviews)</p>
-                  </div>
-                </div>
-
-                {/* Metric Unit 2: Coupon Count */}
-                <div className="flex items-center space-x-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-stone-100 text-stone-600 flex items-center justify-center flex-shrink-0">
-                    <Tag className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-black text-stone-900 leading-none">12</p>
-                    <p className="text-[10px] text-stone-500 font-medium mt-1">Active Coupons</p>
-                  </div>
-                </div>
-
-                {/* Metric Unit 3: Verification Lock */}
-                <div className="flex items-center space-x-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-stone-100 text-[var(--color-primary-green)] flex items-center justify-center flex-shrink-0">
-                    <ShieldCheck className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-black text-stone-900 leading-none">Verified Daily</p>
-                    <p className="text-[10px] text-stone-500 font-medium mt-1">Hand-checked</p>
-                  </div>
-                </div>
-
-                {/* Metric Unit 4: Individual Tree Counter */}
-                <div className="flex items-center space-x-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-[#EAF7EF] text-[var(--color-primary-green)] flex items-center justify-center flex-shrink-0">
-                    <TreePine className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-black text-stone-900 leading-none">8,420</p>
-                    <p className="text-[10px] text-stone-500 font-medium mt-1">Trees Planted</p>
-                  </div>
-                </div>
-
-              </div>
+              
 
               {/* Bottom Action Row Matrix */}
               <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -149,7 +104,7 @@ export default function StoreHero({ storeName = "IUGA", logoSrc, storeUrl = "www
           </div>
 
           {/* RIGHT WRAPPER: Isolated Platform Reforestation Progress Card (Columns 9 to 12) */}
-          <div className="lg:col-span-4 w-full max-w-sm lg:ml-auto">
+          <div className="md:col-span-4 w-full max-w-sm lg:ml-auto">
             <div className="bg-white border border-stone-200/80 rounded-2xl shadow-sm p-5 relative overflow-hidden flex justify-between gap-4 h-full min-h-[175px]">
               
               {/* Text Layout Stack */}
