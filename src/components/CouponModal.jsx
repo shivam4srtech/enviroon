@@ -47,7 +47,7 @@ export default function CouponModal({ isOpen, onClose, coupon, storeName }) {
             <span className="text-[10px] font-extrabold text-[var(--color-primary-green)] uppercase tracking-wider">
               {storeName} Verification Match
             </span>
-            <h2 className="text-sm font-black text-[var(--color-deep-green)] tracking-tight pr-2 leading-tight">
+            <h2 className="text-sm font-bold text-[var(--color-deep-green)] tracking-tight pr-2 leading-tight">
               {coupon.title}
             </h2>
           </div>
@@ -72,7 +72,7 @@ export default function CouponModal({ isOpen, onClose, coupon, storeName }) {
         {/* Promo Code Copy Dashboard block */}
         <div className="bg-[var(--color-soft-cream)]/30 border border-[var(--color-border-soft)] rounded-xl p-3 flex flex-col items-center justify-center space-y-2 text-center">
           <div className="border border-dashed border-[var(--color-primary-green)]/40 bg-[var(--color-white)] py-1.5 px-4 rounded-lg max-w-full">
-            <span className="font-mono text-base sm:text-lg font-black tracking-widest text-[var(--color-deep-green)] select-all block truncate">
+            <span className="font-mono text-base sm:text-lg font-bold tracking-widest text-[var(--color-deep-green)] select-all block truncate">
               {coupon.code || "ENVIROON10"}
             </span>
           </div>

@@ -90,7 +90,7 @@ export default function AllStoresDirectory() {
 
         {/* 2. Responsive Alphabetical Sticky Anchor Ribbon Navigation */}
         <div className="bg-[var(--color-white)] border border-[var(--color-border-soft)] p-3 rounded shadow-sm overflow-x-auto sticky top-16 z-30 flex items-center space-x-1.5 scrollbar-none backdrop-blur-md bg-white/95">
-          <div className="flex items-center space-x-1.5 px-1 border-r border-[var(--color-border-soft)] pr-3 mr-1 flex-shrink-0 text-[var(--color-deep-green)] text-xs font-black uppercase tracking-wider">
+          <div className="flex items-center space-x-1.5 px-1 border-r border-[var(--color-border-soft)] pr-3 mr-1 flex-shrink-0 text-[var(--color-deep-green)] text-xs font-bold uppercase tracking-wider">
             <Layers className="w-3.5 h-3.5 mr-1 text-[var(--color-primary-green)]" /> Jump To:
           </div>
           {alphabet.map((letter) => {
@@ -136,11 +136,11 @@ export default function AllStoresDirectory() {
               >
                 {/* Cluster Label Row indicator */}
                 <div className="flex items-center space-x-4 border-b border-[var(--color-border-soft)] pb-3">
-                  <div className="w-10 h-10 rounded-xl bg-[var(--color-deep-green)] text-[var(--color-white)] text-base font-black flex items-center justify-center shadow-inner">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--color-deep-green)] text-[var(--color-white)] text-base font-bold flex items-center justify-center shadow-inner">
                     {letter}
                   </div>
                   <div>
-                    <h3 className="text-base font-black text-[var(--color-dark-text)]">Brands Categorized Under '{letter}'</h3>
+                    <h3 className="text-base font-bold text-[var(--color-dark-text)]">Brands Categorized Under '{letter}'</h3>
                     <p className="text-xs text-[var(--color-gray-text)]">{filteredItems.length} active matching sources found</p>
                   </div>
                 </div>
@@ -167,7 +167,7 @@ export default function AllStoresDirectory() {
                         </div>
                       </div>
 
-                      <div className="text-right flex items-center space-x-0.5 text-[10px] font-black text-[var(--color-primary-green)] bg-[var(--color-mint-bg)] py-1 px-1.5 rounded-md flex-shrink-0 ml-2">
+                      <div className="text-right flex items-center space-x-0.5 text-[10px] font-bold text-[var(--color-primary-green)] bg-[var(--color-mint-bg)] py-1 px-1.5 rounded-md flex-shrink-0 ml-2">
                         <TreePine className="w-3 h-3" />
                         <span className="font-mono">+10</span>
                       </div>
@@ -180,7 +180,7 @@ export default function AllStoresDirectory() {
                   <div className="pt-2 text-center">
                     <button
                       onClick={() => handleLoadMore(letter)}
-                      className="inline-flex items-center space-x-1 text-xs font-black text-[var(--color-primary-green)] bg-[var(--color-mint-bg)] border border-[var(--color-primary-green)]/10 px-5 py-2.5 rounded-xl hover:bg-[var(--color-primary-green)] hover:text-white transition-all shadow-sm"
+                      className="inline-flex items-center space-x-1 text-xs font-bold text-[var(--color-primary-green)] bg-[var(--color-mint-bg)] border border-[var(--color-primary-green)]/10 px-5 py-2.5 rounded-xl hover:bg-[var(--color-primary-green)] hover:text-white transition-all shadow-sm"
                     >
                       <span>Load More Brands for Letter '{letter}'</span>
                       <ArrowRight className="w-3.5 h-3.5" />

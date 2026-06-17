@@ -17,10 +17,10 @@ export default function PopularStoresAside() {
   ];
 
   return (
-    <div className="bg-white border border-stone-200/80 rounded-2xl p-5 sm:p-6 shadow-sm w-full max-w-sm text-left">
+    <div className="bg-white border border-stone-200/80 rounded-2xl p-5 sm:p-6 shadow-sm w-full  text-left">
       
       {/* Component Title */}
-      <h3 className="text-base font-black text-stone-900 tracking-tight mb-5">
+      <h3 className="text-base font-bold text-stone-900 tracking-tight mb-5">
         Popular Stores
       </h3>
 
@@ -44,7 +44,7 @@ export default function PopularStoresAside() {
                 onError={(e) => {
                   // Text badge fallback if asset is missing locally
                   e.target.style.display = "none";
-                  e.target.parentNode.innerHTML = `<span class="text-[10px] font-black text-stone-400 tracking-tighter">${store.name.substring(0, 3).toUpperCase()}</span>`;
+                  e.target.parentNode.innerHTML = `<span class="text-[10px] font-bold text-stone-400 tracking-tighter">${store.name.substring(0, 3).toUpperCase()}</span>`;
                 }}
               />
             </div>

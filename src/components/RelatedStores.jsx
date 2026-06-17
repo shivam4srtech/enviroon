@@ -42,7 +42,7 @@ export default function RelatedStores() {
         
         {/* ================= LEFT COLUMN: RELATED STORES PANEL ================= */}
         <div className="lg:col-span-7 space-y-5 text-left pb-6 lg:pb-0">
-          <h3 className="text-base font-black text-stone-900 tracking-tight">
+          <h3 className="text-base font-bold text-stone-900 tracking-tight">
             Related Stores You'll Love
           </h3>
           
@@ -62,7 +62,7 @@ export default function RelatedStores() {
                     onError={(e) => {
                       // Fallback typography badge when local file is missing
                       e.target.style.display = 'none';
-                      e.target.parentNode.innerHTML = `<span class="text-xs font-black text-stone-400 tracking-tight">${brand.name.substring(0,3).toUpperCase()}</span>`;
+                      e.target.parentNode.innerHTML = `<span class="text-xs font-bold text-stone-400 tracking-tight">${brand.name.substring(0,3).toUpperCase()}</span>`;
                     }}
                   />
                 </div>
@@ -78,7 +78,7 @@ export default function RelatedStores() {
 
         {/* ================= RIGHT COLUMN: HELPFUL READS LIST ================= */}
         <div className="lg:col-span-5 space-y-4 text-left pt-6 lg:pt-0 lg:pl-8">
-          <h3 className="text-base font-black text-stone-900 tracking-tight">
+          <h3 className="text-base font-bold text-stone-900 tracking-tight">
             Helpful Reads
           </h3>
           
@@ -101,7 +101,7 @@ export default function RelatedStores() {
 
                   {/* Headline Stack */}
                   <div className="space-y-0.5">
-                    <h4 className="text-xs font-black text-stone-900 tracking-tight leading-snug group-hover:text-[var(--color-primary-green)] transition-colors line-clamp-1">
+                    <h4 className="text-xs font-bold text-stone-900 tracking-tight leading-snug group-hover:text-[var(--color-primary-green)] transition-colors line-clamp-1">
                       {read.title}
                     </h4>
                     <p className="text-[11px] text-stone-400 font-semibold leading-none">

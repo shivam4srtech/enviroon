@@ -25,7 +25,7 @@ export default function AboutStrAside({ storeName = "IUGA" }) {
     {
       name: "Amex",
       logo: (
-        <span className="text-[10px] font-black tracking-tighter text-[#016FD0] font-sans">
+        <span className="text-[10px] font-bold tracking-tighter text-[#016FD0] font-sans">
           AMEX
         </span>
       )
@@ -41,11 +41,11 @@ export default function AboutStrAside({ storeName = "IUGA" }) {
   ];
 
   return (
-    <div className="bg-white border border-stone-200/80 rounded-2xl p-5 sm:p-6 shadow-sm w-full max-w-sm text-left">
+    <div className="bg-white border border-stone-200/80 rounded-2xl p-5 sm:p-6 shadow-sm w-full  text-left">
       
       {/* ================= 1. CORE BRAND SUMMARY ================= */}
-      <div className="space-y-3 pb-5 border-b border-stone-100">
-        <h3 className="text-lg font-black text-stone-900 tracking-tight">
+      <div className="space-y-2">
+        <h3 className="text-lg font-bold text-stone-900 tracking-tight">
           About {storeName}
         </h3>
         <p className="text-xs sm:text-sm text-stone-600 font-medium leading-relaxed">
@@ -58,7 +58,7 @@ export default function AboutStrAside({ storeName = "IUGA" }) {
         
         {/* Entry Row A: Established Date */}
         <div className="space-y-1">
-          <h4 className="text-xs font-black text-stone-900 tracking-tight">
+          <h4 className="text-xs font-bold text-stone-900 tracking-tight">
             Established
           </h4>
           <p className="text-xs sm:text-sm text-stone-500 font-semibold">
@@ -68,7 +68,7 @@ export default function AboutStrAside({ storeName = "IUGA" }) {
 
         {/* Entry Row B: Corporate Headquarter Location */}
         <div className="space-y-1">
-          <h4 className="text-xs font-black text-stone-900 tracking-tight">
+          <h4 className="text-xs font-bold text-stone-900 tracking-tight">
             Headquarters
           </h4>
           <p className="text-xs sm:text-sm text-stone-500 font-semibold">
@@ -78,7 +78,7 @@ export default function AboutStrAside({ storeName = "IUGA" }) {
 
         {/* Entry Row C: Category Flag */}
         <div className="space-y-1">
-          <h4 className="text-xs font-black text-stone-900 tracking-tight">
+          <h4 className="text-xs font-bold text-stone-900 tracking-tight">
             Categories
           </h4>
           <p className="text-xs sm:text-sm text-[var(--color-primary-green)] font-bold hover:underline cursor-pointer inline-block">
@@ -88,7 +88,7 @@ export default function AboutStrAside({ storeName = "IUGA" }) {
 
         {/* Entry Row D: Accepted Payment Methods Grid */}
         <div className="space-y-2 pt-1">
-          <h4 className="text-xs font-black text-stone-900 tracking-tight">
+          <h4 className="text-xs font-bold text-stone-900 tracking-tight">
             Payment Methods
           </h4>
           

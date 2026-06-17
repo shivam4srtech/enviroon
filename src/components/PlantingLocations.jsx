@@ -72,7 +72,7 @@ export default function PlantingLocations() {
                 <div className={`h-48 w-full bg-gradient-to-br ${project.imgPlaceholder} opacity-90 p-6 flex flex-col justify-between relative overflow-hidden`}>
                   <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:24px_24px] opacity-10" />
                   
-                  <span className="self-start text-[10px] font-black uppercase tracking-widest text-[var(--color-deep-green)] bg-[var(--color-soft-cream)] px-3 py-1 rounded-full shadow-sm">
+                  <span className="self-start text-[10px] font-bold uppercase tracking-widest text-[var(--color-deep-green)] bg-[var(--color-soft-cream)] px-3 py-1 rounded-full shadow-sm">
                     {project.status}
                   </span>
 

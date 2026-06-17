@@ -75,10 +75,10 @@ export default function CouponCard({ storeName = "IUGA" }) {
               
               {/* Left-most Segment: Percentage Badge (Scales down on mobile screens) */}
               <div className="w-full sm:w-24 h-16 sm:h-24 bg-[#EAF7EF]/30 border border-emerald-800/5 rounded-xl flex sm:flex-col flex-row items-center justify-center gap-2 sm:gap-0 flex-shrink-0 text-center hidden md:block">
-                <span className="text-xl sm:text-2xl font-black text-[#0B3D2E] leading-none">
+                <span className="text-xl sm:text-2xl font-bold text-[#0B3D2E] leading-none">
                   {coupon.badgeValue}
                 </span>
-                <span className="text-[10px] sm:text-[11px] font-black uppercase text-[#0B3D2E] tracking-wider sm:mt-1">
+                <span className="text-[10px] sm:text-[11px] font-bold uppercase text-[#0B3D2E] tracking-wider sm:mt-1">
                   OFF
                 </span>
               </div>
@@ -87,13 +87,13 @@ export default function CouponCard({ storeName = "IUGA" }) {
               <div className="space-y-1.5 flex-1 text-left w-full">
                 {coupon.type && (
                   <div className="flex justify-start">
-                    <span className="bg-[#EAF7EF] text-[var(--color-primary-green,#1F7A4D)] text-[9px] font-black tracking-wider px-2 py-0.5 rounded uppercase border border-emerald-600/10 inline-block">
+                    <span className="bg-[#EAF7EF] text-[var(--color-primary-green,#1F7A4D)] text-[9px] font-bold tracking-wider px-2 py-0.5 rounded uppercase border border-emerald-600/10 inline-block">
                       {coupon.type}
                     </span>
                   </div>
                 )}
                 
-                <h3 className="text-base sm:text-lg font-black text-stone-900 tracking-tight leading-snug">
+                <h3 className="text-base sm:text-lg font-bold text-stone-900 tracking-tight leading-snug">
                   {coupon.title}
                 </h3>
                 

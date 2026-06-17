@@ -36,7 +36,7 @@ export default function GlobalLoading() {
 
         {/* 3. Text Framework with Staggered Triple-Dot Bounces */}
         <div className="space-y-2 z-10">
-          <div className="flex items-center justify-center space-x-2 text-sm font-black text-[#0B3D2E] uppercase tracking-widest">
+          <div className="flex items-center justify-center space-x-2 text-sm font-bold text-[#0B3D2E] uppercase tracking-widest">
             <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#1F7A4D]" />
             <span>Cultivating Grid</span>
             <span className="flex space-x-1 items-center pt-1">

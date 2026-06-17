@@ -35,7 +35,7 @@ export default function HomeHero() {
           
           {/* Main Hero Typography Header Block */}
           <div className="space-y-3 mb-2">
-            <h1 className="text-4xl sm:text-6xl font-black text-stone-900 tracking-tight leading-[1.1] mb-0">
+            <h1 className="text-4xl sm:text-6xl font-bold text-stone-900 tracking-tight leading-[1.1] mb-0">
               You Shop.<br />
               <span className="text-[#1F7A4D] inline-flex items-center gap-2">
                 We Plant.
@@ -71,7 +71,7 @@ export default function HomeHero() {
                 <TreePine className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div>
-                <p className="text-sm sm:text-base font-black text-stone-800 leading-none">4,189,240</p>
+                <p className="text-sm sm:text-base font-bold text-stone-800 leading-none">4,189,240</p>
                 <p className="text-[10px] sm:text-xs text-stone-500 font-medium mt-1">Trees Planted</p>
               </div>
             </div>
@@ -82,7 +82,7 @@ export default function HomeHero() {
                 <Users className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div>
-                <p className="text-sm sm:text-base font-black text-stone-800 leading-none">93,838</p>
+                <p className="text-sm sm:text-base font-bold text-stone-800 leading-none">93,838</p>
                 <p className="text-[10px] sm:text-xs text-stone-500 font-medium mt-1">Happy Shoppers</p>
               </div>
             </div>
@@ -93,7 +93,7 @@ export default function HomeHero() {
                 <Globe className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div>
-                <p className="text-sm sm:text-base font-black text-stone-800 leading-none">14,200+</p>
+                <p className="text-sm sm:text-base font-bold text-stone-800 leading-none">14,200+</p>
                 <p className="text-[10px] sm:text-xs text-stone-500 font-medium mt-1">Work Days Created</p>
               </div>
             </div>

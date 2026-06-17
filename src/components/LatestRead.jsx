@@ -48,7 +48,7 @@ export default function LatestRead() {
         {/* ================= HEADER SECTION ================= */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 text-left">
           <div className="space-y-2">
-            <h2 className="text-3xl font-black text-stone-900 tracking-tight">
+            <h2 className="text-3xl font-bold text-stone-900 tracking-tight">
               Latest Reads
             </h2>
             <p className="text-sm text-stone-500 font-medium max-w-xl leading-relaxed">

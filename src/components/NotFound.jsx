@@ -34,12 +34,12 @@ export default function NotFound() {
 
           {/* Error Message & Core Navigation Narrative */}
           <div className="space-y-4 max-w-xl text-center md:text-left relative z-10 flex-1">
-            <div className="inline-flex items-center space-x-1.5 text-xs font-black uppercase tracking-widest text-[var(--color-primary-green)] bg-[var(--color-mint-bg)] border border-[var(--color-primary-green)]/10 px-3 py-1 rounded-full">
+            <div className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-widest text-[var(--color-primary-green)] bg-[var(--color-mint-bg)] border border-[var(--color-primary-green)]/10 px-3 py-1 rounded-full">
               <TreePine className="w-4 h-4 animate-pulse" />
               <span>ERROR 404</span>
             </div>
             
-            <h1 className="text-3xl sm:text-5xl font-black text-[#0B3D2E] tracking-tight">
+            <h1 className="text-3xl sm:text-5xl font-bold text-[#0B3D2E] tracking-tight">
               Looks like you've got lost in the woods.
             </h1>
             <p className="text-sm sm:text-base text-stone-500 leading-relaxed">
@@ -50,7 +50,7 @@ export default function NotFound() {
               {/* Primary Call to Action to find Home again */}
               <Link
                 href="/"
-                className="w-full sm:w-auto bg-[#1F7A4D] hover:bg-[#0B3D2E] text-white px-8 py-3.5 rounded-xl text-sm font-black shadow-lg shadow-[#1F7A4D]/10 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center space-x-1.5 group"
+                className="w-full sm:w-auto bg-[#1F7A4D] hover:bg-[#0B3D2E] text-white px-8 py-3.5 rounded-xl text-sm font-bold shadow-lg shadow-[#1F7A4D]/10 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center space-x-1.5 group"
               >
                 <Home className="w-4 h-4" />
                 <span>Return to Ecosystem Hub</span>
@@ -96,11 +96,11 @@ export default function NotFound() {
               >
                 <div className="flex items-center space-x-3.5">
                   {/* Dynamic Initial Emblem Badge */}
-                  <div className="w-10 h-10 rounded-xl bg-[var(--color-mint-bg)] text-[var(--color-primary-green)] font-black text-xs flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--color-mint-bg)] text-[var(--color-primary-green)] font-bold text-xs flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
                     {link.initials}
                   </div>
                   <div className="space-y-0.5">
-                    <h3 className="text-xs font-black text-stone-400 uppercase tracking-wide">Category Index</h3>
+                    <h3 className="text-xs font-bold text-stone-400 uppercase tracking-wide">Category Index</h3>
                     <p className="text-sm font-bold text-[#1A1A1A] group-hover:text-[#1F7A4D] transition-colors leading-snug truncate pr-4">
                       {link.name}
                     </p>

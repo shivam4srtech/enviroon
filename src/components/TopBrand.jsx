@@ -38,7 +38,7 @@ export default function TopBrand() {
         
         {/* ================= HEADER SUB-DECK MODULE ================= */}
         <div className="flex items-center justify-between mb-8">
-          <h2 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-stone-900 tracking-tight">
             Shop Top Brands & Plant Trees
           </h2>
           

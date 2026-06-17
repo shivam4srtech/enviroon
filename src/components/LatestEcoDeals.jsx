@@ -47,11 +47,11 @@ export default function EcoDealsGrid() {
         {/* ================= 1. SECTION HEADER ================= */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--color-border-soft)] pb-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center space-x-1.5 text-xs font-black uppercase tracking-wider text-[var(--color-primary-green)] bg-[var(--color-mint-bg)] border border-[var(--color-primary-green)]/10 px-2.5 py-1 rounded-md">
+            <div className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-[var(--color-primary-green)] bg-[var(--color-mint-bg)] border border-[var(--color-primary-green)]/10 px-2.5 py-1 rounded-md">
               <Sparkles className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
               <span>Trending Flash Offers</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-[var(--color-deep-green)] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--color-deep-green)] tracking-tight">
               Latest Premium Eco Deals
             </h2>
           </div>
@@ -95,8 +95,8 @@ export default function EcoDealsGrid() {
 
                 {/* Main Offer Metadata */}
                 <div className="space-y-1">
-                  <p className="text-xs font-black text-stone-400 uppercase tracking-tight">{deal.store}</p>
-                  <h3 className="text-lg font-black text-[var(--color-primary-green)] tracking-tight leading-none">
+                  <p className="text-xs font-bold text-stone-400 uppercase tracking-tight">{deal.store}</p>
+                  <h3 className="text-lg font-bold text-[var(--color-primary-green)] tracking-tight leading-none">
                     {deal.discount}
                   </h3>
                   <h4 className="text-xs font-bold text-stone-800 leading-snug tracking-tight group-hover:text-[var(--color-deep-green)] transition-colors line-clamp-2 pt-1">
@@ -114,7 +114,7 @@ export default function EcoDealsGrid() {
                     <TreePine className="w-3.5 h-3.5 text-[var(--color-primary-green)]" />
                     <span>Impact Wallet:</span>
                   </div>
-                  <span className="text-[10px] font-black text-white bg-[var(--color-primary-green)] px-1.5 py-0.5 rounded-md font-mono">
+                  <span className="text-[10px] font-bold text-white bg-[var(--color-primary-green)] px-1.5 py-0.5 rounded-md font-mono">
                     +{deal.trees} Trees
                   </span>
                 </div>
@@ -122,7 +122,7 @@ export default function EcoDealsGrid() {
                 {/* High-Conversion Claim Trigger Button */}
                 <Link
                   href={"/single-store"}
-                  className="w-full bg-[var(--color-deep-green)] hover:bg-[var(--color-primary-green)] group-hover:bg-[var(--color-primary-green)] text-white text-[11px] font-black uppercase tracking-wide py-2.5 rounded-xl shadow-sm transition-all flex items-center justify-center space-x-1.5">
+                  className="w-full bg-[var(--color-deep-green)] hover:bg-[var(--color-primary-green)] group-hover:bg-[var(--color-primary-green)] text-white text-[11px] font-bold uppercase tracking-wide py-2.5 rounded-xl shadow-sm transition-all flex items-center justify-center space-x-1.5">
                   <span>Get Coupon</span>
                   <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform" />
                 </Link>

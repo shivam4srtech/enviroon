@@ -91,7 +91,7 @@ export default function AllCategoriesGrid() {
 
                   {/* Core Content Titles */}
                   <div className="space-y-1.5">
-                    <h3 className="text-base font-black text-[var(--color-dark-text)] group-hover:text-[var(--color-primary-green)] transition-colors tracking-tight flex items-center gap-1">
+                    <h3 className="text-base font-bold text-[var(--color-dark-text)] group-hover:text-[var(--color-primary-green)] transition-colors tracking-tight flex items-center gap-1">
                       <span>{category.name}</span>
                       <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-[var(--color-primary-green)]" />
                     </h3>
@@ -105,7 +105,7 @@ export default function AllCategoriesGrid() {
                 <div className="mt-5 pt-3.5 border-t border-[var(--color-border-soft)] flex items-center justify-between text-[11px]">
                   <span className="text-[var(--color-gray-text)] font-semibold">Community Impact:</span>
                   
-                  <div className="flex items-center space-x-1 font-black text-[var(--color-deep-green)] bg-[var(--color-soft-cream)] px-2 py-1 rounded-md border border-[var(--color-accent-yellow)]/20 shadow-sm">
+                  <div className="flex items-center space-x-1 font-bold text-[var(--color-deep-green)] bg-[var(--color-soft-cream)] px-2 py-1 rounded-md border border-[var(--color-accent-yellow)]/20 shadow-sm">
                     <TreePine className="w-3.5 h-3.5 text-[var(--color-primary-green)]" />
                     <span className="font-mono">{category.planted} Trees</span>
                   </div>

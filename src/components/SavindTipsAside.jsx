@@ -28,10 +28,10 @@ export default function SavingTipsAside({ storeName = "IUGA" }) {
   ];
 
   return (
-    <div className="bg-white border border-stone-200/80 rounded-2xl p-5 sm:p-6 shadow-sm w-full max-w-sm text-left">
+    <div className="bg-white border border-stone-200/80 rounded-2xl p-5 sm:p-6 shadow-sm w-full  text-left">
       
       {/* Header Title */}
-      <h3 className="text-lg font-black text-stone-900 tracking-tight mb-5">
+      <h3 className="text-lg font-bold text-stone-900 tracking-tight mb-3">
         {storeName} Savings Tips
       </h3>
 
@@ -41,7 +41,7 @@ export default function SavingTipsAside({ storeName = "IUGA" }) {
           <button
             key={index}
             onClick={() => console.log(`Navigating to details for: ${tip.title}`)}
-            className="w-full flex items-center justify-between py-4 first:pt-0 last:pb-0 group text-left transition-colors"
+            className="w-full flex items-center justify-between py-4 first:pt-0 pb-0  group text-left transition-colors"
           >
             {/* Left Content Side */}
             <div className="flex items-start space-x-3.5 pr-2">
@@ -53,7 +53,7 @@ export default function SavingTipsAside({ storeName = "IUGA" }) {
 
               {/* Text Matrix Block */}
               <div className="space-y-0.5">
-                <h4 className="text-xs sm:text-sm font-black text-stone-900 tracking-tight leading-snug group-hover:text-[var(--color-primary-green)] transition-colors">
+                <h4 className="text-xs sm:text-sm font-bold text-stone-900 tracking-tight leading-snug group-hover:text-[var(--color-primary-green)] transition-colors">
                   {tip.title}
                 </h4>
                 <p className="text-xs text-stone-500 font-medium leading-relaxed">

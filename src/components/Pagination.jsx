@@ -85,7 +85,7 @@ export default function Pagination({
               onClick={() => onPageChange?.(page)}
               aria-current={isCurrent ? "page" : undefined}
               aria-label={`Go to page ${page}`}
-              className={`w-9 h-9 flex items-center justify-center rounded-xl border text-xs font-black transition-all duration-200 ${
+              className={`w-9 h-9 flex items-center justify-center rounded-xl border text-xs font-bold transition-all duration-200 ${
                 isCurrent
                   ? "bg-[var(--color-primary-green,#0B3D2E)] border-[var(--color-primary-green,#0B3D2E)] text-white shadow-2xs shadow-emerald-900/10 scale-102"
                   : "bg-white border-stone-200 text-stone-600 hover:text-stone-900 hover:bg-stone-50 hover:border-stone-300 shadow-3xs"

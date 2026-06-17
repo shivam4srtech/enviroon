@@ -2,7 +2,7 @@ import { Star, Tag, ShieldCheck , TreePine  } from "lucide-react";
 export default function AsideStoreReview(){
     return(
         <>
-            <div className="bg-white border border-stone-200/80 rounded-2xl p-5 sm:p-6 shadow-sm w-full max-w-sm text-left">
+            <div className="bg-white border border-stone-200/80 rounded-2xl p-5 sm:p-6 shadow-sm w-full  text-left">
       
                 {/* Four-Column Horizontal Meta Feature Ledger Row */}
               <div className="grid grid-cols-2  gap-4 ">
@@ -11,7 +11,7 @@ export default function AsideStoreReview(){
                 <div className="flex items-center space-x-2.5">
                   <Star className="w-5 h-5 text-amber-400 fill-amber-400 flex-shrink-0" />
                   <div>
-                    <p className="text-xs font-black text-stone-900 leading-none">4.8</p>
+                    <p className="text-xs font-bold text-stone-900 leading-none">4.8</p>
                     <p className="text-[10px] text-stone-500 font-medium mt-1">(421 reviews)</p>
                   </div>
                 </div>
@@ -22,7 +22,7 @@ export default function AsideStoreReview(){
                     <Tag className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-xs font-black text-stone-900 leading-none">12</p>
+                    <p className="text-xs font-bold text-stone-900 leading-none">12</p>
                     <p className="text-[10px] text-stone-500 font-medium mt-1">Active Coupons</p>
                   </div>
                 </div>
@@ -33,7 +33,7 @@ export default function AsideStoreReview(){
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-xs font-black text-stone-900 leading-none">Verified Daily</p>
+                    <p className="text-xs font-bold text-stone-900 leading-none">Verified Daily</p>
                     <p className="text-[10px] text-stone-500 font-medium mt-1">Hand-checked</p>
                   </div>
                 </div>
@@ -44,7 +44,7 @@ export default function AsideStoreReview(){
                     <TreePine className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-xs font-black text-stone-900 leading-none">8,420</p>
+                    <p className="text-xs font-bold text-stone-900 leading-none">8,420</p>
                     <p className="text-[10px] text-stone-500 font-medium mt-1">Trees Planted</p>
                   </div>
                 </div>

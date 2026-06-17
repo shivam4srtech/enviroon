@@ -80,7 +80,7 @@ export default function ImpactfulProject() {
                   
                   {/* Status Overlay Badges */}
                   <div className="absolute top-3 left-3 z-10">
-                    <span className={`text-[9px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md border backdrop-blur-md inline-block ${
+                    <span className={`text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border backdrop-blur-md inline-block ${
                       project.status === "COMPLETED"
                         ? "bg-emerald-600 border-emerald-500 text-white"
                         : "bg-[var(--color-mint-bg)]/90 border-[var(--color-primary-green)]/20 text-[var(--color-primary-green)]"
@@ -95,7 +95,7 @@ export default function ImpactfulProject() {
                   
                   {/* Top Text Meta */}
                   <div className="space-y-2">
-                    <h3 className="text-sm font-black text-stone-900 tracking-tight leading-snug min-h-[40px] line-clamp-2">
+                    <h3 className="text-sm font-bold text-stone-900 tracking-tight leading-snug min-h-[40px] line-clamp-2">
                       {project.title}
                     </h3>
                     

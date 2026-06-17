@@ -77,7 +77,7 @@ export default function ImpactPromise() {
                     Collective Platform Impact To Date
                   </p>
                   {/* Huge Counter */}
-                  <p className="text-5xl sm:text-6xl font-black tracking-tight text-[var(--color-white)] font-mono">
+                  <p className="text-5xl sm:text-6xl font-bold tracking-tight text-[var(--color-white)] font-mono">
                     4,189,240
                   </p>
                 </div>

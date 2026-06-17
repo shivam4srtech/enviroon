@@ -53,7 +53,7 @@ export default function CategoryCouponsPage({ categoryData }) {
               <div className="inline-flex items-center space-x-1.5 text-[var(--color-primary-green)] bg-[var(--color-mint-bg)] border border-[var(--color-primary-green)]/10 px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5" /> Curated Collection
               </div>
-              <h1 className="text-2xl sm:text-4xl font-black text-[var(--color-deep-green)] tracking-tight">
+              <h1 className="text-2xl sm:text-4xl font-bold text-[var(--color-deep-green)] tracking-tight">
                 {currentCategory.name} Coupons
               </h1>
               <p className="text-xs sm:text-sm text-[var(--color-gray-text)] leading-relaxed">
@@ -65,8 +65,8 @@ export default function CategoryCouponsPage({ categoryData }) {
           {/* Right Block: Dynamic Eco-Tracker Scoreboard Badge */}
           <div className="bg-gradient-to-br from-[var(--color-deep-green)] to-[#0B251A] text-white p-5 rounded-2xl shadow-inner flex flex-row lg:flex-col items-center justify-between lg:justify-center gap-4 lg:text-center min-w-[240px] border border-[var(--color-primary-green)]/20 relative z-10 flex-shrink-0">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-widest text-[var(--color-primary-green)]">Eco System Contribution</p>
-              <h4 className="text-xl font-black text-[var(--color-white)] tracking-tight mt-0.5 font-mono">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--color-primary-green)]">Eco System Contribution</p>
+              <h4 className="text-xl font-bold text-[var(--color-white)] tracking-tight mt-0.5 font-mono">
                 {currentCategory.treesPlantedThisMonth} Trees
               </h4>
               <p className="text-[11px] text-[var(--color-gray-text)]/80 mt-0.5">Planted by users in this category this month</p>
@@ -80,7 +80,7 @@ export default function CategoryCouponsPage({ categoryData }) {
 
         {/* ================= 2. SUB-BAR FILTERS & METRICS ================= */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[var(--color-white)] p-4 rounded-2xl border border-[var(--color-border-soft)] shadow-sm">
-          <div className="flex items-center space-x-2 text-xs font-black text-[var(--color-deep-green)] uppercase tracking-wide">
+          <div className="flex items-center space-x-2 text-xs font-bold text-[var(--color-deep-green)] uppercase tracking-wide">
             <Filter className="w-4 h-4 text-[var(--color-primary-green)]" />
             <span>Filter Framework:</span>
           </div>
@@ -114,10 +114,10 @@ export default function CategoryCouponsPage({ categoryData }) {
               <div className="flex items-center justify-between gap-2 mb-3">
                 <div className="flex items-center space-x-2">
                   {/* Brand Profile Placeholder */}
-                  <div className="w-7 h-7 rounded-lg bg-[var(--color-mint-bg)] text-[var(--color-primary-green)] text-2xl font-black flex items-center justify-center flex-shrink-0 border border-[var(--color-primary-green)]/10 shadow-sm">
+                  <div className="w-7 h-7 rounded-lg bg-[var(--color-mint-bg)] text-[var(--color-primary-green)] text-2xl font-bold flex items-center justify-center flex-shrink-0 border border-[var(--color-primary-green)]/10 shadow-sm">
                     <span className="text-[11px] uppercase tracking-tighter">{coupon.store.slice(0,2)}</span>
                   </div>
-                  <span className="text-xs font-black text-[var(--color-deep-green)] tracking-tight">
+                  <span className="text-xs font-bold text-[var(--color-deep-green)] tracking-tight">
                     {coupon.store}
                   </span>
                 </div>
@@ -137,7 +137,7 @@ export default function CategoryCouponsPage({ categoryData }) {
               {/* Main Content Info Block */}
               <div className="space-y-2 flex-1">
                 <div className="flex items-baseline space-x-2">
-                  <span className="text-xl font-black text-[var(--color-primary-green)] tracking-tight">
+                  <span className="text-xl font-bold text-[var(--color-primary-green)] tracking-tight">
                     {coupon.discount}
                   </span>
                 </div>
@@ -182,7 +182,7 @@ export default function CategoryCouponsPage({ categoryData }) {
                   {/* Primary Trigger Button Action */}
                   <Link
                     href={"/single-store"}
-                    className="bg-[var(--color-deep-green)] hover:bg-[var(--color-primary-green)] text-white text-[11px] font-black tracking-wide uppercase px-3 py-2 rounded-xl shadow-md transition-all flex items-center space-x-1">
+                    className="bg-[var(--color-deep-green)] hover:bg-[var(--color-primary-green)] text-white text-[11px] font-bold tracking-wide uppercase px-3 py-2 rounded-xl shadow-md transition-all flex items-center space-x-1">
                     <span>Get Code</span>
                   </Link>
                 </div>
@@ -199,7 +199,7 @@ export default function CategoryCouponsPage({ categoryData }) {
             <ShieldCheck className="w-4 h-4 text-[var(--color-primary-green)] flex-shrink-0" />
             <span>All codes mapped above are actively verified against merchant affiliate frameworks down to real-time sync windows.</span>
           </div>
-          <div className="flex items-center space-x-1 text-[10px] font-black text-[var(--color-deep-green)] uppercase bg-white border px-2.5 py-1 rounded-md shadow-sm">
+          <div className="flex items-center space-x-1 text-[10px] font-bold text-[var(--color-deep-green)] uppercase bg-white border px-2.5 py-1 rounded-md shadow-sm">
             <Clock className="w-3.5 h-3.5 text-[var(--color-primary-green)]" />
             <span>Next Refresh Cycle: 10 Mins</span>
           </div>

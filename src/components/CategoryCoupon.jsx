@@ -143,7 +143,7 @@ export default function CategoryCoupon() {
         {/* ================= LEFT ASIDE PANEL: CATEGORY SELECTOR LAYER ================= */}
         <aside className="lg:col-span-3 space-y-6 w-full">
           <div className="bg-white border border-stone-200/80 rounded-2xl p-4 shadow-3xs text-left">
-            <h3 className="text-xs font-black text-stone-400 uppercase tracking-wider mb-3 px-2">
+            <h3 className="text-xs font-bold text-stone-400 uppercase tracking-wider mb-3 px-2">
               Categories
             </h3>
             <nav className="space-y-1">
@@ -215,7 +215,7 @@ export default function CategoryCoupon() {
                           className="max-w-full max-h-full object-contain filter"
                           onError={(e) => {
                             e.target.style.display = 'none';
-                            e.target.parentNode.innerHTML = `<span class="text-xs font-black text-stone-400 tracking-tighter">${coupon.storeName}</span>`;
+                            e.target.parentNode.innerHTML = `<span class="text-xs font-bold text-stone-400 tracking-tighter">${coupon.storeName}</span>`;
                           }}
                         />
                       </div>
@@ -224,13 +224,13 @@ export default function CategoryCoupon() {
                       <div className="space-y-1.5 flex-1 text-left w-full">
                         <div className="flex flex-wrap items-center gap-2">
                           {coupon.isFeatured && (
-                            <span className="bg-[#EAF7EF] text-[var(--color-primary-green)] text-[9px] font-black tracking-wider px-2 py-0.5 rounded-sm uppercase border border-emerald-100 inline-block">
+                            <span className="bg-[#EAF7EF] text-[var(--color-primary-green)] text-[9px] font-bold tracking-wider px-2 py-0.5 rounded-sm uppercase border border-emerald-100 inline-block">
                               FEATURED
                             </span>
                           )}
                         </div>
                         
-                        <h3 className="text-base sm:text-lg font-black text-stone-900 tracking-tight leading-tight">
+                        <h3 className="text-base sm:text-lg font-bold text-stone-900 tracking-tight leading-tight">
                           {coupon.title}
                         </h3>
                         <p className="text-xs text-stone-500 font-semibold leading-relaxed">

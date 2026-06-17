@@ -105,7 +105,7 @@ export default function ContactUsPage() {
         
         {/* ================= 1. PAGE CORE HERO INTRO ================= */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <div className="inline-flex items-center space-x-1.5 text-xs font-black uppercase tracking-widest text-[var(--color-primary-green)] bg-[var(--color-mint-bg)] border border-[var(--color-primary-green)]/10 px-3 py-1 rounded-full">
+          <div className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-widest text-[var(--color-primary-green)] bg-[var(--color-mint-bg)] border border-[var(--color-primary-green)]/10 px-3 py-1 rounded-full">
             <MessageSquare className="w-3.5 h-3.5 animate-pulse" />
             <span>Open Communications Matrix</span>
           </div>
@@ -129,7 +129,7 @@ export default function ContactUsPage() {
               
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-lg font-black tracking-tight text-white">Contact Footprints</h3>
+                  <h3 className="text-lg font-bold tracking-tight text-white">Contact Footprints</h3>
                   <p className="text-xs text-stone-400 mt-1">Direct verification monitoring centers available Mon–Fri.</p>
                 </div>
 
@@ -140,7 +140,7 @@ export default function ContactUsPage() {
                       <MapPin className="w-4 h-4" />
                     </div>
                     <div>
-                      <p className="text-[10px] font-black uppercase tracking-wider text-stone-400">HQ Eco-Campus</p>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-stone-400">HQ Eco-Campus</p>
                       <p className="text-xs font-bold text-stone-200 leading-snug mt-0.5">742 Canopy Ringway, Suite 400<br />San Francisco, CA 94103</p>
                     </div>
                   </div>
@@ -151,7 +151,7 @@ export default function ContactUsPage() {
                       <Mail className="w-4 h-4" />
                     </div>
                     <div>
-                      <p className="text-[10px] font-black uppercase tracking-wider text-stone-400">Electronic Mailbox</p>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-stone-400">Electronic Mailbox</p>
                       <a href="mailto:support@enviroon.com" className="text-xs font-bold text-stone-200 hover:text-[var(--color-primary-green)] transition-colors block mt-0.5">
                         operations@enviroon.com
                       </a>
@@ -164,7 +164,7 @@ export default function ContactUsPage() {
                       <Phone className="w-4 h-4" />
                     </div>
                     <div>
-                      <p className="text-[10px] font-black uppercase tracking-wider text-stone-400">Voice Link</p>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-stone-400">Voice Link</p>
                       <a href="tel:+1800555326" className="text-xs font-bold text-stone-200 hover:text-[var(--color-primary-green)] transition-colors block mt-0.5">
                         +1 (800) 555-ECO-DEAL
                       </a>
@@ -180,17 +180,17 @@ export default function ContactUsPage() {
                     <TreePine className="w-4 h-4 animate-bounce" />
                   </div>
                   <div>
-                    <h5 className="text-xs font-black text-white leading-none">Guaranteed Match</h5>
+                    <h5 className="text-xs font-bold text-white leading-none">Guaranteed Match</h5>
                     <p className="text-[10px] text-stone-400 mt-1">Every inbound message roots 1 real tree</p>
                   </div>
                 </div>
-                <span className="text-[10px] font-mono font-black text-white bg-[var(--color-primary-green)] px-2 py-0.5 rounded">Active</span>
+                <span className="text-[10px] font-mono font-bold text-white bg-[var(--color-primary-green)] px-2 py-0.5 rounded">Active</span>
               </div>
             </div>
 
             {/* Premium Social Ecosystem Anchors Frame */}
             <div className="bg-white border border-[var(--color-border-soft)] rounded-2xl p-5 shadow-md space-y-3">
-              <p className="text-[11px] font-black text-stone-400 uppercase tracking-widest text-center sm:text-left">
+              <p className="text-[11px] font-bold text-stone-400 uppercase tracking-widest text-center sm:text-left">
                 Join Our Digital Ecosystem
               </p>
               <div className="grid grid-cols-4 gap-2.5">
@@ -231,7 +231,7 @@ export default function ContactUsPage() {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <h3 className="text-2xl font-black text-stone-900 tracking-tight">Message Planted Successfully</h3>
+                    <h3 className="text-2xl font-bold text-stone-900 tracking-tight">Message Planted Successfully</h3>
                     <p className="text-xs text-stone-500 max-w-sm mx-auto leading-relaxed">
                       Your note is on its way to Enviroon. We also sent a copy to your inbox so you have the full trail.
                     </p>
@@ -241,7 +241,7 @@ export default function ContactUsPage() {
                       setIsSubmitted(false);
                       setErrors({});
                     }}
-                    className="text-xs font-black text-[var(--color-primary-green)] bg-[var(--color-mint-bg)] border border-[var(--color-primary-green)]/20 px-4 py-2 rounded-xl hover:bg-[var(--color-primary-green)] hover:text-white transition-all uppercase tracking-wide"
+                    className="text-xs font-bold text-[var(--color-primary-green)] bg-[var(--color-mint-bg)] border border-[var(--color-primary-green)]/20 px-4 py-2 rounded-xl hover:bg-[var(--color-primary-green)] hover:text-white transition-all uppercase tracking-wide"
                   >
                     Send Another Transmission
                   </button>
@@ -258,7 +258,7 @@ export default function ContactUsPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* User Full Name Input Field Row */}
                     <div className="space-y-1">
-                      <label htmlFor="name" className="text-[11px] font-black text-stone-500 uppercase tracking-wide block">Your Identity Name</label>
+                      <label htmlFor="name" className="text-[11px] font-bold text-stone-500 uppercase tracking-wide block">Your Identity Name</label>
                       <input
                         type="text"
                         id="name"
@@ -280,7 +280,7 @@ export default function ContactUsPage() {
 
                     {/* Return Destination Identity Electronic Address Mailbox */}
                     <div className="space-y-1">
-                      <label htmlFor="email" className="text-[11px] font-black text-stone-500 uppercase tracking-wide block">Electronic Mailbox Address</label>
+                      <label htmlFor="email" className="text-[11px] font-bold text-stone-500 uppercase tracking-wide block">Electronic Mailbox Address</label>
                       <input
                         type="email"
                         id="email"
@@ -303,7 +303,7 @@ export default function ContactUsPage() {
 
                   {/* Context Categorization Routing Selector Dropdown */}
                   <div className="space-y-1">
-                    <label htmlFor="subject" className="text-[11px] font-black text-stone-500 uppercase tracking-wide block">Context Transmission Category</label>
+                    <label htmlFor="subject" className="text-[11px] font-bold text-stone-500 uppercase tracking-wide block">Context Transmission Category</label>
                     <select
                       id="subject"
                       name="subject"
@@ -328,7 +328,7 @@ export default function ContactUsPage() {
 
                   {/* High Density Narrative Package Core Message Box */}
                   <div className="space-y-1">
-                    <label htmlFor="message" className="text-[11px] font-black text-stone-500 uppercase tracking-wide block">Core Message Payload <span className="text-stone-400">(Optional)</span></label>
+                    <label htmlFor="message" className="text-[11px] font-bold text-stone-500 uppercase tracking-wide block">Core Message Payload <span className="text-stone-400">(Optional)</span></label>
                     <textarea
                       id="message"
                       name="message"
@@ -352,7 +352,7 @@ export default function ContactUsPage() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-[#1F7A4D] hover:bg-[#0B3D2E] disabled:bg-stone-300 disabled:cursor-not-allowed text-white text-xs font-black tracking-wider uppercase py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center space-x-2 group relative overflow-hidden"
+                    className="w-full bg-[#1F7A4D] hover:bg-[#0B3D2E] disabled:bg-stone-300 disabled:cursor-not-allowed text-white text-xs font-bold tracking-wider uppercase py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center space-x-2 group relative overflow-hidden"
                   >
                     {isSubmitting ? (
                       <>
@@ -380,7 +380,7 @@ export default function ContactUsPage() {
             <HelpCircle className="w-4 h-4 text-[var(--color-primary-green)] flex-shrink-0" />
             <span>Looking for instant answers regarding verification sync pipelines or store voucher submittals?</span>
           </div>
-          <a href="/faq" className="text-[10px] font-black text-[var(--color-deep-green)] uppercase bg-white border border-[var(--color-border-soft)] px-3 py-1.5 rounded-md shadow-sm hover:bg-[var(--color-mint-bg)]/20 transition-all flex-shrink-0">
+          <a href="/faq" className="text-[10px] font-bold text-[var(--color-deep-green)] uppercase bg-white border border-[var(--color-border-soft)] px-3 py-1.5 rounded-md shadow-sm hover:bg-[var(--color-mint-bg)]/20 transition-all flex-shrink-0">
             Read Global Documentation
           </a>
         </div>

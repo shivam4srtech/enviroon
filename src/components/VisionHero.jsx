@@ -97,7 +97,7 @@ export default function VisionHero() {
                 </div>
                 <div className="flex-1">
                   <p className="text-[11px] font-bold text-[var(--color-deep-green)] uppercase tracking-wider">03. Automatic Reforestation</p>
-                  <p className="text-sm font-black text-[var(--color-deep-green)]">+10 Native Trees Securely Planted</p>
+                  <p className="text-sm font-bold text-[var(--color-deep-green)]">+10 Native Trees Securely Planted</p>
                   <p className="text-xs text-[var(--color-gray-text)] mt-1">Monitored via third-party satellite ledgers.</p>
                 </div>
               </div>

@@ -30,7 +30,7 @@ export default function EcoCTA() {
               <Trees className="w-6 h-6 text-[var(--color-accent-yellow)]" />
             </div>
 
-            <h2 className="text-3xl sm:text-5xl font-black tracking-tight leading-[1.2]">
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.2]">
               Turn Everyday Purchases <br className="hidden sm:inline" />
               Into <span className="text-[var(--color-accent-yellow)]">Climate Action</span>
             </h2>

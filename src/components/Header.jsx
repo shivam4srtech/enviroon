@@ -12,7 +12,6 @@ export default function Header() {
 
   // Unified Single Data Structure for Global Route Maintenance
   const navigationLinks = [
-    { name: "Home", href: "/" },
     { name: "Our Project", href: "/our-project" },
     { name: "Category", href: "/store-category" },
     { name: "Store", href: "/stores" },
@@ -60,7 +59,7 @@ export default function Header() {
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#1F7A4D] group-hover:bg-[#0B3D2E] flex items-center justify-center shadow-md shadow-[#1F7A4D]/20 transition-colors duration-300">
               <Leaf className="w-4 h-4 sm:w-5 sm:h-5 text-white transform group-hover:rotate-12 transition-transform duration-300" />
             </div>
-            <span className="text-lg sm:text-xl font-black text-[#0B3D2E] tracking-tight">
+            <span className="text-lg sm:text-xl font-bold text-[#0B3D2E] tracking-tight">
               Envir<span className="text-[#1F7A4D] group-hover:text-[#0B3D2E] transition-colors duration-300">oon</span>
             </span>
           </Link>
@@ -73,13 +72,13 @@ export default function Header() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`text-sm font-semibold px-4 py-2 rounded-xl transition-all duration-200 relative group ${
+                  className={`text-sm font-semibold md:px-4 px-2 py-2 rounded-xl transition-all duration-200 relative group ${
                     isActive 
                       ? "text-[#1F7A4D] " 
                       : "text-[#5F6B63] hover:text-[#1F7A4D] hover:bg-[#1F7A4D]/5"
                   }`}
                 >
-                  <span className="uppercase">{link.name}</span>
+                  <span className="uppercase md:text-[.85rem] text-[.75rem]">{link.name}</span>
                   
                   {/* Underline Micro Animation Slider */}
                   <span className={`absolute bottom-1.5 left-4 right-4 h-0.5 bg-[#1F7A4D] rounded-full transition-all duration-300 ${
@@ -94,7 +93,7 @@ export default function Header() {
           <div className="hidden md:flex items-center">
             <Link
                href={'/stores'}
-               className="bg-[#1F7A4D] hover:bg-[#0B3D2E] text-white px-5 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-black shadow-md shadow-[#1F7A4D]/10 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 flex items-center space-x-1.5 group">
+               className="bg-[#1F7A4D] hover:bg-[#0B3D2E] text-white px-3 sm:px-6 py-2.5 rounded text-xs sm:text-sm font-bold shadow-md shadow-[#1F7A4D]/10 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 flex items-center space-x-1.5 group">
               <span>Get Started</span>
               <ArrowRight className="w-3.5 h-3.5 opacity-80 group-hover:translate-x-0.5 transition-transform" />
             </Link>
@@ -134,7 +133,7 @@ export default function Header() {
                 key={link.name}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className={`block px-4 py-3 rounded-xl text-sm font-black transition-all ${
+                className={`block px-4 py-3 rounded-xl text-sm font-bold transition-all ${
                   isActive
                     ? "bg-[#1F7A4D] text-white shadow-md shadow-[#1F7A4D]/10"
                     : "text-[#5F6B63] hover:bg-[#1F7A4D]/10 hover:text-[#1F7A4D]"
@@ -146,7 +145,7 @@ export default function Header() {
           })}
           
           <div className="pt-4 border-t border-[#1F7A4D]/10 mt-2">
-            <button className="w-full bg-[#1F7A4D] hover:bg-[#0B3D2E] text-white py-3 rounded-xl text-sm font-black shadow-md transition-all flex items-center justify-center space-x-1.5">
+            <button className="w-full bg-[#1F7A4D] hover:bg-[#0B3D2E] text-white py-3 rounded-xl text-sm font-bold shadow-md transition-all flex items-center justify-center space-x-1.5">
               <span>Get Started</span>
               <ArrowRight className="w-4 h-4" />
             </button>

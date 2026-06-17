@@ -28,7 +28,7 @@ export default function CouponSummary({ storeName }) {
           <div className="inline-flex items-center space-x-1.5 text-[var(--color-primary-green)] bg-[var(--color-mint-bg)] border border-[var(--color-primary-green)]/10 px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider">
             <ShieldCheck className="w-3..5 h-3.5" /> Instant Activation
           </div>
-          <h2 className="text-xl sm:text-2xl font-black text-[var(--color-deep-green)] tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-[var(--color-deep-green)] tracking-tight">
             Coupon Summary for {currentStore}
           </h2>
         </div>
@@ -44,7 +44,7 @@ export default function CouponSummary({ storeName }) {
       <div className="divide-y divide-[var(--color-border-soft)]">
         
         {/* Table/Grid Header Column Indicators - Hidden on mobile screens */}
-        <div className="hidden md:grid grid-cols-12 gap-4 px-8 py-4 bg-[var(--color-mint-bg)]/30 text-xs font-black text-[var(--color-deep-green)] uppercase tracking-wider">
+        <div className="hidden md:grid grid-cols-12 gap-4 px-8 py-4 bg-[var(--color-mint-bg)]/30 text-xs font-bold text-[var(--color-deep-green)] uppercase tracking-wider">
           <div className="col-span-3 flex items-center"><ListFilter className="w-3.5 h-3.5 mr-2" /> Discount Value</div>
           <div className="col-span-7">Offer Specifications & Target Link</div>
           <div className="col-span-2 text-right">Impact Value</div>
@@ -70,7 +70,7 @@ export default function CouponSummary({ storeName }) {
               </span>
               
               {/* Type tag indicator shown on mobile devices explicitly */}
-              <span className="md:hidden ml-3 text-[10px] uppercase font-black tracking-widest text-[var(--color-gray-text)] bg-[var(--color-mint-bg)] px-2 py-0.5 rounded border border-[var(--color-border-soft)]">
+              <span className="md:hidden ml-3 text-[10px] uppercase font-bold tracking-widest text-[var(--color-gray-text)] bg-[var(--color-mint-bg)] px-2 py-0.5 rounded border border-[var(--color-border-soft)]">
                 {item.type}
               </span>
             </div>

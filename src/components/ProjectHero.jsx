@@ -22,7 +22,7 @@ export default function ProjectHero() {
           </div>
 
           {/* Main Headline */}
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[var(--color-deep-green)] tracking-tight leading-[1.15]">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[var(--color-deep-green)] tracking-tight leading-[1.15]">
             Transparent Forests, <br />
             <span className="text-[var(--color-primary-green)]">Tracked Every Step</span> of the Way.
           </h1>

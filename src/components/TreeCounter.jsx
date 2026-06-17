@@ -36,7 +36,7 @@ export default function TreeCounter() {
               
               <div className="space-y-1">
                 <p className="text-sm font-bold text-[var(--color-gray-text)] uppercase tracking-wider">Total Trees Funded Globally</p>
-                <h3 className="text-5xl sm:text-6xl font-black text-[var(--color-deep-green)] font-mono tracking-tight">
+                <h3 className="text-5xl sm:text-6xl font-bold text-[var(--color-deep-green)] font-mono tracking-tight">
                   4,189,240
                 </h3>
               </div>
@@ -64,7 +64,7 @@ export default function TreeCounter() {
                   </div>
                   <div className="space-y-1">
                     <h4 className="text-xs font-bold text-[var(--color-gray-text)] uppercase tracking-wider">{metric.title}</h4>
-                    <p className="text-xl sm:text-2xl font-black text-[var(--color-deep-green)] tracking-tight">{metric.value}</p>
+                    <p className="text-xl sm:text-2xl font-bold text-[var(--color-deep-green)] tracking-tight">{metric.value}</p>
                   </div>
                   <p className="text-xs text-[var(--color-gray-text)] leading-relaxed">{metric.description}</p>
                 </div>

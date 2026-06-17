@@ -26,7 +26,7 @@ export default function MakesImpact() {
 
           {/* Marketing Copy Block */}
           <div className="space-y-1">
-            <h3 className="text-sm sm:text-base font-black text-stone-900 tracking-tight">
+            <h3 className="text-sm sm:text-base font-bold text-stone-900 tracking-tight">
               Every purchase makes an impact.
             </h3>
             <p className="text-xs sm:text-sm text-stone-500 font-semibold leading-relaxed max-w-xl">

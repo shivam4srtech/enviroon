@@ -58,17 +58,17 @@ export default function SingleStorePage() {
        
 
         {/* 3. Main Two-Column Architecture Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           
           {/* LEFT BLOCK: Coupons & FAQs (8 Columns on Desktop) */}
-          <main className="lg:col-span-8 space-y-12">
+          <main className="md:col-span-8 space-y-12">
             
             {/* Coupons Section */}
-            <div className="space-y-6">
+            <div className="space-y-3">
               <div className="flex items-center space-x-2">
                 <Gift className="w-5 h-5 text-[var(--color-primary-green)]" />
-                <h2 className="text-xl font-extrabold text-[var(--color-deep-green)] tracking-tight">
-                  Available Coupons & Planting Activators
+                <h2 className="text-xl font-bold text-[var(--color-deep-green)] tracking-tight">
+                  Available Coupons & Deals
                 </h2>
               </div>
 
@@ -82,7 +82,7 @@ export default function SingleStorePage() {
           </main>
 
           {/* ASIDE BLOCK: Related Stores (4 Columns on Desktop) */}
-          <aside className="lg:col-span-4 space-y-6">
+          <aside className="md:col-span-4 md:space-y-4 space-y-3">
             <AboutStrAside/>
             <AsideStoreReview/>
             <WhyShopAside/>

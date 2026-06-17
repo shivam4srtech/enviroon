@@ -29,10 +29,10 @@ export default function StoreFaqs(){
     return(
         <>
                 {/* Stunning Accordion FAQs Section */}
-            <div className="bg-[var(--color-white)] border border-[var(--color-border-soft)] rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="bg-[var(--color-white)] border border-[var(--color-border-soft)] rounded-3xl p-3 sm:p-8 shadow-sm md:space-y-6 space-y-3">
               <div className="flex items-center space-x-2 border-b border-[var(--color-border-soft)] pb-4">
                 <HelpCircle className="w-5 h-5 text-[var(--color-primary-green)]" />
-                <h2 className="text-xl font-extrabold text-[var(--color-deep-green)] tracking-tight">
+                <h2 className="md:text-xl text-lg font-bold text-[var(--color-deep-green)] tracking-tight">
                   Frequently Asked Questions
                 </h2>
               </div>
@@ -43,11 +43,11 @@ export default function StoreFaqs(){
                   return (
                     <div 
                       key={index} 
-                      className="border border-[var(--color-border-soft)] rounded-xl overflow-hidden transition-colors duration-200 bg-[var(--color-white)]"
+                      className="border border-[var(--color-border-soft)] md:rounded-xl rounded overflow-hidden transition-colors duration-200 bg-[var(--color-white)]"
                     >
                       <button
                         onClick={() => toggleFaq(index)}
-                        className="w-full flex items-center justify-between p-4 text-left font-bold text-sm text-[var(--color-dark-text)] hover:bg-[var(--color-mint-bg)]/20 transition-colors"
+                        className="w-full flex items-center justify-between md:p-4 p-2 text-left font-bold sm:text-sm text-xs text-[var(--color-dark-text)] hover:bg-[var(--color-mint-bg)]/20 transition-colors"
                       >
                         <span className="pr-4">{faq.question}</span>
                         {isOpen ? (
@@ -62,7 +62,7 @@ export default function StoreFaqs(){
                           isOpen ? "max-h-40 border-t border-[var(--color-border-soft)]" : "max-h-0"
                         }`}
                       >
-                        <p className="p-4 text-xs sm:text-sm text-[var(--color-gray-text)] bg-[var(--color-mint-bg)]/10 leading-relaxed">
+                        <p className="md:p-4 p-2 text-xs sm:text-sm text-[var(--color-gray-text)] bg-[var(--color-mint-bg)]/10 leading-relaxed">
                           {faq.answer}
                         </p>
                       </div>

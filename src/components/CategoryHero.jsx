@@ -31,7 +31,7 @@ export default function CategoryHero({ categoryTitle = "Coupons & Deals" }) {
 
         {/* ================= TYPOGRAPHY MARKETING STACK ================= */}
         <div className="space-y-3 text-left max-w-xl md:max-w-2xl">
-          <h1 className="text-3xl sm:text-4xl md:text-[42px] font-black text-stone-950 tracking-tight leading-none">
+          <h1 className="text-3xl sm:text-4xl md:text-[42px] font-bold text-stone-950 tracking-tight leading-none">
             {categoryTitle}
           </h1>
           

@@ -11,7 +11,7 @@ export default function AboutCouponsWidget() {
       
       {/* Structural Copy Block Elements */}
       <div className="relative z-10 space-y-4 max-w-[90%] pb-6">
-        <h3 className="text-xs font-black text-stone-900 uppercase tracking-tight">
+        <h3 className="text-xs font-bold text-stone-900 uppercase tracking-tight">
           About Enviroon Coupons
         </h3>
         
@@ -28,7 +28,7 @@ export default function AboutCouponsWidget() {
         <div className="pt-1">
           <Link
             href="/how-it-works"
-            className="inline-flex items-center space-x-1 text-xs font-black text-[var(--color-primary-green)] hover:underline group"
+            className="inline-flex items-center space-x-1 text-xs font-bold text-[var(--color-primary-green)] hover:underline group"
           >
             <span>Learn How It Works</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
