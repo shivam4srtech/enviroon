@@ -97,9 +97,9 @@ export default function CouponCard({ storeName = "IUGA" }) {
                   {coupon.title}
                 </h3>
                 
-                <p className="text-xs text-stone-500 font-medium leading-relaxed max-w-xl">
+                <h4 className="text-xs text-stone-500 font-medium leading-relaxed max-w-xl">
                   {coupon.description}
-                </p>
+                </h4>
                 
                 {/* Meta Validation Indicators */}
                 <div className="flex flex-wrap items-center justify-start gap-x-3 gap-y-1 text-xs text-stone-400 font-medium pt-0.5">

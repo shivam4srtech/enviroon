@@ -87,15 +87,7 @@ export default function StoreHero({ storeName = "IUGA", logoSrc, storeUrl = "www
                   <ExternalLink className="w-3.5 h-3.5 flex-shrink-0 group-hover:translate-x-0.5 transition-transform" />
                 </a>
 
-                <a 
-                  href={`https://${storeUrl}`} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-xs font-bold text-stone-500 hover:text-[var(--color-primary-green,#0B3D2E)] transition-colors md:inline-flex items-center gap-1 underline decoration-stone-300 underline-offset-4 py-1 hidden "
-                >
-                  <span>{storeUrl}</span>
-                  <ExternalLink className="w-3 h-3 text-stone-400" />
-                </a>
+              
               </div>
 
             </div>
