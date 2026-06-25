@@ -6,23 +6,15 @@ import {
   Home, Sparkles, Search, TreePine, ArrowUpRight, TrendingUp 
 } from "lucide-react";
 import Link from "next/link";
-export default function AllCategoriesGrid() {
+export default function AllCategoriesGrid({ categoriesData = [] }) {
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Comprehensive static database configuration for categories mapping customized icons
-  const categoriesData = [
-    { name: "Electronics & Tech", description: "Energy Star hardware, certified renewed smartphones, and eco-peripherals.", count: 42, planted: "24K", icon: Laptop, color: "from-blue-500 to-indigo-600" },
-    { name: "Sports & Outdoors", description: "Recycled performance activewear, sustainable camping gear, and circular bicycles.", count: 28, planted: "18K", icon: Bike, color: "from-emerald-500 to-teal-600" },
-    { name: "Fashion & Apparel", description: "Organic cotton textiles, fair-trade garments, and ethical footwear choices.", count: 56, planted: "31K", icon: Shirt, color: "from-rose-500 to-pink-600" },
-    { name: "Eco Ecommerce", description: "Zero-waste marketplaces, plastic-free essentials, and green shipping partners.", count: 35, planted: "19K", icon: ShoppingBag, color: "from-amber-500 to-orange-600" },
-    { name: "Health & Beauty", description: "Cruelty-free cosmetics, biodegradable packaging, and organic supplements.", count: 22, planted: "12K", icon: HeartPulse, color: "from-purple-500 to-violet-600" },
-    { name: "Travel & Leisure", description: "Carbon-offset hotel bookings, eco-resorts, and sustainable luggage solutions.", count: 19, planted: "9K", icon: Plane, color: "from-sky-500 to-blue-600" },
-    { name: "Home & Living", description: "Sustainably sourced furniture, solar appliances, and non-toxic cleaning formulas.", count: 31, planted: "15K", icon: Home, color: "from-lime-600 to-green-700" },
-    { name: "Gifts & Novelties", description: "Upcycled artisanal goods, tree-planting certificates, and circular wrap supplies.", count: 14, planted: "6K", icon: Sparkles, color: "from-fuchsia-500 to-purple-600" }
-  ];
+  const icons = [Laptop, Bike, Shirt, ShoppingBag, HeartPulse, Plane, Home, Sparkles];
+  const colors = ["from-blue-500 to-indigo-600", "from-emerald-500 to-teal-600", "from-rose-500 to-pink-600", "from-amber-500 to-orange-600", "from-purple-500 to-violet-600", "from-sky-500 to-blue-600", "from-lime-600 to-green-700", "from-fuchsia-500 to-purple-600"];
+  const categories = categoriesData.map((category, index) => ({ ...category, count: category.coupon_count, planted: Number(category.trees_planted || 0).toLocaleString(), icon: icons[index % icons.length], color: colors[index % colors.length] }));
 
   // Live client-side filtering matrix
-  const filteredCategories = categoriesData.filter((cat) =>
+  const filteredCategories = categories.filter((cat) =>
     cat.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
@@ -66,7 +58,7 @@ export default function AllCategoriesGrid() {
 
             return (
               <Link
-                href={"category/single"}
+                href={`/category/${category.slug}`}
                 key={index}
                 className="bg-[var(--color-card-bg)] border border-[var(--color-border-soft)] hover:border-[var(--color-primary-green)]/30 rounded-2xl p-5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group cursor-pointer relative overflow-hidden bg-white"
               >

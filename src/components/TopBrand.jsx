@@ -1,26 +1,13 @@
 "use client";
 
 import React, { useRef } from "react";
-import Image from "next/image";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
+import Link from "next/link";
 
-export default function TopBrand() {
+export default function TopBrand({ brands = [] }) {
   const sliderRef = useRef(null);
 
   // High-fidelity asset layout mapping the brand targets in image_093182.png exactly
-  const brands = [
-    { id: 1, name: "Amazon", logo: "/images/amazon_logo.svg" },
-    { id: 2, name: "Walmart", logo: "/images/walmart_logo.png" },
-    { id: 3, name: "Target", logo: "/images/target_logo.svg" },
-    { id: 4, name: "Best Buy", logo: "/images/best_buy_logo.svg" },
-    { id: 5, name: "Expedia", logo: "/images/expedia.svg" },
-    { id: 7, name: "Nike", logo: "/images/neke_logo.svg" },
-    { id: 8, name: "Ulta Beauty", logo: "/images/ulta_beauty.png" },
-    { id: 9, name: "Cloud Flair", logo: "/images/cloudflair.png" },
-    { id: 10, name: "Hanky Panky", logo: "/images/hanky_panky.svg" },
-    { id: 11, name: "Moozii", logo: "/images/moozii.avif" },
-  ];
-
   const scrollSlider = (direction) => {
     if (sliderRef.current) {
       const { scrollLeft, clientWidth } = sliderRef.current;
@@ -42,10 +29,10 @@ export default function TopBrand() {
             Shop Top Brands & Plant Trees
           </h2>
           
-          <button className="inline-flex items-center space-x-1.5 text-xs font-bold text-[var(--color-primary-green)] hover:text-[var(--color-deep-green)] transition-colors group">
+          <Link href="/stores" className="inline-flex items-center space-x-1.5 text-xs font-bold text-[var(--color-primary-green)] hover:text-[var(--color-deep-green)] transition-colors group">
             <span>View All Brands</span>
             <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-          </button>
+          </Link>
         </div>
 
         {/* ================= CAROUSEL CONTROLLER SURFACE ================= */}
@@ -67,23 +54,23 @@ export default function TopBrand() {
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
             {brands.map((brand) => (
-              <div 
+              <Link href={`/stores/${brand.slug}`}
                 key={brand.id}
                 className="flex-shrink-0 snap-start snap-always"
               >
                 {/* Standardized Circular Brand Identity Shield */}
                 <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border border-stone-200/80 bg-white shadow-sm flex items-center justify-center p-5 hover:border-[var(--color-primary-green)]/40 hover:shadow-md transition-all duration-300 transform hover:scale-105 cursor-pointer relative group">
                   <div className="relative w-full h-full flex items-center justify-center">
-                    <Image
-                      src={brand.logo}
+                    {brand.logo_url ? <img
+                      src={brand.logo_url}
                       alt={`${brand.name} official partner network logo`}
                       width={70}
                       height={40}
                       className="object-contain max-h-[35px] sm:max-h-[42px] filter grayscale hover:grayscale-0 transition-all duration-300"
-                    />
+                    /> : <span className="text-sm font-bold text-stone-500">{brand.name.slice(0,3).toUpperCase()}</span>}
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
 

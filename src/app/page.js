@@ -7,18 +7,23 @@ import HomeHero from "@/components/HomeHero";
 import ImpactfulProject from "@/components/ImpactfulProject";
 import TopBrand from "@/components/TopBrand";
 import LatestRead from "@/components/LatestRead";
+import { getHomeCatalog } from "@/lib/backend";
 
-export default function Home() {
+export default async function Home() {
+  const catalog = (await getHomeCatalog()) || {};
+  const stores = catalog.stores || [];
+  const coupons = catalog.coupons || [];
+
   return (
      <>
        {/* <HomeHero/> */}
        <HomeHero/>
        <ImpactfulProject/>
-       <TopBrand/>
+       <TopBrand brands={stores}/>
        <LatestRead/>
        <HowItWorks/>
        <ImpactPromise/>
-       <LatestEcoDeals/>
+       <LatestEcoDeals deals={coupons}/>
        <BrandBenefit/>
        <EcoCTA/>
 

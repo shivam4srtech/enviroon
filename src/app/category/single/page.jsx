@@ -1,13 +1,8 @@
 
-import CategoryCoupon from "@/components/CategoryCoupon";
-import CategoryHero from "@/components/CategoryHero";
+import { redirect } from "next/navigation";
+import { getCategories } from "@/lib/backend";
 
-export default function SingleCoupponCategoryPage(){
-    return(
-        <>
-            {/* <CategoryCouponsPage/> */}
-            <CategoryHero/>
-            <CategoryCoupon/>
-        </>
-    )
+export default async function SingleCoupponCategoryPage(){
+    const categories = await getCategories();
+    redirect(categories[0] ? `/category/${categories[0].slug}` : "/store-category");
 }

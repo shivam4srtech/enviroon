@@ -1,0 +1,22 @@
+<form class="inline-coupon-form" method="post" action="/admin/coupons<%= coupon.id ? '/' + coupon.id + '?_method=PUT' : '' %>
+  <input type="hidden" name="storeId" value="<%= record.id %>">
+  <input type="hidden" name="returnTo" value="/admin/stores/<%= record.id %>/edit">
+  <label><span>Title</span><input name="title" value="<%= coupon.title || '' %>" required></label>
+  <label><span>Description</span><textarea name="description"><%= coupon.description || '' %></textarea></label>
+  <div class="row">
+    <label><span>Coupon code</span><input name="code" value="<%= coupon.code || '' %>"></label>
+    <label><span>Discount label</span><input name="discountValue" value="<%= coupon.discount_value ?? coupon.discountValue ?? '' %>" placeholder="20% off"></label>
+    <label><span>Minimum spend</span><input type="number" min="0" step="0.01" name="minimumSpend" value="<%= coupon.minimum_spend ?? coupon.minimumSpend ?? '' %>"></label>
+  </div>
+  <div class="row">
+    <label><span>Type</span><select name="couponType"><% ['code','deal'].forEach(value => { %><option value="<%= value %>" <%= (coupon.coupon_type ?? coupon.couponType ?? 'code') === value ? 'selected' : '' %>><%= value %></option><% }) %></select></label>
+    <label><span>Status</span><select name="status"><% ['draft','active','expired'].forEach(value => { %><option value="<%= value %>" <%= (coupon.status || 'draft') === value ? 'selected' : '' %>><%= value %></option><% }) %></select></label>
+  </div>
+  <div class="row">
+    <label><span>Starts at</span><input type="datetime-local" name="startsAt" value="<%= coupon.starts_at ? new Date(coupon.starts_at).toISOString().slice(0,16) : (coupon.startsAt || '') %>"></label>
+    <label><span>Ends at</span><input type="datetime-local" name="endsAt" value="<%= coupon.ends_at ? new Date(coupon.ends_at).toISOString().slice(0,16) : (coupon.endsAt || '') %>"></label>
+  </div>
+  <label><span>Terms</span><textarea name="terms"><%= coupon.terms || '' %></textarea></label>
+  <label class="check"><input type="checkbox" name="isFeatured" <%= (coupon.is_featured ?? coupon.isFeatured) ? 'checked' : '' %>> Featured coupon</label>
+  <div class="form-actions"><button class="button" type="submit"><%= coupon.id ? 'Save coupon' : 'Create coupon' %></button></div>
+</form>

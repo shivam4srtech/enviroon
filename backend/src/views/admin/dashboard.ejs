@@ -1,0 +1,15 @@
+<%- include('../partials/head', { title }) %><%- include('../partials/header') %><%- include('../partials/admin-nav') %>
+<section class="section">
+  <h1>Catalog dashboard</h1>
+  <div class="stats"><a href="/admin/categories"><strong><%= counts.categories %></strong><span>Categories</span></a><a href="/admin/stores"><strong><%= counts.stores %></strong><span>Stores</span></a><a href="/admin/coupons"><strong><%= counts.coupons %></strong><span>Coupons</span></a></div>
+</section>
+<section class="section">
+  <div class="section-title"><h2>Coupons by website</h2><a href="/admin/coupons">View all coupons</a></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Website/store</th><th>Website address</th><th>Associated coupons</th></tr></thead>
+      <tbody><% stores.forEach(store => { %><tr><td><a class="inline-link" href="/admin/stores/<%= store.id %>/edit"><strong><%= store.name %></strong></a></td><td><% if (store.website_url) { %><a class="website-link" href="<%= store.website_url %>" target="_blank" rel="noopener noreferrer"><%= store.website_url %></a><% } else { %>Not set<% } %></td><td><a class="inline-link" href="/admin/coupons?storeId=<%= store.id %>"><%= store.coupon_count %> coupons</a></td></tr><% }) %></tbody>
+    </table>
+  </div>
+</section>
+<%- include('../partials/footer') %>

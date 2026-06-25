@@ -1,9 +1,11 @@
 import AllStoresDirectory from "@/components/AllStoresDirectory";
+import { getStores } from "@/lib/backend";
 
-export default function AllStorePage(){
+export default async function AllStorePage(){
+    const stores = await getStores();
     return(
         <>
-            <AllStoresDirectory/> 
+            <AllStoresDirectory stores={stores}/>
         </>
     )
 }

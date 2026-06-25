@@ -3,14 +3,8 @@
 import React from "react";
 import Link from "next/link";
 
-export default function TopStoresWidget() {
-  const popularStores = [
-    { name: "Amazon", slug: "amazon" },
-    { name: "Walmart", slug: "walmart" },
-    { name: "Target", slug: "target" },
-    { name: "Best Buy", slug: "best-buy" },
-    { name: "Expedia", slug: "expedia" },
-  ];
+export default function TopStoresWidget({ stores = [] }) {
+  const popularStores = stores.slice(0, 5);
 
   return (
     <div className="bg-white border border-stone-200/80 rounded-2xl p-5 shadow-3xs text-left w-full">
