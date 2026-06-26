@@ -1,0 +1,94 @@
+<%- include('../partials/head', { title }) %><%- include('../partials/header') %><%- include('../partials/admin-nav') %>
+<section class="section narrow">
+  <div class="editor-heading">
+    <div>
+      <p class="eyebrow">SHEET IMPORTER</p>
+      <h1>Import stores from Google Sheet</h1>
+      <p class="panel-help">Paste a Google Sheet URL, choose sheet row numbers, and Enviroon will create/update stores, categories, coupons, and FAQs.</p>
+    </div>
+  </div>
+
+  <form class="editor import-editor" method="post" action="/admin/import">
+    <label>
+      <span>Google Sheet URL</span>
+      <input name="sheetUrl" value="<%= values.sheetUrl || '' %>" placeholder="https://docs.google.com/spreadsheets/d/.../edit#gid=0" required>
+      <small class="field-help">The sheet must be shared/exportable. Public CSV export URLs also work.</small>
+    </label>
+
+    <div class="row">
+      <label>
+        <span>Specific sheet rows</span>
+        <input name="rows" value="<%= values.rows || '' %>" placeholder="2,5,8-12">
+        <small class="field-help">Use actual sheet row numbers. Row 1 is the header.</small>
+      </label>
+      <label>
+        <span>From row</span>
+        <input type="number" min="2" name="from" value="<%= values.from || '' %>" placeholder="2">
+      </label>
+      <label>
+        <span>To row</span>
+        <input type="number" min="2" name="to" value="<%= values.to || '' %>" placeholder="20">
+      </label>
+      <label>
+        <span>Limit</span>
+        <input type="number" min="1" name="limit" value="<%= values.limit || '' %>" placeholder="Optional">
+      </label>
+    </div>
+
+    <label class="check">
+      <input type="checkbox" name="replaceCoupons" <%= values.replaceCoupons === false ? '' : 'checked' %>>
+      Replace existing coupons for imported stores
+    </label>
+
+    <div class="import-mapping">
+      <h2>Expected sheet columns</h2>
+      <p>Supported headers include: <code>store_url</code> store name or URL, <code>Aff Url</code> affiliate URL, <code>Add Coupons descriptions</code> coupon text, <code>Coupon</code> coupon codes, <code>about</code>, <code>More About Store</code>, <code>contact</code>, <code>one line below h1</code> short intro, <code>seo titles_product</code> SEO product phrase, <code>category</code>, <code>faqs</code>, <code>money-saving tips</code>, <code>Why Shop Through Enviroon?</code>, <code>image</code> logo URL or image notes, and <code>Product Description</code>. Multiple coupon descriptions and multiple coupon codes should be placed on separate lines; matching line numbers are paired together.</p>
+    </div>
+
+    <div class="form-actions">
+      <button class="button" type="submit">Import sheet rows</button>
+    </div>
+  </form>
+</section>
+
+<% if (summary) { %>
+  <section class="section">
+    <div class="section-title">
+      <div>
+        <h2>Import results</h2>
+        <p><%= summary.imported %> imported, <%= summary.failed %> failed, <%= summary.selectedRows %> selected from <%= summary.totalRows %> sheet rows.</p>
+      </div>
+      <a class="button" href="/admin/stores">View stores</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Sheet row</th><th>Status</th><th>Store</th><th>Details</th></tr>
+        </thead>
+        <tbody>
+          <% summary.results.forEach(result => { %>
+            <tr>
+              <td><%= result.row %></td>
+              <td><span class="status status-<%= result.status === 'imported' ? 'active' : 'expired' %>"><%= result.status %></span></td>
+              <td>
+                <% if (result.id) { %>
+                  <a class="inline-link" href="/admin/stores/<%= result.id %>/edit"><strong><%= result.name %></strong></a><br><small><%= result.slug %></small>
+                <% } else { %>
+                  —
+                <% } %>
+              </td>
+              <td>
+                <% if (result.status === 'imported') { %>
+                  <%= result.created ? 'Created' : 'Updated' %> · <%= result.coupons %> coupons · <%= result.faqs %> FAQs
+                <% } else { %>
+                  <span class="error"><%= result.error %></span>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+<% } %>
+<%- include('../partials/footer') %>

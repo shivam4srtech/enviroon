@@ -1,6 +1,7 @@
 import * as catalog from "../data/catalogRepository.js";
 import { categoryInput, couponInput, storeFaqInput, storeInput } from "../validation/catalog.js";
 import { removeUploadedLogo, storeUploadedLogo } from "../services/storeLogoUpload.js";
+import { importStoresFromSheet } from "../services/sheetImporter.js";
 
 const definitions = {
   categories: { singular: "Category", input: categoryInput, list: catalog.listCategories, get: catalog.getCategory, save: catalog.saveCategory, remove: catalog.deleteCategory },
@@ -26,6 +27,32 @@ export async function dashboard(request, response) {
     catalog.listStores(),
   ]);
   response.render("admin/dashboard", { title: "Admin", counts, stores });
+}
+
+export async function importForm(request, response) {
+  response.render("admin/import", {
+    title: "Import Stores",
+    values: {},
+    summary: null,
+  });
+}
+
+export async function importSheet(request, response) {
+  const values = {
+    sheetUrl: String(request.body.sheetUrl || ""),
+    rows: String(request.body.rows || ""),
+    from: String(request.body.from || ""),
+    to: String(request.body.to || ""),
+    limit: String(request.body.limit || ""),
+    replaceCoupons: request.body.replaceCoupons === "on",
+  };
+
+  const summary = await importStoresFromSheet(values);
+  response.render("admin/import", {
+    title: "Import Stores",
+    values,
+    summary,
+  });
 }
 
 export async function list(request, response) {

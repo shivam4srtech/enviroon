@@ -444,6 +444,45 @@
   backdrop-filter: blur(10px);
 }
 
+.field-help {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: .76rem;
+}
+
+.import-editor {
+  gap: 22px;
+}
+
+.import-mapping {
+  padding: 16px;
+  background: var(--mint);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+
+.import-mapping h2 {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.import-mapping p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.import-mapping code {
+  display: inline-block;
+  margin: 2px;
+  padding: 2px 6px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--deep);
+  font-weight: 800;
+}
+
 @media (max-width: 900px) {
   .store-form-grid {
     grid-template-columns: 1fr;

@@ -3,6 +3,7 @@
 import React, { useRef } from "react";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { storeSubdomainUrl } from "@/lib/storeUrls";
 
 export default function TopBrand({ brands = [] }) {
   const sliderRef = useRef(null);
@@ -54,7 +55,7 @@ export default function TopBrand({ brands = [] }) {
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
             {brands.map((brand) => (
-              <Link href={`/stores/${brand.slug}`}
+              <Link href={storeSubdomainUrl(brand.slug)}
                 key={brand.id}
                 className="flex-shrink-0 snap-start snap-always"
               >

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { TreePine, Search, ArrowRight, Layers, HelpCircle } from "lucide-react";
 import Link from "next/link";
+import { storeSubdomainUrl } from "@/lib/storeUrls";
 
 export default function AllStoresDirectory({ stores = [] }) {
   // Quick list of alphabet tracks for the navigation ribbon
@@ -129,7 +130,7 @@ export default function AllStoresDirectory({ stores = [] }) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                   {displayedItems.map((store, idx) => (
                     <Link 
-                     href={`/stores/${store.slug}`}
+                     href={storeSubdomainUrl(store.slug)}
                       key={idx}
                       className="p-3 rounded-xl border border-[var(--color-border-soft)] hover:border-[var(--color-primary-green)]/30 bg-[var(--color-card-bg)]/40 hover:bg-[var(--color-white)] transition-all flex items-center justify-between group cursor-pointer"
                     >

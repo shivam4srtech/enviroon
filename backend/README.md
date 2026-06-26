@@ -49,6 +49,16 @@ For live or LAN access, point `BACKEND_URL` at the same backend IP/domain. `BACK
 
 Store descriptions use the CKEditor 5 Classic build from the official CDN. Coupon and category descriptions remain plain text fields. The editor requires browser access to `cdn.ckeditor.com`.
 
+## Google Sheet store import
+
+The admin panel includes `/admin/import` for bulk importing stores from a Google Sheet. Paste a sheet URL, then enter specific sheet row numbers such as `2,5,8-12` or a from/to range. The importer reads the sheet as CSV, so the sheet must be shared/exportable or published as CSV.
+
+For private sheets, place a Google service-account JSON file at `backend/service_account.json`, or set `GOOGLE_SERVICE_ACCOUNT_FILE` in `.env` to its absolute path. Then share the Google Sheet with the JSON file's `client_email` address, usually something like `name@project.iam.gserviceaccount.com`, with Viewer access.
+
+Supported columns include `store_url`, `Aff Url`, `Add Coupons descriptions`, `Coupon`, `about`, `More About Store`, `contact`, `one line below h1`, `seo titles_product`, `category`, `faqs`, `money-saving tips`, `Why Shop Through Enviroon?`, `image`, and `Product Description`. The importer creates/updates stores, creates missing categories, links categories, imports coupon descriptions as active coupons, pairs coupon codes from `Coupon` by line number, imports FAQ question/answer pairs, and preserves contact/image notes/product copy inside the store rich description when there is no dedicated database field.
+
+Imported store logos are downloaded into `src/public/uploads/store-logos` and stored as internal `/uploads/store-logos/...` URLs. The importer uses an actual image URL from the `image` sheet column when present; otherwise it generates a logo.dev URL from the merchant domain, downloads that image, and stores the local upload URL.
+
 Store logos are uploaded from the store edit screen and saved under `src/public/uploads/store-logos`. Accepted formats are PNG, JPEG, WebP, and GIF, with a 2 MB limit. Coupon records intentionally have no slug because there is no coupon detail route.
 
 The store CRUD mirrors the single-store page data: hero summary, rich about content, established year, headquarters, payment methods, rating and review count, tree totals and trees per order, coupon verification messaging, about-content date, categories, SEO metadata, and store-specific FAQs. Active coupon count is derived from coupon records rather than entered manually.

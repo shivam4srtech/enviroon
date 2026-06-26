@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { storeSubdomainUrl } from "@/lib/storeUrls";
 
 export default function TopStoresWidget({ stores = [] }) {
   const popularStores = stores.slice(0, 5);
@@ -18,7 +19,7 @@ export default function TopStoresWidget({ stores = [] }) {
         {popularStores.map((store, idx) => (
           <Link
             key={idx}
-            href={`/stores/${store.slug}`}
+            href={storeSubdomainUrl(store.slug)}
             className="text-xs font-bold text-stone-600 hover:text-[var(--color-primary-green)] transition-colors block w-fit"
           >
             {store.name}

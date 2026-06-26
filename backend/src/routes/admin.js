@@ -6,6 +6,8 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 export const adminRoutes = Router();
 adminRoutes.use(adminAuth);
 adminRoutes.get("/", asyncHandler(controller.dashboard));
+adminRoutes.get("/import", asyncHandler(controller.importForm));
+adminRoutes.post("/import", asyncHandler(controller.importSheet));
 adminRoutes.get("/:resource", asyncHandler(controller.list));
 adminRoutes.get("/:resource/new", asyncHandler(controller.createForm));
 adminRoutes.get("/:resource/:id/edit", asyncHandler(controller.editForm));

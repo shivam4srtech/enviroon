@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { TreePine, Clock, ArrowRight, Sparkles, Heart, Share2, ShieldCheck } from "lucide-react";
+import { storeSubdomainUrl } from "@/lib/storeUrls";
 
 export default function EcoDealsGrid({ deals: couponRecords = [] }) {
   const [favorites, setFavorites] = useState({});
@@ -112,7 +113,7 @@ export default function EcoDealsGrid({ deals: couponRecords = [] }) {
 
                 {/* High-Conversion Claim Trigger Button */}
                 <Link
-                  href={`/stores/${deal.store_slug}`}
+                  href={storeSubdomainUrl(deal.store_slug)}
                   className="w-full bg-[var(--color-deep-green)] hover:bg-[var(--color-primary-green)] group-hover:bg-[var(--color-primary-green)] text-white text-[11px] font-bold uppercase tracking-wide py-2.5 rounded-xl shadow-sm transition-all flex items-center justify-center space-x-1.5">
                   <span>Get Coupon</span>
                   <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform" />

@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { storeSubdomainUrl } from "@/lib/storeUrls";
 
 export default function PopularStoresAside({ stores = [] }) {
   const popularStores = stores.slice(0, 9);
@@ -15,7 +16,7 @@ export default function PopularStoresAside({ stores = [] }) {
       {/* 10-Store Symmetric Layout Grid */}
       <div className="grid grid-cols-3 gap-x-2 gap-y-4">
         {popularStores.map((store) => (
-          <Link href={`/stores/${store.slug}`}
+          <Link href={storeSubdomainUrl(store.slug)}
             key={store.id}
             className="flex flex-col items-center space-y-1.5 group focus:outline-hidden"
             title={`View ${store.name} Coupons`}

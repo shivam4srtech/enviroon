@@ -3,6 +3,7 @@
 import React from "react";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { storeSubdomainUrl } from "@/lib/storeUrls";
 
 export default function RelatedStores({ stores = [] }) {
   // Provided local static asset array values 
@@ -43,7 +44,7 @@ export default function RelatedStores({ stores = [] }) {
           {/* Brand Bubble Wrap Row */}
           <div className="flex flex-wrap items-start gap-x-5 gap-y-6">
             {brands.map((brand) => (
-              <Link href={`/stores/${brand.slug}`}
+              <Link href={storeSubdomainUrl(brand.slug)}
                 key={brand.id} 
                 className="flex flex-col items-center space-y-2 group cursor-pointer w-[76px] sm:w-[84px]"
               >
