@@ -5,22 +5,7 @@ import {
   ChevronDown, 
   ChevronUp
 } from "lucide-react";
-// Mock Data for FAQs
-  const faqs = [
-    {
-      question: "Are the prices higher when I shop through Enviroon?",
-      answer: "Absolutely not. You pay the exact same retail price as listed on the brand's standard website. There are no hidden markups, fees, or extra carbon premiums added to your shopping cart."
-    },
-    {
-      question: "How does my purchase fund exactly 10 trees?",
-      answer: "When you click our links and make a qualified purchase, the partner brand pays Enviroon an advertising referral commission. Instead of pocketing this as traditional profit, we route that capital directly to fund 10 native trees with our audited global planting networks."
-    },
-    {
-      question: "When and where will my 10 trees be planted?",
-      answer: "Once the partner brand verifies the transaction (usually within 30-45 days to account for standard return windows), your trees are allocated to our active reforestation zones. You will receive an email tracking link with geographic satellite coordinates."
-    }
-  ];
-export default function StoreFaqs(){
+export default function StoreFaqs({ faqs = [] }){
   // State for Accordion FAQs
   const [openFaq, setOpenFaq] = useState(null);
   const toggleFaq = (index) => {

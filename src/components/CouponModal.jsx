@@ -101,7 +101,7 @@ export default function CouponModal({ isOpen, onClose, coupon, storeName }) {
 
         {/* Primary Call-to-Action Redirect Action */}
         <a
-          href="https://www.nike.com" 
+          href={coupon.storeUrl || "#"}
           target="_blank"
           rel="noopener noreferrer"
           className="w-full bg-[var(--color-deep-green)] hover:bg-[var(--color-primary-green)] text-[var(--color-white)] font-bold text-xs py-3 rounded-lg transition-colors shadow-md flex items-center justify-center space-x-1.5 group text-center"

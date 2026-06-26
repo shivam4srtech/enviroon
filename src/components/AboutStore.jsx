@@ -4,7 +4,7 @@ import React from "react";
 import { BookOpen, Calendar, ShieldCheck } from "lucide-react";
 import "./about_store.css"; // Ensure path maps correctly to your style folder
 
-export default function AboutStore({ rawHtmlContent, lastUpdated }) {
+export default function AboutStore({ storeName = "IUGA", rawHtmlContent, lastUpdated }) {
   const defaultMockHtml = `
     <h2>Our Sustainable Commitment & Brand Heritage</h2>
     <p>Founded with the explicit vision of merging high-performance athletic design with zero-compromise environmental stewardship, our partner brand has completely overhauled its traditional supply chain footprint. Over the past decade, we have transitioned core production lines to utilize a minimum of 20% recycled fabrics by weight, actively diverting thousands of tons of plastic waste away from fragile marine ecosystems.</p>
@@ -52,7 +52,7 @@ export default function AboutStore({ rawHtmlContent, lastUpdated }) {
       <div className="about-store-header">
         <div className="about-store-title-block">
           <BookOpen style={{ width: "20px", height: "20px", color: "var(--color-primary-green)" }} />
-          <h2>About {lastUpdated ? "" : "IUGA"} Coupons</h2>
+          <h2>About {storeName} Coupons</h2>
         </div>
         
         {/* Dynamic Meta Timestamp Badge */}

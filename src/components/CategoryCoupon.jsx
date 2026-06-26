@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState } from "react";
 import { 
   History, 
   Image as ImageIcon, 
@@ -23,7 +23,7 @@ import MakesImpact from "./MakesImpact";
 import Pagination from "./Pagination";
 
 
-export default function CategoryCoupon() {
+export default function CategoryCoupon({ coupons: couponRecords = [], stores = [] }) {
   // Navigation categories sourced to match image_f9bc89.jpg
   const filterCategories = [
     { id: "all", name: "All Offers", icon: Layers },
@@ -33,79 +33,19 @@ export default function CategoryCoupon() {
     { id: "instore", name: "In-Store Deals", icon: Store }
   ];
 
-  // Core structured database matching image_f9bc89.jpg layout requirements
-  const initialCoupons = [
-    {
-      id: 1,
-      storeName: "Amazon",
-      logo: "/images/amazon_logo.svg",
-      category: "featured",
-      isFeatured: true,
-      title: "10% Off Your Order",
-      description: "Save 10% on eligible items sitewide.",
-      usedToday: "1.2k used today",
-      ctaText: "Get Code",
-      code: "SAVE10",
-      historyText: "'SAVE10' promo code was used by shoppers 2 hours ago and worked perfectly.",
-      addedBy: "Enviroon Reforest Team"
-    },
-    {
-      id: 2,
-      storeName: "Walmart",
-      logo: "/images/walmart_logo.png",
-      category: "discounts",
-      isFeatured: false,
-      title: "15% Off Orders $50+",
-      description: "Get 15% off when you spend $50 or more.",
-      usedToday: "892 used today",
-      ctaText: "Get Code",
-      code: "SAVE15",
-      historyText: "'SAVE15' was verified active by our team checkout scanners this morning.",
-      addedBy: "Coupon Experts"
-    },
-    {
-      id: 3,
-      storeName: "Target",
-      logo: "/images/target_logo.svg",
-      category: "featured",
-      isFeatured: false,
-      title: "20% Off Select Home Items",
-      description: "Save 20% on select home essentials.",
-      usedToday: "654 used today",
-      ctaText: "Get Code",
-      code: "HOME20",
-      historyText: "'HOME20' code triggered a successful markdown test today.",
-      addedBy: "System Core Analytics"
-    },
-    {
-      id: 4,
-      storeName: "Best Buy",
-      logo: "/images/best_buy_logo.svg",
-      category: "discounts",
-      isFeatured: false,
-      title: "$20 Off $200+",
-      description: "Take $20 off when you spend $200 or more.",
-      usedToday: "521 used today",
-      ctaText: "Get Code",
-      code: "SAVE20",
-      historyText: "'SAVE20' validated instantly on electronics and peripheral hardware groups.",
-      addedBy: "Enviroon Core Dev"
-    },
-    {
-      id: 5,
-      storeName: "Nike",
-      logo: "/images/neke_logo.svg",
-      category: "shipping",
-      isFeatured: false,
-      title: "Free Shipping on Orders $75+",
-      description: "Get free shipping on all orders over $75.",
-      usedToday: "376 used today",
-      ctaText: "View Deal",
-      code: "FREESHIP",
-      historyText: "Automatic shipping credit applies smoothly when target order threshold is attained.",
-      addedBy: "Logistics Sync Team"
-    }
-  ];
+  const initialCoupons = couponRecords.map((coupon) => ({
+    ...coupon,
+    storeName: coupon.store_name,
+    logo: coupon.logo_url,
+    category: coupon.is_featured ? "featured" : /shipping/i.test(coupon.title) ? "shipping" : "discounts",
+    isFeatured: Boolean(coupon.is_featured),
+    usedToday: "Recently verified",
+    ctaText: coupon.coupon_type === "deal" ? "View Deal" : "Get Code",
+    code: coupon.code || "NO CODE",
+    historyText: `${coupon.title} is currently marked active by Enviroon.`,
+    addedBy: "Enviroon Coupon Team",
+    storeUrl: coupon.affiliate_url || coupon.website_url,
+  }));
 
   const [activeCategory, setActiveCategory] = useState("all");
   const [activeModalCoupon, setActiveModalCoupon] = useState(null);
@@ -115,10 +55,9 @@ export default function CategoryCoupon() {
   const [activeSubSection, setActiveSubSection] = useState({});
 
   // Dynamic filter compute stage
-  const filteredCoupons = useMemo(() => {
-    if (activeCategory === "all") return initialCoupons;
-    return initialCoupons.filter(item => item.category === activeCategory);
-  }, [activeCategory]);
+  const filteredCoupons = activeCategory === "all"
+    ? initialCoupons
+    : initialCoupons.filter(item => item.category === activeCategory);
 
   const toggleMainDetails = (couponId) => {
     if (expandedCardId === couponId) {
@@ -170,7 +109,7 @@ export default function CategoryCoupon() {
               })}
             </nav>
           </div>
-          <TopStoresWidget/>
+          <TopStoresWidget stores={stores}/>
           <AboutCouponsWidget/>
          
         </aside>

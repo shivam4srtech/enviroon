@@ -1,0 +1,10 @@
+<form class="inline-faq-form" method="post" action="/admin/stores/<%= record.id %>/faqs<%= faq.id ? '/' + faq.id + '?_method=PUT' : '' %>">
+  <label><span>Question</span><input name="question" maxlength="500" value="<%= faq.question || '' %>" required></label>
+  <label><span>Answer</span><textarea name="answer" required><%= faq.answer || '' %></textarea></label>
+  <div class="row">
+    <label><span>Sort order</span><input type="number" name="sortOrder" value="<%= faq.sort_order ?? faq.sortOrder ?? 0 %>"></label>
+    <label class="check"><input type="checkbox" name="isActive" <%= (faq.is_active ?? faq.isActive ?? true) ? 'checked' : '' %>> Active FAQ</label>
+  </div>
+  <div class="form-actions"><button class="button" type="submit"><%= faq.id ? 'Save FAQ' : 'Create FAQ' %></button></div>
+</form>
+<% if (faq.id) { %><form class="inline-delete-form" method="post" action="/admin/stores/<%= record.id %>/faqs/<%= faq.id %>?_method=DELETE" onsubmit="return confirm('Delete this FAQ?')"><button class="link-danger" type="submit">Delete FAQ</button></form><% } %>

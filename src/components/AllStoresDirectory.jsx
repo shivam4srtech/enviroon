@@ -4,38 +4,18 @@ import React, { useState } from "react";
 import { TreePine, Search, ArrowRight, Layers, HelpCircle } from "lucide-react";
 import Link from "next/link";
 
-export default function AllStoresDirectory() {
+export default function AllStoresDirectory({ stores = [] }) {
   // Quick list of alphabet tracks for the navigation ribbon
   const alphabet = ["0-9", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")];
 
-  // Mock database mapping multiple store cards to letters
-  const directoryData = {
-    "0-9": [
-      { name: "1800-Flowers Eco", discount: "15% Off", letters: "18" },
-      { name: "3M Sustainable Operations", discount: "10% Off", letters: "3M" },
-      { name: "7-Eleven Green Energy", discount: "Free Shipping", letters: "7E" }
-    ],
-    A: [
-      { name: "Amazon Conscious", discount: "Up to 30% Off", letters: "AZ" },
-      { name: "Allbirds Footwear", discount: "Exclusive 15% Off", letters: "AB" },
-      { name: "Adidas Primegreen", discount: "Buy 1 Get 1", letters: "AD" },
-      { name: "Apple Certified Refurbished", discount: "$50 Cashback", letters: "AP" },
-      { name: "ASOS Responsible Edit", discount: "20% Off Code", letters: "AS" },
-      { name: "Aveda Botanical Haircare", discount: "Free Sample + Deal", letters: "AV" },
-      { name: "Anker EcoCharge Line", discount: "12% Off Sitewide", letters: "AK" },
-      { name: "Arc'teryx ReBird", discount: "Free Shipping", letters: "AR" },
-      { name: "Alternative Apparel", discount: "10% Coupon", letters: "AA" },
-      { name: "Anthropologie Eco-Home", discount: "Save 25%", letters: "AN" },
-      { name: "Avocado Organic Mattress", discount: "$100 Off Coupon", letters: "AV" }
-    ],
-    B: [
-      { name: "BestBuy EnergyStar", discount: "Save $100", letters: "BB" },
-      { name: "Burt's Bees Cosmetics", discount: "20% Off", letters: "BU" },
-      { name: "Birkenstock Vegan Line", discount: "Exclusive Deal", letters: "BK" },
-      { name: " Patagonia Worn Wear", discount: "Up to 40% Off", letters: "PT" } // Sample transfer inclusion
-    ]
-    // The rest of your alphabetic sequence arrays maps seamlessly into this structural pipeline...
-  };
+  const directoryData = stores.reduce((groups, store) => {
+    const first = store.name.trim().charAt(0).toUpperCase();
+    const letter = /[A-Z]/.test(first) ? first : "0-9";
+    const words = store.name.trim().split(/\s+/);
+    const letters = words.length > 1 ? `${words[0][0]}${words[1][0]}`.toUpperCase() : store.name.slice(0, 2).toUpperCase();
+    (groups[letter] ||= []).push({ ...store, letters, discount: store.top_discount || `${store.coupon_count} Active Offers` });
+    return groups;
+  }, {});
 
   // State tracker holding visible threshold counts dynamically per character block
   const [visibleLimits, setVisibleLimits] = useState({});
@@ -149,7 +129,7 @@ export default function AllStoresDirectory() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                   {displayedItems.map((store, idx) => (
                     <Link 
-                     href={"/single-store"}
+                     href={`/stores/${store.slug}`}
                       key={idx}
                       className="p-3 rounded-xl border border-[var(--color-border-soft)] hover:border-[var(--color-primary-green)]/30 bg-[var(--color-card-bg)]/40 hover:bg-[var(--color-white)] transition-all flex items-center justify-between group cursor-pointer"
                     >

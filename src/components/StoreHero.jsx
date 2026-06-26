@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { ChevronRight, ExternalLink } from "lucide-react";
 
-export default function StoreHero({ storeName = "IUGA", logoSrc, storeUrl = "www.iuga.com" }) {
+export default function StoreHero({ storeName = "IUGA", logoSrc, storeUrl = "https://www.iuga.com", description, treesPlanted = 0 }) {
   return (
     <section className="relative w-full overflow-hidden bg-stone-50 pb-6 pt-4 sm:pb-8">
       
@@ -42,11 +42,9 @@ export default function StoreHero({ storeName = "IUGA", logoSrc, storeUrl = "www
             {/* Standardized Rigid Square Merchant Logo Plinth */}
             <div className="w-20 h-20 sm:w-28 sm:h-20 lg:w-40 lg:h-40 bg-white rounded-2xl border border-stone-200/70 shadow-xs p-4 flex items-center justify-center flex-shrink-0 relative group">
               {logoSrc ? (
-                <Image
+                <img
                   src={logoSrc}
                   alt={`${storeName} official storefront network token`}
-                  width={110}
-                  height={110}
                   className="object-contain max-h-[85%] max-w-[85%]"
                 />
               ) : (
@@ -72,13 +70,13 @@ export default function StoreHero({ storeName = "IUGA", logoSrc, storeUrl = "www
 
               {/* Dynamic Subtext Paragraph */}
               <p className="text-xs sm:text-sm text-stone-600 leading-relaxed max-w-2xl font-medium px-1 sm:px-0">
-                Save on premium activewear from {storeName} and plant trees with every order. Every purchase helps restore forests and support a greener planet.
+                {description || `Save at ${storeName} and plant trees with every order. Every purchase helps restore forests and support a greener planet.`}
               </p>
 
               {/* Bottom Action Row Matrix */}
               <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4 pt-1 sm:pt-2">
                 <a 
-                  href={`https://${storeUrl}`} 
+                  href={storeUrl}
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto inline-flex items-center justify-center space-x-1.5 bg-[#0B3D2E] hover:bg-[#1F7A4D] text-white font-bold text-xs px-5 py-3 rounded-xl shadow-xs hover:shadow-md transition-all group whitespace-nowrap"
@@ -121,7 +119,7 @@ export default function StoreHero({ storeName = "IUGA", logoSrc, storeUrl = "www
 
                   <p className="text-2xl font-bold text-[var(--color-primary-green)] leading-none">
 
-                    8,420
+                    {Number(treesPlanted).toLocaleString()}
 
                   </p>
 

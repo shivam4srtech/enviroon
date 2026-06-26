@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { TreePine, Clock, ArrowRight, Sparkles, Heart, Share2, ShieldCheck } from "lucide-react";
 
-export default function EcoDealsGrid() {
+export default function EcoDealsGrid({ deals: couponRecords = [] }) {
   const [favorites, setFavorites] = useState({});
   const [timeLeft, setTimeLeft] = useState("04:18:42");
 
@@ -25,16 +25,7 @@ export default function EcoDealsGrid() {
   }, []);
 
   // 8-item dataset perfectly balanced to fill exactly two 4-column desktop rows cleanly
-  const latestDeals = [
-    { id: 1, store: "Patagonia", discount: "30% OFF", title: "Recycled Down Jackets & Parkas", code: "RECYCLE30", category: "Apparel", trees: 12 },
-    { id: 2, store: "Anker Eco", discount: "25% OFF", title: "Bio-Based USB-C Charging Cables", code: "BIOANKER", category: "Tech", trees: 8 },
-    { id: 3, store: "Allbirds", discount: "$20 OFF", title: "Sugarcane-Based SweetFoam Slides", code: "SWEETFOOT", category: "Shoes", trees: 10 },
-    { id: 4, store: "Pela Case", discount: "BOGO", title: "100% Compostable Phone Cases", code: "PELAFREE", category: "Gadgets", trees: 15 },
-    { id: 5, store: "SodaStream", discount: "15% OFF", title: "Terra Sparkling Water Makers", code: "BUBBLING", category: "Kitchen", trees: 9 },
-    { id: 6, store: "Lush Eco", discount: "Free Gift", title: "Packaging-Free Shampoo Bars", code: "NAKEDHAIR", category: "Beauty", trees: 6 },
-    { id: 7, store: "Hydro Flask", discount: "20% OFF", title: "TempShield Insulated Bottles", code: "REUSE20", category: "Gear", trees: 10 },
-    { id: 8, store: "Refurbed", discount: "$50 OFF", title: "Certified Renewed Tablets & Laptops", code: "GREENGRID", category: "Tech", trees: 20 },
-  ];
+  const latestDeals = couponRecords.slice(0, 8).map((coupon) => ({ ...coupon, store: coupon.store_name, discount: coupon.discount_value || "DEAL", category: coupon.coupon_type, trees: 10 }));
 
   const toggleFavorite = (id) => {
     setFavorites(prev => ({ ...prev, [id]: !prev[id] }));
@@ -121,7 +112,7 @@ export default function EcoDealsGrid() {
 
                 {/* High-Conversion Claim Trigger Button */}
                 <Link
-                  href={"/single-store"}
+                  href={`/stores/${deal.store_slug}`}
                   className="w-full bg-[var(--color-deep-green)] hover:bg-[var(--color-primary-green)] group-hover:bg-[var(--color-primary-green)] text-white text-[11px] font-bold uppercase tracking-wide py-2.5 rounded-xl shadow-sm transition-all flex items-center justify-center space-x-1.5">
                   <span>Get Coupon</span>
                   <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform" />

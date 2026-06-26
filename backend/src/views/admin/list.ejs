@@ -1,0 +1,50 @@
+<%- include('../partials/head', { title }) %><%- include('../partials/header') %><%- include('../partials/admin-nav') %>
+<section class="section">
+  <div class="section-title">
+    <h1><%= title %> management</h1>
+    <a class="button" href="/admin/<%= resource %>/new">Add <%= title.toLowerCase() %></a>
+  </div>
+
+  <% if (resource === 'coupons') { %>
+    <form class="admin-filter" method="get" action="/admin/coupons">
+      <label for="storeId">Website/store</label>
+      <select id="storeId" name="storeId" onchange="this.form.submit()">
+        <option value="">All websites</option>
+        <% stores.forEach(store => { %>
+          <option value="<%= store.id %>" <%= selectedStoreId === store.id ? 'selected' : '' %>><%= store.name %></option>
+        <% }) %>
+      </select>
+      <% if (selectedStoreId) { %><a href="/admin/coupons">Clear filter</a><% } %>
+    </form>
+  <% } %>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Name / title</th><th>Status / details</th><th>Actions</th></tr></thead>
+      <tbody>
+        <% records.forEach(record => { %>
+          <tr>
+            <td><strong><%= record.name || record.title %></strong><% if (resource !== 'coupons') { %><br><small><%= record.slug %></small><% } %></td>
+            <td>
+              <% if (resource === 'categories') { %>
+                <%= record.store_count %> stores
+              <% } else if (resource === 'stores') { %>
+                <%= record.category_names || 'Uncategorized' %> ·
+                <a class="inline-link" href="/admin/coupons?storeId=<%= record.id %>"><%= record.coupon_count %> coupons</a>
+              <% } else { %>
+                <a class="inline-link" href="/admin/stores/<%= record.store_id %>/edit"><%= record.store_name %></a> · <%= record.status %>
+                <% if (record.website_url) { %><br><a class="website-link" href="<%= record.website_url %>" target="_blank" rel="noopener noreferrer"><%= record.website_url %></a><% } %>
+              <% } %>
+            </td>
+            <td class="actions">
+              <a href="/admin/<%= resource %>/<%= record.id %>/edit">Edit</a>
+              <form method="post" action="/admin/<%= resource %>/<%= record.id %>?_method=DELETE" onsubmit="return confirm('Delete this record?')"><button class="link-danger">Delete</button></form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <% if (!records.length) { %><p class="empty">No records found for this website.</p><% } %>
+</section>
+<%- include('../partials/footer') %>

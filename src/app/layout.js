@@ -2,6 +2,7 @@ import { Montserrat } from 'next/font/google';
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { siteAssetUrl, siteUrl } from "@/lib/site";
 
 const montserrat = Montserrat({ 
   subsets: ['latin'],
@@ -13,6 +14,7 @@ const montserrat = Montserrat({
 
 
 export const metadata = {
+  metadataBase: new URL(siteUrl),
   // 1. Core Titles and Page Descriptions
   title: {
     default: "Enviroon | Smart Coupon Codes That Plant Trees & Save Earth",
@@ -52,13 +54,13 @@ export const metadata = {
   openGraph: {
     title: "Enviroon | Premium Coupon Codes That Fund Native Forests",
     description: "Shop smart, reduce your footprint. Discover verified discounts on electronics, fashion, and everyday essentials that transform retail commissions into real, verified tree-planting initiatives.",
-    url: "https://enviroon.com",
+    url: siteUrl,
     siteName: "Enviroon",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "https://enviroon.com/og-default.jpg", // Replace with your real public assets route
+        url: siteAssetUrl("/og-default.jpg"), // Replace with your real public assets route
         width: 1200,
         height: 630,
         alt: "Enviroon - Smart Coupon Codes That Plant Trees",
@@ -73,7 +75,7 @@ export const metadata = {
     description: "Shop your favorite stores, unlock massive premium discount codes, and offset your carbon footprint in real-time. Join the circular retail revolution.",
     site: "@EnviroonOfficial",
     creator: "@EnviroonOfficial",
-    images: ["https://enviroon.com/twitter-card.jpg"], // Replace with your real public assets route
+    images: [siteAssetUrl("/twitter-card.jpg")], // Replace with your real public assets route
   },
 
   // 6. Verification Portals for Search Consoles
@@ -84,7 +86,7 @@ export const metadata = {
 
   // 7. Alternative Application Directives
   alternates: {
-    canonical: "https://enviroon.com",
+    canonical: siteUrl,
   },
 };
 

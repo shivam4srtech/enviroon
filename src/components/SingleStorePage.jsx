@@ -26,32 +26,11 @@ import RelatedStores from "./RelatedStores";
 import MakesImpact from "./MakesImpact";
 import AsideStoreReview from "./AsideStoreReview";
 
-export default function SingleStorePage() {
-
-  // Mock Data for the selected brand
-  const store = {
-    name: "Nike Sustainable",
-    logoLetters: "NK",
-    category: "Eco-Fashion & Footwear",
-    rating: "4.9 (1,240 votes)",
-    description: "Nike Sustainable offers high-performance athletic gear crafted with at least 20% recycled content by weight. Shop their classic silhouettes redesigned with carbon-conscious engineering choices that perfectly match the Enviroon mission.",
-    totalTreesPlanted: "45,210 Trees Planted through Enviroon"
-  };
-
-
-
-  
-
-  // Mock Data for Sidebar (Related Stores)
-  const relatedStores = [
-    { name: "Patagonia Eco", discount: "Up to 40% Off", trees: "+10 Trees", letters: "PT" },
-    { name: "Allbirds Footwear", discount: "Exclusive 15% Off", trees: "+10 Trees", letters: "AB" },
-    { name: "Tentree Apparel", discount: "Buy 1 Get 1 Deal", trees: "+10 Trees", letters: "TT" }
-  ];
+export default function SingleStorePage({ store, coupons = [], faqs = [], related = [] }) {
 
   return (
     <div className="min-h-screen bg-[var(--color-mint-bg)]/20 pt-20 pb-20">
-       <StoreHero/>
+       <StoreHero storeName={store.name} logoSrc={store.logo_url} storeUrl={store.affiliate_url || store.website_url} description={store.short_description} treesPlanted={store.trees_planted}/>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         
@@ -72,10 +51,10 @@ export default function SingleStorePage() {
                 </h2>
               </div>
 
-              <Coupon/>
+              <Coupon storeName={store.name} coupons={coupons}/>
             </div>
             {/* About page */}
-            <AboutStore/>
+            <AboutStore storeName={store.name} rawHtmlContent={store.description} lastUpdated={store.about_updated_at}/>
             
             
 
@@ -83,21 +62,21 @@ export default function SingleStorePage() {
 
           {/* ASIDE BLOCK: Related Stores (4 Columns on Desktop) */}
           <aside className="md:col-span-4 md:space-y-4 space-y-3">
-            <AboutStrAside/>
-            <AsideStoreReview/>
+            <AboutStrAside storeName={store.name} description={store.short_description} establishedYear={store.established_year} headquarters={store.headquarters} categories={store.categories} acceptedPaymentMethods={store.paymentMethods}/>
+            <AsideStoreReview rating={store.rating} reviewCount={store.review_count} couponCount={coupons.length} verificationFrequency={store.verification_frequency} verificationNote={store.verification_note} treesPlanted={store.trees_planted}/>
             <WhyShopAside/>
-            <SavingTipsAside/>
+            <SavingTipsAside storeName={store.name}/>
             
             {/* popular store */}
-            <PopularStoresSidebar/>
+            <PopularStoresSidebar stores={related}/>
           </aside>
 
         </div>
         {/* Stunning Accordion FAQs Section */}
         <div className="mt-4">
-            <StoreFaqs/>
+            <StoreFaqs faqs={faqs}/>
         </div>
-        <RelatedStores/>
+        <RelatedStores stores={related}/>
         <MakesImpact/>
 
       </div>

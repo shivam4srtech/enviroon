@@ -1,0 +1,88 @@
+<%- include('../partials/head', { title }) %><%- include('../partials/header') %><%- include('../partials/admin-nav') %>
+<section class="section <%= resource === 'stores' ? 'store-edit-section' : 'narrow' %>"><div class="editor-heading"><div><p class="eyebrow"><%= resource === 'stores' ? 'STORE MANAGEMENT' : 'CONTENT MANAGEMENT' %></p><h1><%= title %></h1></div><% if (resource === 'stores' && record.id) { %><span class="record-id">Store #<%= record.id %></span><% } %></div><form class="editor <%= resource === 'stores' ? 'store-editor' : '' %>" method="post" action="/admin/<%= resource %><%= record.id ? '/' + record.id + '?_method=PUT' : '' %>">
+<% if (returnTo) { %><input type="hidden" name="returnTo" value="<%= returnTo %>"><% } %>
+<% if (errors.form) { %><p class="error"><%= errors.form %></p><% } %>
+<% const field = (name, label, type='text', value=record[name] ?? '') => { %><label><span><%= label %></span><input type="<%= type %>" name="<%= name %>" value="<%= value %>"><% if (errors[name]) { %><small class="error"><%= errors[name] %></small><% } %></label><% } %>
+<% if (resource === 'categories') { %>
+  <% field('name','Name') %><% field('slug','Slug (generated when blank)') %><label><span>Description</span><textarea name="description"><%= record.description || '' %></textarea></label><div class="row"><% field('icon','Icon label') %><% field('color','Accent color') %><% field('sortOrder','Sort order','number',record.sort_order ?? record.sortOrder ?? 0) %></div><label class="check"><input type="checkbox" name="isActive" <%= (record.is_active ?? record.isActive ?? true) ? 'checked' : '' %>> Active</label>
+<% } else if (resource === 'stores') { %>
+  <input type="hidden" name="logoUrl" value="<%= record.logo_url ?? record.logoUrl ?? '' %>">
+  <div class="store-form-grid">
+    <fieldset class="store-panel store-panel-wide"><legend><span>1</span> Store identity</legend><p class="panel-help">The primary name and copy shown in the store hero.</p><div class="row"><% field('name','Store name') %><% field('slug','URL slug') %></div><label><span>Hero summary</span><textarea name="shortDescription" maxlength="1000" rows="4"><%= record.short_description ?? record.shortDescription ?? '' %></textarea></label></fieldset>
+
+    <fieldset class="store-panel"><legend><span>2</span> Links</legend><p class="panel-help">Official and tracked shopping destinations.</p><% field('websiteUrl','Official website URL','url',record.website_url ?? record.websiteUrl ?? '') %><% field('affiliateUrl','Affiliate destination URL','url',record.affiliate_url ?? record.affiliateUrl ?? '') %></fieldset>
+
+    <fieldset class="store-panel"><legend><span>3</span> Company details</legend><p class="panel-help">Details displayed in the About sidebar.</p><div class="row compact-row"><% field('establishedYear','Established year','number',record.established_year ?? record.establishedYear ?? '') %><% field('headquarters','Headquarters','text',record.headquarters ?? '') %></div><% field('aboutUpdatedAt','About content updated','date',record.about_updated_at ? new Date(record.about_updated_at).toISOString().slice(0,10) : (record.aboutUpdatedAt || '')) %></fieldset>
+
+    <fieldset class="store-panel"><legend><span>4</span> Performance</legend><p class="panel-help">Public trust and environmental metrics.</p><div class="metric-grid"><label><span>Rating (0–5)</span><input type="number" name="rating" min="0" max="5" step="0.01" value="<%= record.rating ?? 0 %>"><% if (errors.rating) { %><small class="error"><%= errors.rating %></small><% } %></label><% field('reviewCount','Review count','number',record.review_count ?? record.reviewCount ?? 0) %><% field('treesPlanted','Trees planted','number',record.trees_planted ?? record.treesPlanted ?? 0) %><% field('treesPerOrder','Trees per order','number',record.trees_per_order ?? record.treesPerOrder ?? 10) %></div></fieldset>
+
+    <fieldset class="store-panel"><legend><span>5</span> Verification</legend><p class="panel-help">How visitors know coupon records are maintained.</p><% field('verificationFrequency','Verification frequency','text',record.verification_frequency ?? record.verificationFrequency ?? '') %><% field('verificationNote','Verification note','text',record.verification_note ?? record.verificationNote ?? '') %></fieldset>
+
+    <fieldset class="store-panel"><legend><span>6</span> Payment methods</legend><p class="panel-help">Select the methods accepted by the merchant.</p><div class="choice-grid"><% const selectedPayments = record.paymentMethods || []; const paymentOptions = [['visa','Visa'],['mastercard','Mastercard'],['amex','American Express'],['paypal','PayPal'],['apple-pay','Apple Pay'],['google-pay','Google Pay']]; paymentOptions.forEach(([value,label]) => { %><label class="choice"><input type="checkbox" name="paymentMethods" value="<%= value %>" <%= selectedPayments.includes(value) ? 'checked' : '' %>><span><%= label %></span></label><% }) %></div></fieldset>
+
+    <fieldset class="store-panel"><legend><span>7</span> Categories</legend><p class="panel-help">Used for discovery and related-store matching.</p><div class="choice-grid"><% categories.forEach(category => { %><label class="choice"><input type="checkbox" name="categoryIds" value="<%= category.id %>" <%= (record.categoryIds || []).map(Number).includes(category.id) ? 'checked' : '' %>><span><%= category.name %></span></label><% }) %></div></fieldset>
+
+    <fieldset class="store-panel store-panel-wide"><legend><span>8</span> Rich About content</legend><p class="panel-help">Long-form merchant information rendered in the main content area.</p><label><span>About content</span><textarea name="description" data-ckeditor><%= record.description || '' %></textarea></label></fieldset>
+
+    <fieldset class="store-panel store-panel-wide"><legend><span>9</span> Search metadata</legend><p class="panel-help">Optional search title and description for the store page.</p><div class="row"><% field('metaTitle','Meta title','text',record.meta_title ?? record.metaTitle ?? '') %><label><span>Meta description</span><textarea name="metaDescription" maxlength="500" rows="3"><%= record.meta_description ?? record.metaDescription ?? '' %></textarea></label></div></fieldset>
+
+    <fieldset class="store-panel store-panel-wide publish-panel"><legend><span>10</span> Publishing</legend><div class="publish-choices"><label class="choice"><input type="checkbox" name="isFeatured" <%= (record.is_featured ?? record.isFeatured) ? 'checked' : '' %>><span><strong>Featured store</strong><small>Prioritize this store in admin and frontend listings.</small></span></label><label class="choice"><input type="checkbox" name="isActive" <%= (record.is_active ?? record.isActive ?? true) ? 'checked' : '' %>><span><strong>Active store</strong><small>Allow this store to appear in public API results.</small></span></label></div></fieldset>
+  </div>
+<% } else { %>
+  <label><span>Store</span><select name="storeId" required><option value="">Choose a store</option><% stores.forEach(store => { %><option value="<%= store.id %>" <%= Number(record.store_id ?? record.storeId) === store.id ? 'selected' : '' %>><%= store.name %></option><% }) %></select></label><% field('title','Title') %><label><span>Description</span><textarea name="description"><%= record.description || '' %></textarea></label><div class="row"><% field('code','Coupon code') %><% field('discountValue','Discount label','text',record.discount_value ?? record.discountValue ?? '') %><% field('minimumSpend','Minimum spend','number',record.minimum_spend ?? record.minimumSpend ?? '') %></div><div class="row"><label><span>Type</span><select name="couponType"><% ['code','deal'].forEach(value => { %><option value="<%= value %>" <%= (record.coupon_type ?? record.couponType) === value ? 'selected' : '' %>><%= value %></option><% }) %></select></label><label><span>Status</span><select name="status"><% ['draft','active','expired'].forEach(value => { %><option value="<%= value %>" <%= (record.status || 'draft') === value ? 'selected' : '' %>><%= value %></option><% }) %></select></label></div><div class="row"><% field('startsAt','Starts at','datetime-local',record.starts_at ? new Date(record.starts_at).toISOString().slice(0,16) : (record.startsAt || '')) %><% field('endsAt','Ends at','datetime-local',record.ends_at ? new Date(record.ends_at).toISOString().slice(0,16) : (record.endsAt || '')) %></div><label><span>Terms</span><textarea name="terms"><%= record.terms || '' %></textarea></label><label class="check"><input type="checkbox" name="isFeatured" <%= (record.is_featured ?? record.isFeatured) ? 'checked' : '' %>> Featured</label>
+<% } %>
+<div class="form-actions"><button class="button" type="submit">Save</button><a href="/admin/<%= resource %>">Cancel</a></div></form></section>
+
+<% if (resource === 'stores') { %>
+  <section class="section store-subsection logo-manager">
+    <div><h2>Store logo</h2><p>Upload a PNG, JPEG, WebP, or GIF image up to 2 MB.</p></div>
+    <% if (record.id) { %>
+      <div class="logo-manager-grid">
+        <div class="logo-preview"><% if (record.logo_url || record.logoUrl) { %><img src="<%= record.logo_url || record.logoUrl %>" alt="<%= record.name %> logo"><% } else { %><span>No logo</span><% } %></div>
+        <div class="logo-actions">
+          <form method="post" action="/admin/stores/<%= record.id %>/logo" enctype="multipart/form-data"><label><span>Choose image</span><input type="file" name="logo" accept="image/png,image/jpeg,image/webp,image/gif" required></label><button class="button" type="submit"><%= record.logo_url || record.logoUrl ? 'Replace logo' : 'Upload logo' %></button></form>
+          <% if (record.logo_url || record.logoUrl) { %><form method="post" action="/admin/stores/<%= record.id %>/logo?_method=DELETE" onsubmit="return confirm('Remove this store logo?')"><button class="link-danger" type="submit">Remove logo</button></form><% } %>
+        </div>
+      </div>
+    <% } else { %><p class="empty">Save the store first, then upload its logo from the edit screen.</p><% } %>
+  </section>
+<% } %>
+
+<% if (resource === 'stores' && record.id) { %>
+  <section class="section store-subsection related-coupons">
+    <div class="section-title"><div><h2>Coupons for <%= record.name %></h2><p>Edit or create coupons here without leaving this store.</p></div></div>
+    <div class="coupon-accordions">
+      <details class="coupon-accordion new-coupon">
+        <summary><span><strong>+ Add a new coupon</strong><small>Create it for <%= record.name %></small></span><span class="accordion-toggle">Open</span></summary>
+        <%- include('../partials/inline-coupon-form', { coupon: {}, record }) %>
+      </details>
+      <% relatedCoupons.forEach(coupon => { %>
+        <details class="coupon-accordion">
+          <summary><span><strong><%= coupon.title %></strong><small><%= coupon.code || coupon.discount_value || 'Deal without code' %></small></span><span class="coupon-summary-meta"><span class="status status-<%= coupon.status %>"><%= coupon.status %></span><span class="accordion-toggle">Edit</span></span></summary>
+          <%- include('../partials/inline-coupon-form', { coupon, record }) %>
+        </details>
+      <% }) %>
+      <% if (!relatedCoupons.length) { %><p class="empty">No coupons exist yet. Open "Add a new coupon" above.</p><% } %>
+    </div>
+  </section>
+<% } %>
+
+<% if (resource === 'stores' && record.id) { %>
+  <section class="section store-subsection related-faqs" id="store-faqs">
+    <div class="section-title"><div><h2>FAQs for <%= record.name %></h2><p>Create and edit the questions shown on this store page.</p></div></div>
+    <div class="coupon-accordions">
+      <details class="coupon-accordion new-coupon">
+        <summary><span><strong>+ Add a new FAQ</strong><small>Create a store-specific question and answer</small></span><span class="accordion-toggle">Open</span></summary>
+        <%- include('../partials/inline-store-faq-form', { faq: {}, record }) %>
+      </details>
+      <% relatedFaqs.forEach(faq => { %>
+        <details class="coupon-accordion">
+          <summary><span><strong><%= faq.question %></strong><small>Sort order: <%= faq.sort_order %></small></span><span class="coupon-summary-meta"><span class="status status-<%= faq.is_active ? 'active' : 'expired' %>"><%= faq.is_active ? 'active' : 'hidden' %></span><span class="accordion-toggle">Edit</span></span></summary>
+          <%- include('../partials/inline-store-faq-form', { faq, record }) %>
+        </details>
+      <% }) %>
+      <% if (!relatedFaqs.length) { %><p class="empty">No FAQs exist yet. Open "Add a new FAQ" above.</p><% } %>
+    </div>
+  </section>
+<% } %>
+<%- include('../partials/footer') %>

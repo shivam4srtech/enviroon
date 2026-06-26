@@ -4,51 +4,24 @@ import React, { useState } from "react";
 import { History, Image as ImageIcon, ShieldCheck, FileText, ChevronDown, Users, Tag } from "lucide-react";
 import CouponModal from "./CouponModal";
 
-export default function CouponCard({ storeName = "IUGA" }) {
+export default function CouponCard({ storeName = "IUGA", coupons: couponRecords = [] }) {
   const [activeModalCoupon, setActiveModalCoupon] = useState(null);
   
   // Tracks independent expanded states per coupon block
   const [expandedCardId, setExpandedCardId] = useState(null);
   const [activeSubSection, setActiveSubSection] = useState(null);
 
-  const coupons = [
-    {
-      id: 1,
-      badgeValue: "15%",
-      type: "BEST OFFER",
-      title: "15% Off Sitewide",
-      description: "Get 15% off on your entire order sitewide.",
-      usedToday: "214 used today",
-      ctaText: "Get Code",
-      code: "IUGA15",
-      historyText: "'IUGA15' promo code was used by shoppers 2 days ago and it worked perfectly.",
-      addedBy: "Enviroon Reforest Team"
-    },
-    {
-      id: 2,
-      badgeValue: "20%",
-      type: "",
-      title: "20% Off Orders $100+",
-      description: "Save 20% on all orders over $100.",
-      usedToday: "138 used today",
-      ctaText: "Get Code",
-      code: "SAVE20",
-      historyText: "'SAVE20' promo code was used by shoppers 5 days ago and verified active.",
-      addedBy: "Coupon Experts"
-    },
-    {
-      id: 3,
-      badgeValue: "10%",
-      type: "",
-      title: "10% Off New Arrivals",
-      description: "Enjoy 10% off on all new arrivals.",
-      usedToday: "94 used today",
-      ctaText: "Get Code",
-      code: "NEW10",
-      historyText: "'NEW10' promo code was verified active by our automation engines today.",
-      addedBy: "System Core Analytics"
-    }
-  ];
+  const coupons = couponRecords.map((coupon) => ({
+    ...coupon,
+    badgeValue: (coupon.discount_value || "DEAL").replace(/\s*off$/i, ""),
+    type: coupon.is_featured ? "BEST OFFER" : "",
+    usedToday: "Recently verified",
+    ctaText: coupon.coupon_type === "deal" ? "Get Deal" : "Get Code",
+    code: coupon.code || "NO CODE",
+    historyText: `${coupon.title} is currently marked active by Enviroon.`,
+    addedBy: "Enviroon Coupon Team",
+    storeUrl: coupon.affiliate_url || coupon.website_url,
+  }));
 
   const toggleMainDetails = (couponId) => {
     if (expandedCardId === couponId) {

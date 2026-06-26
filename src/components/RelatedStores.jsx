@@ -2,17 +2,11 @@
 
 import React from "react";
 import { ChevronRight } from "lucide-react";
+import Link from "next/link";
 
-export default function RelatedStores() {
+export default function RelatedStores({ stores = [] }) {
   // Provided local static asset array values 
-  const brands = [
-    { id: 1, name: "Amazon", logo: "/images/amazon_logo.svg" },
-    { id: 2, name: "Walmart", logo: "/images/walmart_logo.png" },
-    { id: 3, name: "Target", logo: "/images/target_logo.svg" },
-    { id: 4, name: "Best Buy", logo: "/images/best_buy_logo.svg" },
-    { id: 5, name: "Expedia", logo: "/images/expedia.svg" },
-    { id: 7, name: "Nike", logo: "/images/neke_logo.svg" },
-  ];
+  const brands = stores;
 
   // Article side-feed structured values corresponding to image_fb9a08.png
   const helpfulReads = [
@@ -49,14 +43,14 @@ export default function RelatedStores() {
           {/* Brand Bubble Wrap Row */}
           <div className="flex flex-wrap items-start gap-x-5 gap-y-6">
             {brands.map((brand) => (
-              <div 
+              <Link href={`/stores/${brand.slug}`}
                 key={brand.id} 
                 className="flex flex-col items-center space-y-2 group cursor-pointer w-[76px] sm:w-[84px]"
               >
                 {/* Circular Logo Outer Shield Ring */}
                 <div className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full border border-stone-200/70 bg-white flex items-center justify-center p-3 transition-all duration-300 shadow-3xs group-hover:border-[var(--color-primary-green)] group-hover:shadow-xs">
-                  <img
-                    src={brand.logo}
+                  {brand.logo_url ? <img
+                    src={brand.logo_url}
                     alt={`${brand.name} logo`}
                     className="max-w-full max-h-full object-contain filter group-hover:scale-105 transition-transform duration-200"
                     onError={(e) => {
@@ -64,14 +58,14 @@ export default function RelatedStores() {
                       e.target.style.display = 'none';
                       e.target.parentNode.innerHTML = `<span class="text-xs font-bold text-stone-400 tracking-tight">${brand.name.substring(0,3).toUpperCase()}</span>`;
                     }}
-                  />
+                  /> : <span className="text-xs font-bold text-stone-400">{brand.name.slice(0,3).toUpperCase()}</span>}
                 </div>
                 
                 {/* Clean Label String */}
                 <span className="text-[11px] sm:text-xs font-bold text-stone-600 tracking-tight text-center truncate w-full group-hover:text-stone-900">
                   {brand.name}
                 </span>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
