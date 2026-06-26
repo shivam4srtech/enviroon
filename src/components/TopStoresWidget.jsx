@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { storeSubdomainUrl } from "@/lib/storeUrls";
+import { mainSitePath } from "@/lib/mainSiteUrls";
 
 export default function TopStoresWidget({ stores = [] }) {
   const popularStores = stores.slice(0, 5);
@@ -30,7 +31,7 @@ export default function TopStoresWidget({ stores = [] }) {
       {/* Footer Utility Link */}
       <div className="mt-5 pt-1 border-t border-stone-100/70 px-1">
         <Link
-          href="/stores"
+          href={mainSitePath("/stores")}
           className="text-xs font-bold text-[var(--color-primary-green)] hover:underline transition-all block w-fit"
         >
           View All Stores

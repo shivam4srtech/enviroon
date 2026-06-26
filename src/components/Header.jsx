@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, Leaf, ArrowRight } from "lucide-react";
+import { mainSitePath } from "@/lib/mainSiteUrls";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,11 +13,11 @@ export default function Header() {
 
   // Unified Single Data Structure for Global Route Maintenance
   const navigationLinks = [
-    { name: "Our Project", href: "/our-project" },
-    { name: "Category", href: "/store-category" },
-    { name: "Store", href: "/stores" },
-    { name: "Blog", href: "/blogs" },
-    { name: "Contact", href: "/contact" },
+    { name: "Our Project", href: mainSitePath("/our-project"), path: "/our-project" },
+    { name: "Category", href: mainSitePath("/store-category"), path: "/store-category" },
+    { name: "Store", href: mainSitePath("/stores"), path: "/stores" },
+    { name: "Blog", href: mainSitePath("/blogs"), path: "/blogs" },
+    { name: "Contact", href: mainSitePath("/contact"), path: "/contact" },
   ];
 
   // Handle glassmorphism effect on scroll
@@ -56,7 +57,7 @@ export default function Header() {
         <div className="flex items-center justify-between h-16 ">
           
           {/* Logo Identity Segment */}
-          <Link href="/" className="flex items-center space-x-2 flex-shrink-0 group">
+          <Link href={mainSitePath("/")} className="flex items-center space-x-2 flex-shrink-0 group">
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#1F7A4D] group-hover:bg-[#0B3D2E] flex items-center justify-center shadow-md shadow-[#1F7A4D]/20 transition-colors duration-300">
               <Leaf className="w-4 h-4 sm:w-5 sm:h-5 text-white transform group-hover:rotate-12 transition-transform duration-300" />
             </div>
@@ -68,7 +69,7 @@ export default function Header() {
           {/* Desktop Navigation Links */}
           <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
             {navigationLinks.map((link) => {
-              const isActive = pathname === link.href;
+              const isActive = pathname === link.path;
               return (
                 <Link
                   key={link.name}
@@ -93,7 +94,7 @@ export default function Header() {
           {/* Desktop Action Target Button */}
           <div className="hidden md:flex items-center">
             <Link
-               href={'/stores'}
+               href={mainSitePath("/stores")}
                className="bg-[#1F7A4D] hover:bg-[#0B3D2E] text-white px-3 sm:px-6 py-2.5 rounded text-xs sm:text-sm font-bold shadow-md shadow-[#1F7A4D]/10 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 flex items-center space-x-1.5 group">
               <span>Get Started</span>
               <ArrowRight className="w-3.5 h-3.5 opacity-80 group-hover:translate-x-0.5 transition-transform" />
@@ -128,7 +129,7 @@ export default function Header() {
           onClick={(e) => e.stopPropagation()} // Stop overlay closing triggers on panel taps
         >
           {navigationLinks.map((link) => {
-            const isActive = pathname === link.href;
+            const isActive = pathname === link.path;
             return (
               <Link
                 key={link.name}
@@ -146,10 +147,14 @@ export default function Header() {
           })}
           
           <div className="pt-4 border-t border-[#1F7A4D]/10 mt-2">
-            <button className="w-full bg-[#1F7A4D] hover:bg-[#0B3D2E] text-white py-3 rounded-xl text-sm font-bold shadow-md transition-all flex items-center justify-center space-x-1.5">
+            <Link
+              href={mainSitePath("/stores")}
+              onClick={() => setIsOpen(false)}
+              className="w-full bg-[#1F7A4D] hover:bg-[#0B3D2E] text-white py-3 rounded-xl text-sm font-bold shadow-md transition-all flex items-center justify-center space-x-1.5"
+            >
               <span>Get Started</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </Link>
           </div>
         </div>
       </div>

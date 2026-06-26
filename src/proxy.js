@@ -17,7 +17,11 @@ function hostnameFromUrl(value, fallback) {
 }
 
 const appUrl = process.env.APP_URL || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
-const baseDomain = (process.env.FRONTEND_BASE_DOMAIN || hostnameFromUrl(appUrl, "enviroon.com")).replace(/^www\./, "");
+const baseDomain = (
+  process.env.FRONTEND_BASE_DOMAIN ||
+  process.env.NEXT_PUBLIC_FRONTEND_BASE_DOMAIN ||
+  hostnameFromUrl(appUrl, "enviroon.com")
+).replace(/^www\./, "");
 
 const backendUrl = withoutTrailingSlash(
   process.env.BACKEND_URL ||

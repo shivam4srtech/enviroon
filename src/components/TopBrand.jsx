@@ -4,6 +4,7 @@ import React, { useRef } from "react";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { storeSubdomainUrl } from "@/lib/storeUrls";
+import { mainSitePath } from "@/lib/mainSiteUrls";
 
 export default function TopBrand({ brands = [] }) {
   const sliderRef = useRef(null);
@@ -30,7 +31,7 @@ export default function TopBrand({ brands = [] }) {
             Shop Top Brands & Plant Trees
           </h2>
           
-          <Link href="/stores" className="inline-flex items-center space-x-1.5 text-xs font-bold text-[var(--color-primary-green)] hover:text-[var(--color-deep-green)] transition-colors group">
+          <Link href={mainSitePath("/stores")} className="inline-flex items-center space-x-1.5 text-xs font-bold text-[var(--color-primary-green)] hover:text-[var(--color-deep-green)] transition-colors group">
             <span>View All Brands</span>
             <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
           </Link>
