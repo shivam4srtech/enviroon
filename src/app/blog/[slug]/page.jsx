@@ -1,5 +1,5 @@
 import React from 'react';
-import { blogData, relatedPosts } from '../../../data/blogData';
+import { blogData, relatedPosts, tableOfContentsData } from '../../../data/blogData';
 
 // Reusable Subcomponent Imports
 import BlogHero from '../../../components/blog/BlogHero';
@@ -10,7 +10,7 @@ import RelatedPosts from '../../../components/blog/RelatedPosts';
 import BlogTags from '../../../components/blog/BlogTags';
 import BlogShareButtons from '../../../components/blog/BlogShareButtons';
 import BlogFaqs from '../../../components/blog/BlogFaqs';
-import BlogCommentSection from '../../../components/blog/BlogCommentSection';
+import BlogTableOfContents from '@/components/blog/BlogTableOfContents';
 
 // 1. Dynamic Framework SEO Optimization Primitives
 export async function generateMetadata({ params }) {
@@ -96,16 +96,17 @@ export default function BlogDetailPage() {
             {/* Primary Left Analytical Article Panel (7 Columns) */}
             <article className="lg:col-span-7 w-full min-w-0">
               <BlogHero post={blogData} />
+              <BlogTableOfContents toc={tableOfContentsData} />
               <BlogContent />
               <BlogTags tags={blogData.tags} title="Active Ledger Assertions" />
               <BlogShareButtons 
                 url={`https://enviroon.com/blog/${blogData.slug}`} 
                 title={blogData.title} 
               />
-              <BlogAuthorBox author={blogData.author} />
+              {/* <BlogAuthorBox author={blogData.author} /> */}
               <BlogFaqs faqs={blogData.faqs} />
               <RelatedPosts posts={relatedPosts} />
-              <BlogCommentSection />
+              {/* <BlogCommentSection /> */}
             </article>
 
             {/* Sticky Right Technical Core Sidebar (3 Columns) */}

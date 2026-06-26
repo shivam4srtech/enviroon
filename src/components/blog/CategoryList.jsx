@@ -5,7 +5,7 @@ export default function CategoryList({ categories }) {
   return (
     <section className="p-6 bg-[#FFFFFF] border border-[#D8EBDD] rounded-3xl text-left">
       <h4 className="text-xs font-black uppercase tracking-widest text-[#0B3D2E] mb-4 pb-2 border-b border-[#D8EBDD]">
-        System Architecture Segments
+        Post Categories
       </h4>
       <ul className="space-y-2.5">
         {categories.map((cat) => (
