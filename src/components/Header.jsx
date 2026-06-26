@@ -15,6 +15,7 @@ export default function Header() {
     { name: "Our Project", href: "/our-project" },
     { name: "Category", href: "/store-category" },
     { name: "Store", href: "/stores" },
+    { name: "Blog", href: "/blogs" },
     { name: "Contact", href: "/contact" },
   ];
 
