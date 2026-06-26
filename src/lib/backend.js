@@ -23,19 +23,27 @@ function authorization() {
 }
 
 async function request(path) {
-  const response = await fetch(`${apiUrl}${path}`, {
-    headers: { Authorization: authorization() },
-    cache: "no-store",
-  });
+  let response;
+  try {
+    response = await fetch(`${apiUrl}${path}`, {
+      headers: { Authorization: authorization() },
+      cache: "no-store",
+    });
+  } catch (error) {
+    if (error?.digest === "DYNAMIC_SERVER_USAGE") throw error;
+    console.error(`Unable to reach backend API at ${apiUrl}${path}:`, error);
+    return null;
+  }
+
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Backend request failed (${response.status}).`);
   return (await response.json()).data;
 }
 
-export const getHomeCatalog = () => request("/frontend/home");
-export const getCategories = () => request("/frontend/categories");
+export const getHomeCatalog = async () => (await request("/frontend/home")) || {};
+export const getCategories = async () => (await request("/frontend/categories")) || [];
 export const getCategory = (slug) => request(`/frontend/categories/${encodeURIComponent(slug)}`);
-export const getStores = (query = "") => request(`/frontend/stores${query ? `?q=${encodeURIComponent(query)}` : ""}`);
+export const getStores = async (query = "") => (await request(`/frontend/stores${query ? `?q=${encodeURIComponent(query)}` : ""}`)) || [];
 export const getStore = (slug) => request(`/frontend/stores/${encodeURIComponent(slug)}`);
 
 export function backendAssetUrl(path) {
