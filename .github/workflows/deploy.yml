@@ -19,12 +19,18 @@ jobs:
           port: ${{ secrets.SERVER_PORT }}
           script: |
             cd /home/enviroon/public_html/frontend
-            git pull origin main
+
+            git fetch origin
+            git reset --hard origin/main
+
             npm install
             npm run build
+
             cd backend
             npm install
             cd ..
+
             pm2 restart enviroon-frontend || pm2 start npm --name enviroon-frontend -- start
             pm2 restart enviroon-backend || pm2 start backend/src/server.js --name enviroon-backend
+
             pm2 save
