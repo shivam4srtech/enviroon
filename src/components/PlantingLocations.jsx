@@ -1,6 +1,5 @@
 "use client";
-
-import React from "react";
+import Link from "next/link";
 import { MapPin, Trees, ChevronRight, Eye } from "lucide-react";
 
 export default function PlantingLocations() {
@@ -110,10 +109,10 @@ export default function PlantingLocations() {
 
               {/* Card Footer Button */}
               <div className="p-6 pt-0">
-                <button className="w-full bg-[var(--color-white)] hover:bg-[var(--color-mint-bg)] text-[var(--color-deep-green)] border border-[var(--color-border-soft)] py-3 rounded-xl text-xs font-bold transition-colors flex items-center justify-center space-x-2">
+                <Link href={'/single-project-page'} className="w-full bg-[var(--color-white)] hover:bg-[var(--color-mint-bg)] text-[var(--color-deep-green)] border border-[var(--color-border-soft)] py-3 rounded-xl text-xs font-bold transition-colors flex items-center justify-center space-x-2">
                   <Eye className="w-4 h-4 text-[var(--color-primary-green)]" />
-                  <span>Verify Site Ledgers</span>
-                </button>
+                  <span>Read More</span>
+                </Link>
               </div>
 
             </div>
