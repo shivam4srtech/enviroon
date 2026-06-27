@@ -37,12 +37,11 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-montserrat);
+  font-weight: 500;
   
 }
 button{
   cursor: pointer;
 }
-p{
-  font-weight: 500;
-}
+
  
