@@ -32,7 +32,7 @@ export default function RelatedStores({ stores = [] }) {
   ];
 
   return (
-    <div className="w-full bg-white border border-stone-200/80 rounded-2xl p-6 shadow-2xs mt-8">
+    <div className="w-full bg-white border border-stone-200/80 rounded-2xl p-6 shadow-2xs mt-8 hidden">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 divide-y lg:divide-y-0 lg:divide-x divide-stone-100">
         
         {/* ================= LEFT COLUMN: RELATED STORES PANEL ================= */}

@@ -77,7 +77,7 @@ export default function SingleStorePage({ store, coupons = [], faqs = [], relate
             <StoreFaqs faqs={faqs}/>
         </div>
         <RelatedStores stores={related}/>
-        <MakesImpact/>
+        <MakesImpact treesPlanted={store.trees_planted} storeName={store.name}/>
 
       </div>
     </div>

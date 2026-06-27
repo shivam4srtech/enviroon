@@ -1,8 +1,27 @@
 "use client";
 
 import React from "react";
-import { BookOpen, Calendar, ShieldCheck } from "lucide-react";
+import { BookOpen, Calendar, Check } from "lucide-react";
 import "./about_store.css"; // Ensure path maps correctly to your style folder
+
+function formatVerifiedUpdate(value) {
+  if (!value) return "May 2026";
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+
+  const parts = new Intl.DateTimeFormat("en-US", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).formatToParts(date);
+
+  const getPart = (type) => parts.find((part) => part.type === type)?.value || "";
+  return `${getPart("day")} ${getPart("month").toUpperCase()} ${getPart("year")} at ${getPart("hour")}:${getPart("minute")} ${getPart("dayPeriod")}`;
+}
 
 export default function AboutStore({ storeName = "IUGA", rawHtmlContent, lastUpdated }) {
   const defaultMockHtml = `
@@ -44,41 +63,67 @@ export default function AboutStore({ storeName = "IUGA", rawHtmlContent, lastUpd
   `;
 
   const displayContent = rawHtmlContent || defaultMockHtml;
-
+  const verifiedUpdate = formatVerifiedUpdate(lastUpdated);
+  const benefits = [
+    "Verified & tested coupons",
+    "No extra cost to you",
+    "You plant trees with every order",
+    "Secure & trusted shopping"
+  ];
   return (
-    <div className="about-store-container">
-      
-      {/* 1. Header Row Component */}
-      <div className="about-store-header">
-        <div className="about-store-title-block">
-          <BookOpen style={{ width: "20px", height: "20px", color: "var(--color-primary-green)" }} />
-          <h2>About {storeName} Coupons</h2>
-        </div>
+    <>
+      <div className="bg-white border border-stone-200/80 rounded-2xl p-5 sm:p-6 shadow-sm w-full  text-left md:hidden ">
         
-        {/* Dynamic Meta Timestamp Badge */}
-        <div className="about-store-meta">
-          <Calendar style={{ width: "14px", height: "14px", color: "var(--color-primary-green)" }} />
-          <span>Verified Update: {lastUpdated || "May 2026"}</span>
-        </div>
+        {/* Component Title */}
+        <h3 className="text-lg font-bold text-stone-900 tracking-tight mb-5">
+          Why Shop Through Enviroon?
+        </h3>
+
+        {/* Value Proposition List */}
+        <ul className="space-y-4">
+          {benefits.map((text, index) => (
+            <li key={index} className="flex items-center space-x-3 group">
+              
+              {/* Custom Green-Tinted Circular Check Badge */}
+              <div className="w-6 h-6 rounded-full bg-[#EAF7EF] border border-[var(--color-primary-green)]/20 flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-105">
+                <Check className="w-3.5 h-3.5 text-[var(--color-primary-green)] stroke-[3]" />
+              </div>
+
+              {/* Benefit Label Text */}
+              <span className="text-xs sm:text-sm text-stone-700 font-semibold tracking-tight">
+                {text}
+              </span>
+
+            </li>
+          ))}
+        </ul>
+
       </div>
-
-      {/* 2. Structured Rich Text Content Area using vanilla selectors */}
-      <article 
-        className="enviroon-rich-text"
-        dangerouslySetInnerHTML={{ __html: displayContent }}
-      />
-
-      {/* 3. Static Footnote Verification Callout */}
-      <div className="about-store-footnote">
-        <ShieldCheck className="about-store-footnote-icon" style={{ width: "20px", height: "20px", color: "var(--color-accent-yellow)" }} />
-        <div className="about-store-footnote-content">
-          <h4>Verified Ecological Data</h4>
-          <p>
-            All copy within this window is maintained directly via merchant records or audited internally by Enviroon's corporate environmental liability metrics.
-          </p>
+      <div className="about-store-container">
+        
+        {/* 1. Header Row Component */}
+        <div className="about-store-header">
+          <div className="about-store-title-block">
+            <BookOpen style={{ width: "20px", height: "20px", color: "var(--color-primary-green)" }} />
+            <h2>About {storeName} Coupons</h2>
+          </div>
+          
+          {/* Dynamic Meta Timestamp Badge */}
+          <div className="about-store-meta">
+            <Calendar style={{ width: "14px", height: "14px", color: "var(--color-primary-green)" }} />
+            <span>Verified Update: {verifiedUpdate}</span>
+          </div>
         </div>
-      </div>
 
-    </div>
+        {/* 2. Structured Rich Text Content Area using vanilla selectors */}
+        <article 
+          className="enviroon-rich-text"
+          dangerouslySetInnerHTML={{ __html: displayContent }}
+        />
+
+        
+
+      </div>
+    </>
   );
 }

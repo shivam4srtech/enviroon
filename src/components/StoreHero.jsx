@@ -93,7 +93,7 @@ export default function StoreHero({ storeName = "IUGA", logoSrc, storeUrl = "htt
 
           {/* RIGHT WRAPPER: Isolated Platform Reforestation Progress Card (Columns 9 to 12) */}
 
-          <div className="md:col-span-4 w-full md:max-w-sm lg:ml-auto">
+          <div className="md:col-span-4 w-full md:max-w-sm lg:ml-auto hidden md:block">
 
             <div className="bg-white border border-stone-200/80 rounded-2xl shadow-sm p-5 relative overflow-hidden flex justify-between gap-4 h-full min-h-[175px]">
 

@@ -20,24 +20,24 @@ export default function AboutStrAside({ storeName = "IUGA", description, establi
       <div className="pt-5 space-y-4">
         
         {/* Entry Row A: Established Date */}
-        <div className="space-y-1">
+        {/* <div className="space-y-1">
           <h4 className="text-xs font-bold text-stone-900 tracking-tight">
             Established
           </h4>
           <p className="text-xs sm:text-sm text-stone-500 font-semibold">
             {establishedYear || "—"}
           </p>
-        </div>
+        </div> */}
 
         {/* Entry Row B: Corporate Headquarter Location */}
-        <div className="space-y-1">
+        {/* <div className="space-y-1">
           <h4 className="text-xs font-bold text-stone-900 tracking-tight">
             Headquarters
           </h4>
           <p className="text-xs sm:text-sm text-stone-500 font-semibold">
             {headquarters || "—"}
           </p>
-        </div>
+        </div> */}
 
         {/* Entry Row C: Category Flag */}
         <div className="space-y-1">
