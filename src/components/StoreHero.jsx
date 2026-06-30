@@ -62,10 +62,10 @@ export default function StoreHero({ storeName = "IUGA", logoSrc, storeUrl = "htt
                 <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-stone-900 tracking-tight leading-tight">
                   {storeName} Coupons & Promo Codes
                 </h1>
-                <span className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#EAF7EF] text-[var(--color-primary-green,#0B3D2E)] border border-emerald-600/10 whitespace-nowrap">
+                {/* <span className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#EAF7EF] text-[var(--color-primary-green,#0B3D2E)] border border-emerald-600/10 whitespace-nowrap">
                   <span className="w-1.5 h-1.5 bg-[var(--color-primary-green,#0B3D2E)] rounded-full animate-pulse" />
                   Verified Store
-                </span>
+                </span> */}
               </div>
 
               {/* Dynamic Subtext Paragraph */}
@@ -93,7 +93,7 @@ export default function StoreHero({ storeName = "IUGA", logoSrc, storeUrl = "htt
 
           {/* RIGHT WRAPPER: Isolated Platform Reforestation Progress Card (Columns 9 to 12) */}
 
-          <div className="md:col-span-4 w-full md:max-w-sm lg:ml-auto">
+          <div className="md:col-span-4 w-full md:max-w-sm lg:ml-auto hidden md:block">
 
             <div className="bg-white border border-stone-200/80 rounded-2xl shadow-sm p-5 relative overflow-hidden flex justify-between gap-4 h-full min-h-[175px]">
 

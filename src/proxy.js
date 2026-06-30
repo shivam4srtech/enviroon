@@ -22,6 +22,7 @@ const baseDomain = (
   process.env.NEXT_PUBLIC_FRONTEND_BASE_DOMAIN ||
   hostnameFromUrl(appUrl, "enviroon.com")
 ).replace(/^www\./, "");
+const usesStoreSubdomains = !["localhost", "127.0.0.1", "::1"].includes(baseDomain);
 
 const backendUrl = withoutTrailingSlash(
   process.env.BACKEND_URL ||
@@ -138,6 +139,8 @@ export async function proxy(request) {
   }
 
   if (isMainDomain(hostname)) {
+    if (!usesStoreSubdomains) return NextResponse.next();
+
     const possibleSlug = storeSlugFromMainDomainPath(pathname);
     if (!possibleSlug) return NextResponse.next();
 
@@ -146,6 +149,8 @@ export async function proxy(request) {
 
     return NextResponse.redirect(new URL(`https://${storeData.slug}.${baseDomain}/`), 301);
   }
+
+  if (!usesStoreSubdomains) return NextResponse.next();
 
   const subdomain = storeSubdomainFromHost(hostname);
   if (!subdomain) return NextResponse.next();

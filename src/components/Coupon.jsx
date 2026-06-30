@@ -11,17 +11,22 @@ export default function CouponCard({ storeName = "IUGA", coupons: couponRecords 
   const [expandedCardId, setExpandedCardId] = useState(null);
   const [activeSubSection, setActiveSubSection] = useState(null);
 
-  const coupons = couponRecords.map((coupon) => ({
-    ...coupon,
-    badgeValue: (coupon.discount_value || "DEAL").replace(/\s*off$/i, ""),
-    type: coupon.is_featured ? "BEST OFFER" : "",
-    usedToday: "Recently verified",
-    ctaText: coupon.coupon_type === "deal" ? "Get Deal" : "Get Code",
-    code: coupon.code || "NO CODE",
-    historyText: `${coupon.title} is currently marked active by Enviroon.`,
-    addedBy: "Enviroon Coupon Team",
-    storeUrl: coupon.affiliate_url || coupon.website_url,
-  }));
+  const coupons = couponRecords.map((coupon) => {
+    const badgeValue = (coupon.discount_value || "DEAL").replace(/\s*off$/i, "");
+
+    return {
+      ...coupon,
+      badgeValue,
+      badgeSuffix: /^free\s+shipping$/i.test(badgeValue) ? "" : "OFF",
+      type: coupon.is_featured ? "BEST OFFER" : "",
+      usedToday: "Recently verified",
+      ctaText: coupon.coupon_type === "deal" ? "Get Deal" : "Get Code",
+      code: coupon.code || "NO CODE",
+      historyText: `${coupon.title} is currently marked active by Enviroon.`,
+      addedBy: "Enviroon Coupon Team",
+      storeUrl: coupon.affiliate_url || coupon.website_url,
+    };
+  });
 
   const toggleMainDetails = (couponId) => {
     if (expandedCardId === couponId) {
@@ -48,12 +53,14 @@ export default function CouponCard({ storeName = "IUGA", coupons: couponRecords 
               
               {/* Left-most Segment: Percentage Badge (Scales down on mobile screens) */}
               <div className="w-full sm:w-24 h-16 sm:h-24 bg-[#EAF7EF]/30 border border-emerald-800/5 rounded-xl flex sm:flex-col flex-row items-center justify-center gap-2 sm:gap-0 flex-shrink-0 text-center hidden md:block">
-                <span className="text-xl sm:text-2xl font-bold text-[#0B3D2E] leading-none">
+                <span className="text-xl  font-bold text-[#0B3D2E] leading-none">
                   {coupon.badgeValue}
                 </span>
-                <span className="text-[10px] sm:text-[11px] font-bold uppercase text-[#0B3D2E] tracking-wider sm:mt-1">
-                  OFF
-                </span>
+                {coupon.badgeSuffix && (
+                  <span className="text-[10px] sm:text-[11px] font-bold uppercase text-[#0B3D2E] tracking-wider sm:mt-1">
+                    {coupon.badgeSuffix}
+                  </span>
+                )}
               </div>
 
               {/* Middle Segment: Description Copy Core */}

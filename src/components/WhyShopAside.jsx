@@ -12,7 +12,7 @@ export default function WhyShopAside() {
   ];
 
   return (
-    <div className="bg-white border border-stone-200/80 rounded-2xl p-5 sm:p-6 shadow-sm w-full  text-left">
+    <div className="bg-white border border-stone-200/80 rounded-2xl p-5 sm:p-6 shadow-sm w-full  text-left hidden md:block">
       
       {/* Component Title */}
       <h3 className="text-lg font-bold text-stone-900 tracking-tight mb-5">
