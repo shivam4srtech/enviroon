@@ -1,5 +1,4 @@
 import React from 'react';
-import Image from 'next/image';
 import BlogMeta from './BlogMeta';
 
 export default function BlogHero({ post }) {
@@ -18,13 +17,10 @@ export default function BlogHero({ post }) {
       </p>
       <BlogMeta post={post} />
       <div className="relative w-full h-[240px] sm:h-[400px] md:h-[560px] rounded-3xl overflow-hidden shadow-sm border border-[#D8EBDD] mt-8">
-        <Image
+        <img
           src={post.featuredImage.url}
           alt={post.featuredImage.alt}
-          fill
-          priority
-          sizes="(max-w-1024px) 100vw, 840px"
-          className="object-cover"
+          className="h-full w-full object-cover"
         />
       </div>
     </header>

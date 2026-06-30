@@ -1,6 +1,5 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 
 export default function RecentPosts({ posts }) {
   return (
@@ -12,12 +11,10 @@ export default function RecentPosts({ posts }) {
         {posts.map((post) => (
           <div key={post.id} className="flex gap-3 items-start group">
             <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-[#EAF7EF] flex-shrink-0 border border-[#D8EBDD]/60">
-              <Image
+              <img
                 src={post.imageUrl}
                 alt={post.title}
-                fill
-                sizes="64px"
-                className="object-cover"
+                className="h-full w-full object-cover"
               />
             </div>
             <div className="space-y-1">

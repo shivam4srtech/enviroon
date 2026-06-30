@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Calendar, Clock, Layers, ArrowLeft, ArrowUpRight } from 'lucide-react';
 
 // Unified mock database filtered down programmatically to replicate parameters injection
@@ -50,9 +49,30 @@ const categoryArchiveDb = {
   }
 };
 
-export default function CategoryBlogs({ categorySlug }) {
+function normalizePost(post) {
+  return {
+    id: post.id,
+    title: post.title,
+    slug: post.slug,
+    excerpt: post.excerpt,
+    publishedAt: post.published_at ? new Date(post.published_at).toISOString().slice(0, 10) : post.publishedAt,
+    readingTime: post.reading_time || post.readingTime,
+    imageUrl: post.featured_image_url || post.featuredImage?.url || post.imageUrl || "https://images.unsplash.com/photo-1448375240586-882707db888b?w=600&auto=format&fit=crop&q=80",
+  };
+}
+
+export default function CategoryBlogs({ categorySlug, posts = [], categories = [] }) {
   // Gracefully fallback to default index scope mapping if parameters match incorrectly
-  const targetedCategory = categoryArchiveDb[categorySlug] || categoryArchiveDb["eco-tech"];
+  const backendCategory = categories.find((category) => category.slug === categorySlug);
+  const backendItems = posts.map(normalizePost);
+  const targetedCategory = backendItems.length
+    ? {
+        name: backendCategory?.name || backendItems[0]?.category_name || categorySlug,
+        description: "Browse the latest Enviroon research and field notes for this topic.",
+        postsCount: backendCategory?.count || backendItems.length,
+        items: backendItems,
+      }
+    : categoryArchiveDb[categorySlug] || categoryArchiveDb["eco-tech"];
 
   return (
     <div className="w-full space-y-10 text-left">
@@ -98,12 +118,10 @@ export default function CategoryBlogs({ categorySlug }) {
           >
             {/* Structural Post Image Container */}
             <div className="relative w-full md:w-72 lg:w-80 min-h-[220px] bg-[#EAF7EF] overflow-hidden flex-shrink-0">
-              <Image
+              <img
                 src={post.imageUrl}
                 alt={post.title}
-                fill
-                sizes="(max-w-768px) 100vw, 320px"
-                className="object-cover group-hover:scale-[1.01] transition-transform duration-500 ease-out"
+                className="h-full w-full object-cover group-hover:scale-[1.01] transition-transform duration-500 ease-out"
               />
             </div>
 

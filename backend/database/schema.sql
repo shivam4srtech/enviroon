@@ -81,3 +81,47 @@ CREATE TABLE IF NOT EXISTS store_faqs (
   INDEX idx_store_faqs_store_sort (store_id, is_active, sort_order),
   CONSTRAINT fk_store_faq_store FOREIGN KEY (store_id) REFERENCES stores(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS blogs (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(240) NOT NULL,
+  slug VARCHAR(190) NOT NULL UNIQUE,
+  excerpt TEXT NULL,
+  content LONGTEXT NULL,
+  category_name VARCHAR(120) NULL,
+  category_slug VARCHAR(190) NULL,
+  tags JSON NULL,
+  author_name VARCHAR(160) NULL,
+  author_avatar VARCHAR(2048) NULL,
+  author_bio TEXT NULL,
+  featured_image_url VARCHAR(2048) NULL,
+  featured_image_alt VARCHAR(500) NULL,
+  reading_time VARCHAR(40) NULL,
+  published_at DATETIME NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  is_featured BOOLEAN NOT NULL DEFAULT FALSE,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_blogs_active_published (is_active, published_at),
+  INDEX idx_blogs_category (category_slug)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS projects (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  region VARCHAR(190) NOT NULL,
+  slug VARCHAR(190) NOT NULL UNIQUE,
+  forest_type VARCHAR(190) NOT NULL,
+  species TEXT NULL,
+  planted_count INT UNSIGNED NOT NULL DEFAULT 0,
+  target_count INT UNSIGNED NOT NULL DEFAULT 0,
+  status VARCHAR(80) NULL,
+  image_url VARCHAR(2048) NULL,
+  image_alt VARCHAR(500) NULL,
+  co2_potential VARCHAR(120) NULL,
+  local_jobs VARCHAR(120) NULL,
+  sort_order INT NOT NULL DEFAULT 0,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_projects_active_sort (is_active, sort_order)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

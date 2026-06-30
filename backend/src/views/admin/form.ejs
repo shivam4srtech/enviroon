@@ -28,6 +28,25 @@
 
     <fieldset class="store-panel store-panel-wide publish-panel"><legend><span>10</span> Publishing</legend><div class="publish-choices"><label class="choice"><input type="checkbox" name="isFeatured" <%= (record.is_featured ?? record.isFeatured) ? 'checked' : '' %>><span><strong>Featured store</strong><small>Prioritize this store in admin and frontend listings.</small></span></label><label class="choice"><input type="checkbox" name="isActive" <%= (record.is_active ?? record.isActive ?? true) ? 'checked' : '' %>><span><strong>Active store</strong><small>Allow this store to appear in public API results.</small></span></label></div></fieldset>
   </div>
+<% } else if (resource === 'blogs') { %>
+  <div class="row"><% field('title','Title') %><% field('slug','URL slug') %></div>
+  <label><span>Excerpt</span><textarea name="excerpt" rows="3"><%= record.excerpt || '' %></textarea></label>
+  <div class="row"><% field('categoryName','Category name','text',record.category_name ?? record.categoryName ?? '') %><% field('categorySlug','Category slug','text',record.category_slug ?? record.categorySlug ?? '') %></div>
+  <label><span>Tags (comma separated)</span><input type="text" name="tags" value="<%= Array.isArray(record.tags) ? record.tags.map(tag => tag.name || tag).join(', ') : '' %>"></label>
+  <div class="row"><% field('readingTime','Reading time','text',record.reading_time ?? record.readingTime ?? '') %><% field('publishedAt','Published at','datetime-local',record.published_at ? new Date(record.published_at).toISOString().slice(0,16) : (record.publishedAt || '')) %></div>
+  <div class="row"><% field('featuredImageUrl','Featured image URL','url',record.featured_image_url ?? record.featuredImageUrl ?? '') %><% field('featuredImageAlt','Featured image alt','text',record.featured_image_alt ?? record.featuredImageAlt ?? '') %></div>
+  <fieldset class="store-panel store-panel-wide"><legend><span>A</span> Author</legend><div class="row"><% field('authorName','Author name','text',record.author_name ?? record.authorName ?? '') %><% field('authorAvatar','Author avatar URL','url',record.author_avatar ?? record.authorAvatar ?? '') %></div><label><span>Author bio</span><textarea name="authorBio" rows="3"><%= record.author_bio ?? record.authorBio ?? '' %></textarea></label></fieldset>
+  <label><span>Article content</span><textarea name="content" data-ckeditor><%= record.content || '' %></textarea></label>
+  <div class="publish-choices"><label class="choice"><input type="checkbox" name="isFeatured" <%= (record.is_featured ?? record.isFeatured) ? 'checked' : '' %>><span><strong>Featured blog</strong><small>Use this post as the primary listing item.</small></span></label><label class="choice"><input type="checkbox" name="isActive" <%= (record.is_active ?? record.isActive ?? true) ? 'checked' : '' %>><span><strong>Active blog</strong><small>Allow this post to appear publicly.</small></span></label></div>
+<% } else if (resource === 'projects') { %>
+  <div class="row"><% field('region','Region') %><% field('slug','URL slug') %></div>
+  <% field('forestType','Forest type','text',record.forest_type ?? record.forestType ?? '') %>
+  <label><span>Primary species</span><textarea name="species" rows="3"><%= record.species || '' %></textarea></label>
+  <div class="row"><% field('plantedCount','Planted count','number',record.planted_count ?? record.plantedCount ?? 0) %><% field('targetCount','Target count','number',record.target_count ?? record.targetCount ?? 0) %></div>
+  <div class="row"><% field('status','Status','text',record.status ?? '') %><% field('sortOrder','Sort order','number',record.sort_order ?? record.sortOrder ?? 0) %></div>
+  <div class="row"><% field('imageUrl','Image URL','url',record.image_url ?? record.imageUrl ?? '') %><% field('imageAlt','Image alt','text',record.image_alt ?? record.imageAlt ?? '') %></div>
+  <div class="row"><% field('co2Potential','CO2 potential','text',record.co2_potential ?? record.co2Potential ?? '') %><% field('localJobs','Local jobs','text',record.local_jobs ?? record.localJobs ?? '') %></div>
+  <label class="check"><input type="checkbox" name="isActive" <%= (record.is_active ?? record.isActive ?? true) ? 'checked' : '' %>> Active</label>
 <% } else { %>
   <label><span>Store</span><select name="storeId" required><option value="">Choose a store</option><% stores.forEach(store => { %><option value="<%= store.id %>" <%= Number(record.store_id ?? record.storeId) === store.id ? 'selected' : '' %>><%= store.name %></option><% }) %></select></label><% field('title','Title') %><label><span>Description</span><textarea name="description"><%= record.description || '' %></textarea></label><div class="row"><% field('code','Coupon code') %><% field('discountValue','Discount label','text',record.discount_value ?? record.discountValue ?? '') %><% field('minimumSpend','Minimum spend','number',record.minimum_spend ?? record.minimumSpend ?? '') %></div><div class="row"><label><span>Type</span><select name="couponType"><% ['code','deal'].forEach(value => { %><option value="<%= value %>" <%= (record.coupon_type ?? record.couponType) === value ? 'selected' : '' %>><%= value %></option><% }) %></select></label><label><span>Status</span><select name="status"><% ['draft','active','expired'].forEach(value => { %><option value="<%= value %>" <%= (record.status || 'draft') === value ? 'selected' : '' %>><%= value %></option><% }) %></select></label></div><div class="row"><% field('startsAt','Starts at','datetime-local',record.starts_at ? new Date(record.starts_at).toISOString().slice(0,16) : (record.startsAt || '')) %><% field('endsAt','Ends at','datetime-local',record.ends_at ? new Date(record.ends_at).toISOString().slice(0,16) : (record.endsAt || '')) %></div><label><span>Terms</span><textarea name="terms"><%= record.terms || '' %></textarea></label><label class="check"><input type="checkbox" name="isFeatured" <%= (record.is_featured ?? record.isFeatured) ? 'checked' : '' %>> Featured</label>
 <% } %>
@@ -45,6 +64,36 @@
         </div>
       </div>
     <% } else { %><p class="empty">Save the store first, then upload its logo from the edit screen.</p><% } %>
+  </section>
+<% } %>
+
+<% if (resource === 'blogs') { %>
+  <section class="section store-subsection logo-manager">
+    <div><h2>Blog featured image</h2><p>Upload a PNG, JPEG, WebP, or GIF image up to 2 MB.</p></div>
+    <% if (record.id) { %>
+      <div class="logo-manager-grid">
+        <div class="logo-preview"><% if (record.featured_image_url || record.featuredImageUrl) { %><img src="<%= record.featured_image_url || record.featuredImageUrl %>" alt="<%= record.title %> featured image"><% } else { %><span>No image</span><% } %></div>
+        <div class="logo-actions">
+          <form method="post" action="/admin/blogs/<%= record.id %>/image" enctype="multipart/form-data"><label><span>Choose image</span><input type="file" name="image" accept="image/png,image/jpeg,image/webp,image/gif" required></label><button class="button" type="submit"><%= record.featured_image_url || record.featuredImageUrl ? 'Replace image' : 'Upload image' %></button></form>
+          <% if (record.featured_image_url || record.featuredImageUrl) { %><form method="post" action="/admin/blogs/<%= record.id %>/image?_method=DELETE" onsubmit="return confirm('Remove this blog image?')"><button class="link-danger" type="submit">Remove image</button></form><% } %>
+        </div>
+      </div>
+    <% } else { %><p class="empty">Save the blog first, then upload its featured image from the edit screen.</p><% } %>
+  </section>
+<% } %>
+
+<% if (resource === 'projects') { %>
+  <section class="section store-subsection logo-manager">
+    <div><h2>Project image</h2><p>Upload a PNG, JPEG, WebP, or GIF image up to 2 MB.</p></div>
+    <% if (record.id) { %>
+      <div class="logo-manager-grid">
+        <div class="logo-preview"><% if (record.image_url || record.imageUrl) { %><img src="<%= record.image_url || record.imageUrl %>" alt="<%= record.region %> project image"><% } else { %><span>No image</span><% } %></div>
+        <div class="logo-actions">
+          <form method="post" action="/admin/projects/<%= record.id %>/image" enctype="multipart/form-data"><label><span>Choose image</span><input type="file" name="image" accept="image/png,image/jpeg,image/webp,image/gif" required></label><button class="button" type="submit"><%= record.image_url || record.imageUrl ? 'Replace image' : 'Upload image' %></button></form>
+          <% if (record.image_url || record.imageUrl) { %><form method="post" action="/admin/projects/<%= record.id %>/image?_method=DELETE" onsubmit="return confirm('Remove this project image?')"><button class="link-danger" type="submit">Remove image</button></form><% } %>
+        </div>
+      </div>
+    <% } else { %><p class="empty">Save the project first, then upload its image from the edit screen.</p><% } %>
   </section>
 <% } %>
 

@@ -1,5 +1,7 @@
 import React from 'react';
+import { notFound } from 'next/navigation';
 import { blogData, relatedPosts, tableOfContentsData } from '../../../data/blogData';
+import { getBlog } from '@/lib/backend';
 
 // Reusable Subcomponent Imports
 import BlogHero from '../../../components/blog/BlogHero';
@@ -14,56 +16,104 @@ import BlogTableOfContents from '@/components/blog/BlogTableOfContents';
 
 // 1. Dynamic Framework SEO Optimization Primitives
 export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const data = await getBlog(slug);
+  const post = data?.post || (slug === blogData.slug ? blogData : null);
+  if (!post) return {};
   // Configured to support API data hydration loops cleanly
-  const currentUrl = `https://enviroon.com/blog/${blogData.slug}`;
+  const currentUrl = `https://enviroon.com/blog/${post.slug}`;
   
   return {
-    title: `${blogData.title} | Enviroon Research`,
-    description: blogData.excerpt,
+    title: `${post.title} | Enviroon Research`,
+    description: post.excerpt,
     alternates: {
       canonical: currentUrl,
     },
     openGraph: {
-      title: blogData.title,
-      description: blogData.excerpt,
+      title: post.title,
+      description: post.excerpt,
       url: currentUrl,
       siteName: 'Enviroon Ecosystem Analytics',
       type: 'article',
-      publishedTime: blogData.publishedAt,
-      modifiedTime: blogData.updatedAt,
-      authors: [blogData.author.name],
+      publishedTime: post.publishedAt || post.published_at,
+      modifiedTime: post.updatedAt || post.updated_at,
+      authors: [post.author?.name].filter(Boolean),
       images: [
         {
-          url: blogData.featuredImage.url,
+          url: post.featuredImage?.url || post.featured_image_url,
           width: 1200,
           height: 630,
-          alt: blogData.featuredImage.alt,
+          alt: post.featuredImage?.alt || post.featured_image_alt || post.title,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: blogData.title,
-      description: blogData.excerpt,
-      images: [blogData.featuredImage.url],
+      title: post.title,
+      description: post.excerpt,
+      images: [post.featuredImage?.url || post.featured_image_url].filter(Boolean),
     },
   };
 }
 
-export default function BlogDetailPage() {
+function normalizePost(post) {
+  return {
+    ...post,
+    publishedAt: post.publishedAt || post.published_at,
+    updatedAt: post.updatedAt || post.updated_at || post.published_at,
+    readingTime: post.readingTime || post.reading_time,
+    category: post.category || { name: post.category_name, slug: post.category_slug },
+    author: {
+      name: post.author?.name || post.author_name || "Enviroon Editorial",
+      avatar: post.author?.avatar || post.author_avatar || "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80",
+      bio: post.author?.bio || post.author_bio,
+      profileUrl: post.author?.profileUrl || "/authors/enviroon-editorial",
+    },
+    featuredImage: {
+      url: post.featuredImage?.url || post.featured_image_url || "https://images.unsplash.com/photo-1448375240586-882707db888b?w=1200&auto=format&fit=crop&q=80",
+      alt: post.featuredImage?.alt || post.featured_image_alt || post.title,
+    },
+    tags: post.tags || [],
+    faqs: post.faqs || [],
+  };
+}
+
+function normalizeRelated(post) {
+  return {
+    id: post.id,
+    title: post.title,
+    slug: post.slug,
+    excerpt: post.excerpt,
+    date: post.published_at ? new Date(post.published_at).toISOString().slice(0, 10) : post.date,
+    imageUrl: post.featured_image_url || post.featuredImage?.url || post.imageUrl || "https://images.unsplash.com/photo-1448375240586-882707db888b?w=600&auto=format&fit=crop&q=80",
+  };
+}
+
+export default async function BlogDetailPage({ params }) {
+  const { slug } = await params;
+  const data = await getBlog(slug);
+  if (!data && slug !== blogData.slug) notFound();
+  const post = normalizePost(data?.post || blogData);
+  const sidebarData = data ? {
+    recent: data.recent,
+    popular: data.popular,
+    categories: data.categories,
+    tags: post.tags,
+  } : {};
+  const related = (data?.related?.length ? data.related.map(normalizeRelated) : relatedPosts);
   // JSON-LD Engine Configuration mapping structural engine data
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": blogData.title,
-    "description": blogData.excerpt,
-    "image": blogData.featuredImage.url,
-    "datePublished": blogData.publishedAt,
-    "dateModified": blogData.updatedAt,
+    "headline": post.title,
+    "description": post.excerpt,
+    "image": post.featuredImage.url,
+    "datePublished": post.publishedAt,
+    "dateModified": post.updatedAt,
     "author": {
       "@type": "Person",
-      "name": blogData.author.name,
-      "url": `https://enviroon.com${blogData.author.profileUrl}`
+      "name": post.author.name,
+      "url": `https://enviroon.com${post.author.profileUrl}`
     },
     "publisher": {
       "@type": "Organization",
@@ -75,7 +125,7 @@ export default function BlogDetailPage() {
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://enviroon.com/blog/${blogData.slug}`
+      "@id": `https://enviroon.com/blog/${post.slug}`
     }
   };
 
@@ -95,23 +145,23 @@ export default function BlogDetailPage() {
             
             {/* Primary Left Analytical Article Panel (7 Columns) */}
             <article className="lg:col-span-7 w-full min-w-0">
-              <BlogHero post={blogData} />
+              <BlogHero post={post} />
               <BlogTableOfContents toc={tableOfContentsData} />
-              <BlogContent />
-              <BlogTags tags={blogData.tags} title="Active Ledger Assertions" />
+              <BlogContent content={post.content} />
+              <BlogTags tags={post.tags} title="Active Ledger Assertions" />
               <BlogShareButtons 
-                url={`https://enviroon.com/blog/${blogData.slug}`} 
-                title={blogData.title} 
+                url={`https://enviroon.com/blog/${post.slug}`} 
+                title={post.title} 
               />
               {/* <BlogAuthorBox author={blogData.author} /> */}
-              <BlogFaqs faqs={blogData.faqs} />
-              <RelatedPosts posts={relatedPosts} />
+              <BlogFaqs faqs={post.faqs} />
+              <RelatedPosts posts={related} />
               {/* <BlogCommentSection /> */}
             </article>
 
             {/* Sticky Right Technical Core Sidebar (3 Columns) */}
             <div className="lg:col-span-3 w-full">
-              <BlogSidebar />
+              <BlogSidebar {...sidebarData} />
             </div>
 
           </div>

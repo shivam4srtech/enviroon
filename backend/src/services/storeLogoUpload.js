@@ -5,7 +5,12 @@ import { fileURLToPath } from "node:url";
 
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 const MAX_REQUEST_BYTES = MAX_IMAGE_BYTES + 64 * 1024;
-const uploadDirectory = fileURLToPath(new URL("../public/uploads/store-logos/", import.meta.url));
+const uploadRoot = fileURLToPath(new URL("../public/uploads/", import.meta.url));
+const directories = {
+  logo: "store-logos",
+  blog: "blog-images",
+  project: "project-images",
+};
 
 function httpError(status, message) {
   return Object.assign(new Error(message), { status });
@@ -19,29 +24,29 @@ function imageExtension(buffer) {
   return null;
 }
 
-async function readRequest(request) {
+async function readRequest(request, label = "Image") {
   const chunks = [];
   let size = 0;
   for await (const chunk of request) {
     size += chunk.length;
-    if (size > MAX_REQUEST_BYTES) throw httpError(413, "Logo images must be 2 MB or smaller.");
+    if (size > MAX_REQUEST_BYTES) throw httpError(413, `${label} images must be 2 MB or smaller.`);
     chunks.push(chunk);
   }
   return Buffer.concat(chunks);
 }
 
-export async function storeUploadedLogo(request) {
+async function storeUploadedImage(request, { fieldName, directory, label }) {
   const contentType = request.get("content-type") || "";
   const boundaryMatch = contentType.match(/boundary=(?:"([^"]+)"|([^;]+))/i);
   const boundary = boundaryMatch?.[1] || boundaryMatch?.[2];
-  if (!contentType.startsWith("multipart/form-data") || !boundary) throw httpError(400, "Please choose a logo image.");
+  if (!contentType.startsWith("multipart/form-data") || !boundary) throw httpError(400, `Please choose a ${label.toLowerCase()} image.`);
 
-  const body = await readRequest(request);
+  const body = await readRequest(request, label);
   const headerEnd = body.indexOf(Buffer.from("\r\n\r\n"));
   if (headerEnd < 0) throw httpError(400, "Invalid image upload.");
 
   const headers = body.subarray(0, headerEnd).toString("utf8");
-  if (!/name="logo"/i.test(headers) || !/filename="[^"]+"/i.test(headers)) throw httpError(400, "Please choose a logo image.");
+  if (!new RegExp(`name="${fieldName}"`, "i").test(headers) || !/filename="[^"]+"/i.test(headers)) throw httpError(400, `Please choose a ${label.toLowerCase()} image.`);
 
   const dataStart = headerEnd + 4;
   const dataEnd = body.indexOf(Buffer.from(`\r\n--${boundary}`), dataStart);
@@ -49,19 +54,44 @@ export async function storeUploadedLogo(request) {
 
   const image = body.subarray(dataStart, dataEnd);
   if (!image.length) throw httpError(400, "The selected image is empty.");
-  if (image.length > MAX_IMAGE_BYTES) throw httpError(413, "Logo images must be 2 MB or smaller.");
+  if (image.length > MAX_IMAGE_BYTES) throw httpError(413, `${label} images must be 2 MB or smaller.`);
 
   const extension = imageExtension(image);
   if (!extension) throw httpError(415, "Upload a PNG, JPEG, WebP, or GIF image.");
 
+  const uploadDirectory = path.join(uploadRoot, directory);
   await fs.mkdir(uploadDirectory, { recursive: true });
   const filename = `${randomUUID()}.${extension}`;
   await fs.writeFile(path.join(uploadDirectory, filename), image, { flag: "wx" });
-  return `/uploads/store-logos/${filename}`;
+  return `/uploads/${directory}/${filename}`;
+}
+
+export async function storeUploadedLogo(request) {
+  return storeUploadedImage(request, { fieldName: "logo", directory: directories.logo, label: "Logo" });
+}
+
+export async function storeUploadedBlogImage(request) {
+  return storeUploadedImage(request, { fieldName: "image", directory: directories.blog, label: "Blog" });
+}
+
+export async function storeUploadedProjectImage(request) {
+  return storeUploadedImage(request, { fieldName: "image", directory: directories.project, label: "Project" });
 }
 
 export async function removeUploadedLogo(logoUrl) {
-  const match = /^\/uploads\/store-logos\/([a-f0-9-]+\.(?:png|jpg|webp|gif))$/i.exec(logoUrl || "");
+  return removeUploadedImage(logoUrl, directories.logo);
+}
+
+export async function removeUploadedBlogImage(imageUrl) {
+  return removeUploadedImage(imageUrl, directories.blog);
+}
+
+export async function removeUploadedProjectImage(imageUrl) {
+  return removeUploadedImage(imageUrl, directories.project);
+}
+
+async function removeUploadedImage(imageUrl, directory) {
+  const match = new RegExp(`^/uploads/${directory}/([a-f0-9-]+\\.(?:png|jpg|webp|gif))$`, "i").exec(imageUrl || "");
   if (!match) return;
-  await fs.rm(path.join(uploadDirectory, match[1]), { force: true });
+  await fs.rm(path.join(uploadRoot, directory, match[1]), { force: true });
 }

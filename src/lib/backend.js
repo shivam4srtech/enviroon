@@ -45,6 +45,15 @@ export const getCategories = async () => (await request("/frontend/categories"))
 export const getCategory = (slug) => request(`/frontend/categories/${encodeURIComponent(slug)}`);
 export const getStores = async (query = "") => (await request(`/frontend/stores${query ? `?q=${encodeURIComponent(query)}` : ""}`)) || [];
 export const getStore = (slug) => request(`/frontend/stores/${encodeURIComponent(slug)}`);
+export const getBlogs = async ({ category = "", query = "" } = {}) => {
+  const params = new URLSearchParams();
+  if (category) params.set("category", category);
+  if (query) params.set("q", query);
+  const suffix = params.toString() ? `?${params}` : "";
+  return (await request(`/frontend/blogs${suffix}`)) || { posts: [], categories: [] };
+};
+export const getBlog = (slug) => request(`/frontend/blogs/${encodeURIComponent(slug)}`);
+export const getProjects = async () => (await request("/frontend/projects")) || [];
 
 export function backendAssetUrl(path) {
   if (!path || /^https?:\/\//i.test(path)) return path;

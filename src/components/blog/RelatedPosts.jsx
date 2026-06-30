@@ -1,6 +1,5 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 
 export default function RelatedPosts({ posts }) {
   return (
@@ -13,12 +12,10 @@ export default function RelatedPosts({ posts }) {
           <article key={post.id} className="group bg-[#FFFFFF] border border-[#D8EBDD] rounded-3xl overflow-hidden hover:shadow-md transition-shadow flex flex-col justify-between text-left">
             <div>
               <div className="relative w-full h-48 bg-[#EAF7EF]">
-                <Image
+                <img
                   src={post.imageUrl}
                   alt={post.title}
-                  fill
-                  sizes="(max-w-640px) 100vw, 400px"
-                  className="object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                  className="h-full w-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
                 />
               </div>
               <div className="p-5 space-y-2">

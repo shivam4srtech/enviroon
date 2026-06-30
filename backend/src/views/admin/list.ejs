@@ -24,15 +24,21 @@
       <tbody>
         <% records.forEach(record => { %>
           <tr>
-            <td><strong><%= record.name || record.title %></strong><% if (resource !== 'coupons') { %><br><small><%= record.slug %></small><% } %></td>
+            <td><strong><%= record.name || record.title || record.region %></strong><% if (resource !== 'coupons') { %><br><small><%= record.slug %></small><% } %></td>
             <td>
               <% if (resource === 'categories') { %>
                 <%= record.store_count %> stores
               <% } else if (resource === 'stores') { %>
-                <%= record.category_names || 'Uncategorized' %> ·
+                <%= record.category_names || 'Uncategorized' %> &middot;
                 <a class="inline-link" href="/admin/coupons?storeId=<%= record.id %>"><%= record.coupon_count %> coupons</a>
+              <% } else if (resource === 'blogs') { %>
+                <%= record.category_name || 'Uncategorized' %> &middot; <%= record.is_active ? 'active' : 'hidden' %>
+                <% if (record.published_at) { %><br><small><%= new Date(record.published_at).toISOString().slice(0,10) %></small><% } %>
+              <% } else if (resource === 'projects') { %>
+                <%= record.forest_type %> &middot; <%= record.is_active ? 'active' : 'hidden' %>
+                <br><small><%= record.planted_count %> / <%= record.target_count %> trees</small>
               <% } else { %>
-                <a class="inline-link" href="/admin/stores/<%= record.store_id %>/edit"><%= record.store_name %></a> · <%= record.status %>
+                <a class="inline-link" href="/admin/stores/<%= record.store_id %>/edit"><%= record.store_name %></a> &middot; <%= record.status %>
                 <% if (record.website_url) { %><br><a class="website-link" href="<%= record.website_url %>" target="_blank" rel="noopener noreferrer"><%= record.website_url %></a><% } %>
               <% } %>
             </td>

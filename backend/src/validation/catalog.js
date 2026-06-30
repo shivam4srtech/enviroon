@@ -69,3 +69,50 @@ export function storeFaqInput(body) {
   if (values.question.length > 500) errors.question = "Question must be 500 characters or fewer.";
   return { values, errors };
 }
+
+export function blogInput(body) {
+  const values = {
+    title: text(body.title),
+    slug: toSlug(body.slug || body.title),
+    excerpt: nullable(body.excerpt),
+    content: nullable(body.content),
+    categoryName: nullable(body.categoryName),
+    categorySlug: toSlug(body.categorySlug || body.categoryName),
+    tags: text(body.tags).split(",").map((tag) => tag.trim()).filter(Boolean),
+    authorName: nullable(body.authorName),
+    authorAvatar: nullable(body.authorAvatar),
+    authorBio: nullable(body.authorBio),
+    featuredImageUrl: nullable(body.featuredImageUrl),
+    featuredImageAlt: nullable(body.featuredImageAlt),
+    readingTime: nullable(body.readingTime),
+    publishedAt: nullable(body.publishedAt),
+    isFeatured: flag(body.isFeatured),
+    isActive: flag(body.isActive),
+  };
+  const errors = required(values, ["title", "slug"]);
+  if (values.featuredImageUrl && !/^https?:\/\//i.test(values.featuredImageUrl)) errors.featuredImageUrl = "Use a complete http(s) URL.";
+  if (values.authorAvatar && !/^https?:\/\//i.test(values.authorAvatar)) errors.authorAvatar = "Use a complete http(s) URL.";
+  return { values, errors };
+}
+
+export function projectInput(body) {
+  const values = {
+    region: text(body.region),
+    slug: toSlug(body.slug || body.region),
+    forestType: text(body.forestType),
+    species: nullable(body.species),
+    plantedCount: number(body.plantedCount),
+    targetCount: number(body.targetCount),
+    status: nullable(body.status),
+    imageUrl: nullable(body.imageUrl),
+    imageAlt: nullable(body.imageAlt),
+    co2Potential: nullable(body.co2Potential),
+    localJobs: nullable(body.localJobs),
+    sortOrder: number(body.sortOrder),
+    isActive: flag(body.isActive),
+  };
+  const errors = required(values, ["region", "slug", "forestType"]);
+  if (values.plantedCount < 0 || values.targetCount < 0) errors.form = "Project metrics cannot be negative.";
+  if (values.imageUrl && !/^https?:\/\//i.test(values.imageUrl)) errors.imageUrl = "Use a complete http(s) URL.";
+  return { values, errors };
+}

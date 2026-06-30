@@ -1,5 +1,4 @@
 import React from 'react';
-import Image from 'next/image';
 
 export default function BlogMeta({ post }) {
   const formatDate = (dateStr) => {
@@ -14,11 +13,10 @@ export default function BlogMeta({ post }) {
     <div className="flex flex-wrap items-center gap-4 sm:gap-6 pb-6 border-b border-[#D8EBDD] text-xs sm:text-sm font-semibold text-[#5F6B63]">
       <div className="flex items-center gap-2.5">
         <div className="relative w-8 h-8 rounded-full overflow-hidden border border-[#1F7A4D]">
-          <Image
+          <img
             src={post.author.avatar}
             alt={post.author.name}
-            fill
-            className="object-cover"
+            className="h-full w-full object-cover"
           />
         </div>
         <span className="text-[#0B3D2E] font-bold">{post.author.name}</span>

@@ -3,8 +3,8 @@
 import React from "react";
 import { MapPin, Trees, ChevronRight, Eye } from "lucide-react";
 
-export default function PlantingLocations() {
-  const activeProjects = [
+export default function PlantingLocations({ projects = [] }) {
+  const fallbackProjects = [
     {
       region: "Mahajanga Province, Madagascar",
       forestType: "Mangrove Estuary Ecosystem",
@@ -36,6 +36,22 @@ export default function PlantingLocations() {
       imgPlaceholder: "from-[var(--color-deep-green)] to-[var(--color-soft-cream)]",
     },
   ];
+  const activeProjects = projects.length ? projects.map((project) => {
+    const planted = Number(project.planted_count || 0);
+    const target = Number(project.target_count || 0);
+    return {
+      region: project.region,
+      forestType: project.forest_type,
+      species: project.species,
+      planted: `${planted.toLocaleString()} Trees`,
+      target: target.toLocaleString(),
+      progress: target ? Math.min(100, Math.round((planted / target) * 100)) : 0,
+      status: project.status,
+      imageUrl: project.image_url,
+      imageAlt: project.image_alt || project.region,
+      imgPlaceholder: "from-[var(--color-deep-green)] to-[var(--color-primary-green)]",
+    };
+  }) : fallbackProjects;
 
   return (
     <section className="py-10 bg-[var(--color-white)]">
@@ -70,13 +86,21 @@ export default function PlantingLocations() {
               <div>
                 {/* Visual Header Grid Mockup */}
                 <div className={`h-48 w-full bg-gradient-to-br ${project.imgPlaceholder} opacity-90 p-6 flex flex-col justify-between relative overflow-hidden`}>
+                  {project.imageUrl && (
+                    <img
+                      src={project.imageUrl}
+                      alt={project.imageAlt}
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-[var(--color-deep-green)]/35" />
                   <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:24px_24px] opacity-10" />
                   
-                  <span className="self-start text-[10px] font-bold uppercase tracking-widest text-[var(--color-deep-green)] bg-[var(--color-soft-cream)] px-3 py-1 rounded-full shadow-sm">
+                  <span className="relative self-start text-[10px] font-bold uppercase tracking-widest text-[var(--color-deep-green)] bg-[var(--color-soft-cream)] px-3 py-1 rounded-full shadow-sm">
                     {project.status}
                   </span>
 
-                  <div className="flex items-center space-x-2 text-[var(--color-white)] drop-shadow">
+                  <div className="relative flex items-center space-x-2 text-[var(--color-white)] drop-shadow">
                     <MapPin className="w-4 h-4 text-[var(--color-accent-yellow)]" />
                     <span className="text-xs font-bold tracking-wide">{project.region}</span>
                   </div>

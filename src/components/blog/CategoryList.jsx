@@ -11,7 +11,7 @@ export default function CategoryList({ categories }) {
         {categories.map((cat) => (
           <li key={cat.slug}>
             <Link
-              href={`/blog/category/${cat.slug}`}
+              href={`/blogs/${cat.slug}`}
               className="flex items-center justify-between group text-sm font-semibold text-[#5F6B63] hover:text-[#0B3D2E] transition-colors"
             >
               <span className="group-hover:translate-x-0.5 transition-transform">

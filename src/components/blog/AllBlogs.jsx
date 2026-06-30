@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Calendar, Clock, ArrowUpRight, Grid, List, Layers, Sparkles } from 'lucide-react';
 
 // Sample dataset structured to support continuous pagination hydration loops seamlessly
@@ -75,20 +74,39 @@ const allSamplePosts = [
   }
 ];
 
-const availableCategories = ["All Assertions", "Eco Technology", "Supply Chain Compliance", "Carbon Verification Tools", "Sustainable Software"];
+const defaultCategories = ["All Assertions", "Eco Technology", "Supply Chain Compliance", "Carbon Verification Tools", "Sustainable Software"];
 
-export default function AllBlogs() {
+function normalizePost(post) {
+  return {
+    id: post.id,
+    title: post.title,
+    slug: post.slug,
+    excerpt: post.excerpt,
+    publishedAt: post.published_at ? new Date(post.published_at).toISOString().slice(0, 10) : post.publishedAt,
+    readingTime: post.reading_time || post.readingTime,
+    category: post.category_name || post.category?.name || post.category,
+    featured: Boolean(post.is_featured ?? post.featured),
+    imageUrl: post.featured_image_url || post.featuredImage?.url || post.imageUrl || "https://images.unsplash.com/photo-1448375240586-882707db888b?w=600&auto=format&fit=crop&q=80",
+  };
+}
+
+export default function AllBlogs({ posts = allSamplePosts, categories = defaultCategories }) {
   const [selectedCategory, setSelectedCategory] = useState("All Assertions");
   const [viewMode, setViewMode] = useState("grid"); // 'grid' | 'list'
+  const normalizedPosts = (posts?.length ? posts : allSamplePosts).map(normalizePost);
+  const availableCategories = [
+    "All Assertions",
+    ...new Set((categories?.length ? categories : defaultCategories).map((category) => category.name || category).filter((category) => category !== "All Assertions")),
+  ];
 
   // Filter content conditionally based on category selection
-  const filteredPosts = allSamplePosts.filter(post => {
+  const filteredPosts = normalizedPosts.filter(post => {
     if (selectedCategory === "All Assertions") return true;
     return post.category === selectedCategory;
   });
 
   // Extract primary featured item for prominent display banner
-  const featuredPost = allSamplePosts.find(p => p.featured && selectedCategory === "All Assertions");
+  const featuredPost = normalizedPosts.find(p => p.featured && selectedCategory === "All Assertions");
 
   return (
     <section className='px-5 max-w-6xl mx-auto'>
@@ -140,13 +158,10 @@ export default function AllBlogs() {
                 <div className="relative group overflow-hidden bg-white border border-[#D8EBDD] rounded-3xl transition-all duration-300 hover:shadow-md">
                 <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                     <div className="relative h-64 sm:h-80 lg:h-auto lg:col-span-7 bg-[#EAF7EF] overflow-hidden">
-                    <Image
+                    <img
                         src={featuredPost.imageUrl}
                         alt={featuredPost.title}
-                        fill
-                        priority
-                        sizes="(max-w-1024px) 100vw, 750px"
-                        className="object-cover group-hover:scale-[1.01] transition-transform duration-500 ease-out"
+                        className="h-full w-full object-cover group-hover:scale-[1.01] transition-transform duration-500 ease-out"
                     />
                     <div className="absolute top-4 left-4 bg-[#0B3D2E] text-[#FFF9EC] text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-xs">
                         <Sparkles className="w-3 h-3 text-[#F5B942]" />
@@ -199,12 +214,10 @@ export default function AllBlogs() {
                     }`}
                     >
                     <div className={viewMode === "list" ? "relative w-full sm:w-1/3 min-h-[200px] bg-[#EAF7EF]" : "relative w-full h-48 bg-[#EAF7EF]"}>
-                        <Image
+                        <img
                         src={post.imageUrl}
                         alt={post.title}
-                        fill
-                        sizes={viewMode === "list" ? "(max-w-640px) 100vw, 300px" : "(max-w-768px) 100vw, 450px"}
-                        className="object-cover group-hover:scale-[1.01] transition-transform duration-500"
+                        className="h-full w-full object-cover group-hover:scale-[1.01] transition-transform duration-500"
                         />
                     </div>
 

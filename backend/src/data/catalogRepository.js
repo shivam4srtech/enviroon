@@ -182,7 +182,115 @@ export async function deleteCoupon(id) {
   await db.execute("DELETE FROM coupons WHERE id = ?", [id]);
 }
 
+function parseJsonArray(value) {
+  if (Array.isArray(value)) return value;
+  if (!value) return [];
+  try {
+    const parsed = JSON.parse(value);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function normalizeBlog(row) {
+  if (!row) return null;
+  const tags = parseJsonArray(row.tags).map((tag) => (
+    typeof tag === "string" ? { name: tag, slug: tag.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") } : tag
+  ));
+  return {
+    ...row,
+    tags,
+    category: row.category_name ? { name: row.category_name, slug: row.category_slug } : null,
+    author: {
+      name: row.author_name || "Enviroon Editorial",
+      avatar: row.author_avatar,
+      bio: row.author_bio,
+      profileUrl: row.author_name ? `/authors/${row.author_name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}` : "/authors/enviroon-editorial",
+    },
+    featuredImage: {
+      url: row.featured_image_url,
+      alt: row.featured_image_alt || row.title,
+    },
+  };
+}
+
+export async function listBlogs({ q = "", category = "", activeOnly = false, limit = null } = {}) {
+  const conditions = [];
+  const params = [];
+  if (activeOnly) conditions.push("is_active = 1");
+  if (q) { conditions.push("(title LIKE ? OR excerpt LIKE ? OR content LIKE ?)"); params.push(`%${q}%`, `%${q}%`, `%${q}%`); }
+  if (category) { conditions.push("category_slug = ?"); params.push(category); }
+  const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
+  const limitValue = Number(limit);
+  const limited = Number.isInteger(limitValue) && limitValue > 0 ? `LIMIT ${limitValue}` : "";
+  const [rows] = await db.execute(`SELECT * FROM blogs ${where} ORDER BY is_featured DESC, published_at DESC, id DESC ${limited}`, params);
+  return rows.map(normalizeBlog);
+}
+
+export async function findBlogBySlug(slug) {
+  const [rows] = await db.execute("SELECT * FROM blogs WHERE slug = ? AND is_active = 1", [slug]);
+  return normalizeBlog(rows[0]);
+}
+
+export async function getBlog(id) {
+  const [rows] = await db.execute("SELECT * FROM blogs WHERE id = ?", [id]);
+  return normalizeBlog(rows[0]);
+}
+
+export async function saveBlog(id, values) {
+  const params = [values.title, values.slug, values.excerpt, values.content, values.categoryName, values.categorySlug, JSON.stringify(values.tags), values.authorName, values.authorAvatar, values.authorBio, values.featuredImageUrl, values.featuredImageAlt, values.readingTime, values.publishedAt, values.isFeatured, values.isActive];
+  if (id) {
+    await db.execute(`UPDATE blogs SET title=?, slug=?, excerpt=?, content=?, category_name=?, category_slug=?, tags=?, author_name=?, author_avatar=?, author_bio=?, featured_image_url=?, featured_image_alt=?, reading_time=?, published_at=?, is_featured=?, is_active=? WHERE id=?`, [...params, id]);
+    return id;
+  }
+  const [result] = await db.execute(`INSERT INTO blogs (title, slug, excerpt, content, category_name, category_slug, tags, author_name, author_avatar, author_bio, featured_image_url, featured_image_alt, reading_time, published_at, is_featured, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, params);
+  return result.insertId;
+}
+
+export async function deleteBlog(id) {
+  await db.execute("DELETE FROM blogs WHERE id = ?", [id]);
+}
+
+export async function updateBlogImage(id, imageUrl) {
+  await db.execute("UPDATE blogs SET featured_image_url = ? WHERE id = ?", [imageUrl, id]);
+}
+
+export async function listBlogCategories() {
+  const [rows] = await db.query("SELECT category_name AS name, category_slug AS slug, COUNT(*) AS count FROM blogs WHERE is_active = 1 AND category_slug IS NOT NULL GROUP BY category_name, category_slug ORDER BY category_name");
+  return rows;
+}
+
+export async function listProjects({ activeOnly = false } = {}) {
+  const where = activeOnly ? "WHERE is_active = 1" : "";
+  const [rows] = await db.query(`SELECT * FROM projects ${where} ORDER BY sort_order, id`);
+  return rows;
+}
+
+export async function getProject(id) {
+  const [rows] = await db.execute("SELECT * FROM projects WHERE id = ?", [id]);
+  return rows[0] || null;
+}
+
+export async function saveProject(id, values) {
+  const params = [values.region, values.slug, values.forestType, values.species, values.plantedCount, values.targetCount, values.status, values.imageUrl, values.imageAlt, values.co2Potential, values.localJobs, values.sortOrder, values.isActive];
+  if (id) {
+    await db.execute(`UPDATE projects SET region=?, slug=?, forest_type=?, species=?, planted_count=?, target_count=?, status=?, image_url=?, image_alt=?, co2_potential=?, local_jobs=?, sort_order=?, is_active=? WHERE id=?`, [...params, id]);
+    return id;
+  }
+  const [result] = await db.execute(`INSERT INTO projects (region, slug, forest_type, species, planted_count, target_count, status, image_url, image_alt, co2_potential, local_jobs, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, params);
+  return result.insertId;
+}
+
+export async function deleteProject(id) {
+  await db.execute("DELETE FROM projects WHERE id = ?", [id]);
+}
+
+export async function updateProjectImage(id, imageUrl) {
+  await db.execute("UPDATE projects SET image_url = ? WHERE id = ?", [imageUrl, id]);
+}
+
 export async function dashboardCounts() {
-  const [rows] = await db.query(`SELECT (SELECT COUNT(*) FROM categories) categories, (SELECT COUNT(*) FROM stores) stores, (SELECT COUNT(*) FROM coupons) coupons`);
+  const [rows] = await db.query(`SELECT (SELECT COUNT(*) FROM categories) categories, (SELECT COUNT(*) FROM stores) stores, (SELECT COUNT(*) FROM coupons) coupons, (SELECT COUNT(*) FROM blogs) blogs, (SELECT COUNT(*) FROM projects) projects`);
   return rows[0];
 }

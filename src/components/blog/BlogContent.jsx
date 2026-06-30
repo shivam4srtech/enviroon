@@ -1,7 +1,16 @@
 import React from 'react';
 import Image from 'next/image';
 
-export default function BlogContent() {
+export default function BlogContent({ content }) {
+  if (content) {
+    return (
+      <div
+        className="prose max-w-none text-[#1A1A1A] text-base sm:text-lg leading-relaxed space-y-6 sm:space-y-8"
+        dangerouslySetInnerHTML={{ __html: content }}
+      />
+    );
+  }
+
   return (
     <div className="prose max-w-none text-[#1A1A1A] text-base sm:text-lg leading-relaxed space-y-6 sm:space-y-8">
       

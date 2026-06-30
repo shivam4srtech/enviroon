@@ -3,7 +3,8 @@
 import React from "react";
 import { Globe, MapPin, ShieldCheck, Milestone } from "lucide-react";
 
-export default function ProjectHero() {
+export default function ProjectHero({ projects = [] }) {
+  const totalTrees = projects.reduce((sum, project) => sum + Number(project.planted_count || 0), 0);
   return (
     <section className="relative pt-32 pb-20 overflow-hidden bg-gradient-to-br from-[var(--color-mint-bg)] via-[var(--color-white)] to-[var(--color-soft-cream)]">
       {/* Decorative Background Elements */}
@@ -29,7 +30,7 @@ export default function ProjectHero() {
 
           {/* Subtitle */}
           <p className="text-base sm:text-lg text-[var(--color-gray-text)] max-w-2xl mx-auto leading-relaxed">
-            Every qualified brand purchase on Enviroon maps directly to native restoration zones. Explore our verified planting locations, trace individual site coordinates, and monitor our collective ecological progress.
+            Every qualified brand purchase on Enviroon maps directly to native restoration zones. Explore {projects.length || "our"} verified planting locations, trace individual site coordinates, and monitor {totalTrees ? totalTrees.toLocaleString() : "our collective"} trees funded.
           </p>
 
           {/* Quick Pillar Micro-Cards */}

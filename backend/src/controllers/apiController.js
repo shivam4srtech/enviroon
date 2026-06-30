@@ -1,10 +1,12 @@
 import * as catalog from "../data/catalogRepository.js";
-import { categoryInput, couponInput, storeInput } from "../validation/catalog.js";
+import { blogInput, categoryInput, couponInput, projectInput, storeInput } from "../validation/catalog.js";
 
 const resources = {
   categories: { list: catalog.listCategories, get: catalog.getCategory, save: catalog.saveCategory, remove: catalog.deleteCategory, input: categoryInput },
   stores: { list: catalog.listStores, get: catalog.getStore, save: catalog.saveStore, remove: catalog.deleteStore, input: storeInput },
   coupons: { list: catalog.listCoupons, get: catalog.getCoupon, save: catalog.saveCoupon, remove: catalog.deleteCoupon, input: couponInput },
+  blogs: { list: catalog.listBlogs, get: catalog.getBlog, save: catalog.saveBlog, remove: catalog.deleteBlog, input: blogInput },
+  projects: { list: catalog.listProjects, get: catalog.getProject, save: catalog.saveProject, remove: catalog.deleteProject, input: projectInput },
 };
 
 function resource(name) {

@@ -3,18 +3,21 @@
 import React from "react";
 import { Trees, Leaf, FlameKindling, ShieldCheck } from "lucide-react";
 
-export default function TreeCounter() {
+export default function TreeCounter({ projects = [] }) {
+  const totalTrees = projects.reduce((sum, project) => sum + Number(project.planted_count || 0), 0);
+  const co2Potential = projects.find((project) => project.co2_potential)?.co2_potential || "93,838 Metric Tons";
+  const localJobs = projects.find((project) => project.local_jobs)?.local_jobs || "14,200+ Work Days";
   const internalMetrics = [
     {
       icon: <Leaf className="w-5 h-5 text-[var(--color-primary-green)]" />,
       title: "CO₂ Captured Potential",
-      value: "93,838 Metric Tons",
+      value: co2Potential,
       description: "Lifetime projected offset capacity as forest matures.",
     },
     {
       icon: <FlameKindling className="w-5 h-5 text-[var(--color-accent-yellow)]" />,
       title: "Local Jobs Sustained",
-      value: "14,200+ Work Days",
+      value: localJobs,
       description: "Fair-wage employment funded for native forest planters.",
     },
   ];
@@ -37,7 +40,7 @@ export default function TreeCounter() {
               <div className="space-y-1">
                 <p className="text-sm font-bold text-[var(--color-gray-text)] uppercase tracking-wider">Total Trees Funded Globally</p>
                 <h3 className="text-5xl sm:text-6xl font-bold text-[var(--color-deep-green)] font-mono tracking-tight">
-                  4,189,240
+                  {(totalTrees || 4189240).toLocaleString()}
                 </h3>
               </div>
 

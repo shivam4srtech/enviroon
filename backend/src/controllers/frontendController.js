@@ -6,8 +6,28 @@ function withAssetUrl(store) {
   return { ...store, logo_url: new URL(store.logo_url, env.appUrl).toString() };
 }
 
+function assetUrl(value) {
+  if (!value || /^https?:\/\//i.test(value)) return value;
+  return new URL(value, env.appUrl).toString();
+}
+
 function couponsWithAssets(coupons) {
   return coupons.map((coupon) => ({ ...coupon, logo_url: withAssetUrl({ logo_url: coupon.logo_url }).logo_url }));
+}
+
+function blogWithAssets(blog) {
+  if (!blog) return blog;
+  return {
+    ...blog,
+    featured_image_url: assetUrl(blog.featured_image_url),
+    featuredImage: blog.featuredImage ? { ...blog.featuredImage, url: assetUrl(blog.featuredImage.url) } : blog.featuredImage,
+    author: blog.author ? { ...blog.author, avatar: assetUrl(blog.author.avatar) } : blog.author,
+  };
+}
+
+function projectWithAssets(project) {
+  if (!project) return project;
+  return { ...project, image_url: assetUrl(project.image_url) };
 }
 
 function notFound(message) {
@@ -15,12 +35,14 @@ function notFound(message) {
 }
 
 export async function home(request, response) {
-  const [categories, stores, coupons] = await Promise.all([
+  const [categories, stores, coupons, blogs, projects] = await Promise.all([
     catalog.listCategories({ activeOnly: true }),
     catalog.listStores({ activeOnly: true }),
     catalog.listCoupons({ activeOnly: true }),
+    catalog.listBlogs({ activeOnly: true, limit: 6 }),
+    catalog.listProjects({ activeOnly: true }),
   ]);
-  response.json({ data: { categories, stores: stores.map(withAssetUrl), coupons: couponsWithAssets(coupons) } });
+  response.json({ data: { categories, stores: stores.map(withAssetUrl), coupons: couponsWithAssets(coupons), blogs: blogs.map(blogWithAssets), projects: projects.map(projectWithAssets) } });
 }
 
 export async function categories(request, response) {
@@ -51,4 +73,30 @@ export async function store(request, response) {
     ? (await catalog.listStores({ category: categorySlug, activeOnly: true })).filter((item) => item.id !== store.id).slice(0, 4)
     : [];
   response.json({ data: { store, coupons: couponsWithAssets(coupons), faqs: store.faqs.filter((faq) => faq.is_active), related: related.map(withAssetUrl) } });
+}
+
+export async function blogs(request, response) {
+  const [posts, categories] = await Promise.all([
+    catalog.listBlogs({ q: String(request.query.q || ""), category: String(request.query.category || ""), activeOnly: true }),
+    catalog.listBlogCategories(),
+  ]);
+  response.json({ data: { posts: posts.map(blogWithAssets), categories } });
+}
+
+export async function blog(request, response) {
+  const post = await catalog.findBlogBySlug(request.params.slug);
+  if (!post) throw notFound("Blog not found.");
+  const [recent, popular, categories] = await Promise.all([
+    catalog.listBlogs({ activeOnly: true, limit: 3 }),
+    catalog.listBlogs({ activeOnly: true, limit: 3 }),
+    catalog.listBlogCategories(),
+  ]);
+  const related = (await catalog.listBlogs({ category: post.category_slug, activeOnly: true }))
+    .filter((item) => item.id !== post.id)
+    .slice(0, 2);
+  response.json({ data: { post: blogWithAssets(post), recent: recent.map(blogWithAssets), popular: popular.map(blogWithAssets), categories, related: related.map(blogWithAssets) } });
+}
+
+export async function projects(request, response) {
+  response.json({ data: (await catalog.listProjects({ activeOnly: true })).map(projectWithAssets) });
 }

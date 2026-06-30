@@ -1,12 +1,21 @@
 import * as catalog from "../data/catalogRepository.js";
-import { categoryInput, couponInput, storeFaqInput, storeInput } from "../validation/catalog.js";
-import { removeUploadedLogo, storeUploadedLogo } from "../services/storeLogoUpload.js";
+import { blogInput, categoryInput, couponInput, projectInput, storeFaqInput, storeInput } from "../validation/catalog.js";
+import {
+  removeUploadedBlogImage,
+  removeUploadedLogo,
+  removeUploadedProjectImage,
+  storeUploadedBlogImage,
+  storeUploadedLogo,
+  storeUploadedProjectImage,
+} from "../services/storeLogoUpload.js";
 import { importStoresFromSheet } from "../services/sheetImporter.js";
 
 const definitions = {
   categories: { singular: "Category", input: categoryInput, list: catalog.listCategories, get: catalog.getCategory, save: catalog.saveCategory, remove: catalog.deleteCategory },
   stores: { singular: "Store", input: storeInput, list: catalog.listStores, get: catalog.getStore, save: catalog.saveStore, remove: catalog.deleteStore },
   coupons: { singular: "Coupon", input: couponInput, list: catalog.listCoupons, get: catalog.getCoupon, save: catalog.saveCoupon, remove: catalog.deleteCoupon },
+  blogs: { singular: "Blog", input: blogInput, list: catalog.listBlogs, get: catalog.getBlog, save: catalog.saveBlog, remove: catalog.deleteBlog },
+  projects: { singular: "Project", input: projectInput, list: catalog.listProjects, get: catalog.getProject, save: catalog.saveProject, remove: catalog.deleteProject },
 };
 
 function definition(resource) {
@@ -141,6 +150,52 @@ export async function removeStoreLogo(request, response) {
   await catalog.updateStoreLogo(store.id, null);
   await removeUploadedLogo(store.logo_url);
   response.redirect(`/admin/stores/${store.id}/edit?logoRemoved=1`);
+}
+
+export async function uploadBlogImage(request, response) {
+  const blog = await catalog.getBlog(request.params.id);
+  if (!blog) throw Object.assign(new Error("Blog not found."), { status: 404 });
+
+  const imageUrl = await storeUploadedBlogImage(request);
+  try {
+    await catalog.updateBlogImage(blog.id, imageUrl);
+  } catch (error) {
+    await removeUploadedBlogImage(imageUrl);
+    throw error;
+  }
+  await removeUploadedBlogImage(blog.featured_image_url);
+  response.redirect(`/admin/blogs/${blog.id}/edit?imageUpdated=1`);
+}
+
+export async function removeBlogImage(request, response) {
+  const blog = await catalog.getBlog(request.params.id);
+  if (!blog) throw Object.assign(new Error("Blog not found."), { status: 404 });
+  await catalog.updateBlogImage(blog.id, null);
+  await removeUploadedBlogImage(blog.featured_image_url);
+  response.redirect(`/admin/blogs/${blog.id}/edit?imageRemoved=1`);
+}
+
+export async function uploadProjectImage(request, response) {
+  const project = await catalog.getProject(request.params.id);
+  if (!project) throw Object.assign(new Error("Project not found."), { status: 404 });
+
+  const imageUrl = await storeUploadedProjectImage(request);
+  try {
+    await catalog.updateProjectImage(project.id, imageUrl);
+  } catch (error) {
+    await removeUploadedProjectImage(imageUrl);
+    throw error;
+  }
+  await removeUploadedProjectImage(project.image_url);
+  response.redirect(`/admin/projects/${project.id}/edit?imageUpdated=1`);
+}
+
+export async function removeProjectImage(request, response) {
+  const project = await catalog.getProject(request.params.id);
+  if (!project) throw Object.assign(new Error("Project not found."), { status: 404 });
+  await catalog.updateProjectImage(project.id, null);
+  await removeUploadedProjectImage(project.image_url);
+  response.redirect(`/admin/projects/${project.id}/edit?imageRemoved=1`);
 }
 
 export async function saveStoreFaq(request, response) {
