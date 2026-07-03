@@ -28,6 +28,9 @@ jobs:
 
             cd backend
             npm install
+
+            # Run database migrations
+            npm run db:migrate
             cd ..
 
             pm2 restart enviroon-frontend || pm2 start npm --name enviroon-frontend -- start
