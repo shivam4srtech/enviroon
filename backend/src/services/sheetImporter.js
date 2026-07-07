@@ -4,6 +4,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { db } from "../config/db.js";
+import { buildStoreMetaDescription, buildStoreMetaTitle } from "../utils/storeSeo.js";
 
 const DEFAULT_LOGO = "";
 const GOOGLE_SCOPE = "https://www.googleapis.com/auth/spreadsheets.readonly";
@@ -472,18 +473,14 @@ async function storeValuesFromRow(row) {
   const websiteUrl = explicitWebsiteUrl || originFromUrl(affiliateUrl);
   const slug = slugify(name || websiteUrl.replace(/^https?:\/\/(www\.)?/, ""));
   const titleProduct = rowValue(row, "seo_titles_product", "seo titles_product", "titles_product", "title product");
+  const titleService = rowValue(row, "seo_titles_service", "seo titles_service", "titles_service", "title service");
   const shortDescription = firstNonEmpty(rowValue(row, "one line below h1"), rowValue(row, "short_description"), rowValue(row, "about"));
-  const couponDescriptions = rowValue(row, "Add Coupons descriptions", "Add Coupons description", "Coupon descriptions");
-  const metaTitle = firstNonEmpty(
-    rowValue(row, "meta_title", "seo title", "seo_title"),
-    titleProduct ? `${name} Coupons for ${titleProduct}` : `${name} Coupons & Promo Codes`,
-  );
-  const metaDescription = firstNonEmpty(
-    rowValue(row, "meta_description", "seo description", "seo_description"),
-    shortDescription,
-    couponDescriptions,
-    `Find verified ${name} coupons, promo codes and offers on Enviroon.`,
-  );
+  const metaTitle = buildStoreMetaTitle(name);
+  const metaDescription = buildStoreMetaDescription({
+    storeName: name,
+    productPhrase: titleProduct,
+    servicePhrase: titleService,
+  });
   const imageInstruction = rowValue(row, "image", "Image");
   const logoDomain = domainFromUrl(websiteUrl) || domainFromUrl(affiliateUrl);
   const remoteLogoUrl = extractUrl(imageInstruction) || logoDevUrl(logoDomain);
@@ -513,8 +510,8 @@ async function storeValuesFromRow(row) {
     verificationFrequency: "Imported from sheet",
     verificationNote: "Imported coupon records should be verified before publication.",
     aboutUpdatedAt: new Date().toISOString().slice(0, 10),
-    metaTitle: metaTitle.slice(0, 190),
-    metaDescription: metaDescription.slice(0, 500),
+    metaTitle,
+    metaDescription,
     isFeatured: false,
     isActive: true,
   };

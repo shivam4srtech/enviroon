@@ -40,8 +40,8 @@ export function storeInput(body) {
   if (values.establishedYear && (values.establishedYear < 1000 || values.establishedYear > new Date().getFullYear())) errors.establishedYear = "Enter a valid year.";
   if (values.rating < 0 || values.rating > 5) errors.rating = "Rating must be between 0 and 5.";
   if (values.reviewCount < 0 || values.treesPlanted < 0 || values.treesPerOrder < 0) errors.form = "Store metrics cannot be negative.";
-  if (values.metaTitle && values.metaTitle.length > 190) errors.metaTitle = "Meta title must be 190 characters or fewer.";
-  if (values.metaDescription && values.metaDescription.length > 500) errors.metaDescription = "Meta description must be 500 characters or fewer.";
+  if (values.metaTitle && values.metaTitle.length > 60) errors.metaTitle = "Meta title must be 60 characters or fewer.";
+  if (values.metaDescription && values.metaDescription.length > 160) errors.metaDescription = "Meta description must be 160 characters or fewer.";
   return { values, errors };
 }
 
