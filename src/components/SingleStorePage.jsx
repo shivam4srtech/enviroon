@@ -43,13 +43,13 @@ export default function SingleStorePage({ store, coupons = [], faqs = [], relate
           <main className="md:col-span-8 space-y-12">
             
             {/* Coupons Section */}
-            <div className="space-y-3">
-              <div className="flex items-center space-x-2">
+            <div className="space-y-3 md:-mt-20">
+              {/* <div className="flex items-center space-x-2">
                 <Gift className="w-5 h-5 text-[var(--color-primary-green)]" />
                 <h2 className="text-xl font-bold text-[var(--color-deep-green)] tracking-tight">
                   Available Coupons & Deals
                 </h2>
-              </div>
+              </div> */}
 
               <Coupon storeName={store.name} coupons={coupons}/>
             </div>
