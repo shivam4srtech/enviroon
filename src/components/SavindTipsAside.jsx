@@ -3,8 +3,8 @@
 import React from "react";
 import { Mail, Tag, Truck, Clock, ChevronRight } from "lucide-react";
 
-export default function SavingTipsAside({ storeName = "IUGA" }) {
-  const tips = [
+export default function SavingTipsAside({ storeName = "IUGA", tips = [] }) {
+  const fallbackTips = [
     {
       icon: <Mail className="w-4 h-4 text-[var(--color-primary-green)]" />,
       title: "Sign up for the newsletter",
@@ -27,6 +27,8 @@ export default function SavingTipsAside({ storeName = "IUGA" }) {
     }
   ];
 
+  const displayTips = Array.isArray(tips) && tips.length ? tips : fallbackTips;
+
   return (
     <div className="bg-white border border-stone-200/80 rounded-2xl p-5 sm:p-6 shadow-sm w-full  text-left">
       
@@ -37,9 +39,9 @@ export default function SavingTipsAside({ storeName = "IUGA" }) {
 
       {/* Structured Rows List Layout */}
       <div className="divide-y divide-stone-100/80">
-        {tips.map((tip, index) => (
+        {displayTips.map((tip, index) => (
           <button
-            key={index}
+            key={`${tip.title}-${index}`}
             onClick={() => console.log(`Navigating to details for: ${tip.title}`)}
             className="w-full flex items-center justify-between py-4 first:pt-0 pb-0  group text-left transition-colors"
           >
@@ -48,7 +50,7 @@ export default function SavingTipsAside({ storeName = "IUGA" }) {
               
               {/* Light Mint Circular Icon Shield */}
               <div className="w-9 h-9 rounded-full bg-[#EAF7EF]/60 border border-[var(--color-primary-green)]/5 flex items-center justify-center flex-shrink-0 transition-all duration-200 group-hover:bg-[#EAF7EF]">
-                {tip.icon}
+                {tip.icon || <Mail className="w-4 h-4 text-[var(--color-primary-green)]" />}
               </div>
 
               {/* Text Matrix Block */}

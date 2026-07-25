@@ -3,8 +3,8 @@
 import React from "react";
 import { Check } from "lucide-react";
 
-export default function WhyShopAside() {
-  const benefits = [
+export default function WhyShopAside({ points = [] }) {
+  const benefits = Array.isArray(points) && points.length ? points : [
     "Verified & tested coupons",
     "No extra cost to you",
     "You plant trees with every order",
