@@ -134,30 +134,43 @@ export default function AboutStore({ storeName = "IUGA", rawHtmlContent, lastUpd
 
         {/* 2. Structured Rich Text Content Area using vanilla selectors */}
         {sectionItems.length > 0 ? (
-          <div className="space-y-5">
-            {sectionItems.map((section) => (
-              <section key={section.title} className="rounded-2xl border border-stone-200/70 bg-stone-50/60 p-4 sm:p-5">
-                <h3 className="text-base font-bold text-stone-900 tracking-tight mb-3">{section.title}</h3>
-                {section.paragraphs.length > 0 ? (
-                  <div className="space-y-3">
-                    {section.paragraphs.map((paragraph, index) => (
-                      <p key={`${section.title}-${index}`} className="text-sm leading-7 text-stone-700">
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-sm leading-7 text-stone-700">{section.body}</p>
-                )}
-              </section>
-            ))}
-          </div>
-        ) : (
-          <article 
-            className="enviroon-rich-text"
-            dangerouslySetInnerHTML={{ __html: displayContent }}
-          />
-        )}
+  <div className="space-y-5">
+    {sectionItems
+      .filter((section) => section.title !== "About")
+      .map((section) => (
+        <section
+          key={section.title}
+          className="rounded-2xl border border-stone-200/70 bg-stone-50/60 p-4 sm:p-5 mt-4"
+        >
+          <h3 className="text-base font-bold text-stone-900 tracking-tight mb-3">
+            {section.title}
+          </h3>
+
+          {section.paragraphs.length > 0 ? (
+            <div className="space-y-3">
+              {section.paragraphs.map((paragraph, index) => (
+                <p
+                  key={`${section.title}-${index}`}
+                  className="text-sm leading-7 text-stone-700"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm leading-7 text-stone-700">
+              {section.body}
+            </p>
+          )}
+        </section>
+      ))}
+  </div>
+) : (
+  <article
+    className="enviroon-rich-text"
+    dangerouslySetInnerHTML={{ __html: displayContent }}
+  />
+)}
 
       </div>
     </>
