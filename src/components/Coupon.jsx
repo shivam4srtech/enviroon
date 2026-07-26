@@ -51,11 +51,13 @@ export default function CouponCard({ storeName = "IUGA", coupons: couponRecords 
             {/* ================= CARD MAIN STRUCTURAL LAYOUT ================= */}
             <div className="p-3 flex flex-col sm:flex-row items-center sm:items-center justify-between gap-4 sm:gap-6 w-full">
               
-              {/* Left-most Segment: Percentage Badge (Scales down on mobile screens) */}
-              <div className="w-full sm:w-24 h-16 sm:h-24 bg-[#EAF7EF]/30 border border-emerald-800/5 rounded-xl flex sm:flex-col flex-row items-center justify-center gap-2 sm:gap-0 flex-shrink-0 text-center hidden md:block">
-                <span className="text-xl  font-bold text-[#0B3D2E] leading-none">
+            
+              <div className="w-full sm:w-24 h-16 sm:h-24 bg-[#EAF7EF]/30 border border-emerald-800/5 rounded-xl flex sm:flex-col flex-row items-center justify-center gap-2 sm:gap-0 flex-shrink-0 text-center ">
+                <span className="text-xl font-bold text-[#0B3D2E] leading-none">
                   {coupon.badgeValue}
+                  
                 </span>
+                
                 {coupon.badgeSuffix && (
                   <span className="text-[10px] sm:text-[11px] font-bold uppercase text-[#0B3D2E] tracking-wider sm:mt-1">
                     {coupon.badgeSuffix}

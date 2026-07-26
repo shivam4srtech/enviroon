@@ -192,6 +192,7 @@
 @media (min-width: 640px) {
   .about-store-container {
     padding: 16px;
+    padding-top: 0;
   }
 
   .about-store-header {

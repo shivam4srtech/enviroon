@@ -118,19 +118,7 @@ export default function AboutStore({ storeName = "IUGA", rawHtmlContent, lastUpd
       </div>
       <div className="about-store-container">
         
-        {/* 1. Header Row Component */}
-        <div className="about-store-header">
-          <div className="about-store-title-block">
-            <BookOpen style={{ width: "20px", height: "20px", color: "var(--color-primary-green)" }} />
-            <h2>About {storeName} Coupons</h2>
-          </div>
-          
-          {/* Dynamic Meta Timestamp Badge */}
-          <div className="about-store-meta">
-            <Calendar style={{ width: "14px", height: "14px", color: "var(--color-primary-green)" }} />
-            <span>Verified Update: {verifiedUpdate}</span>
-          </div>
-        </div>
+       
 
         {/* 2. Structured Rich Text Content Area using vanilla selectors */}
         {sectionItems.length > 0 ? (
