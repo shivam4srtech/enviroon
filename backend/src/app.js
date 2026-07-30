@@ -17,7 +17,11 @@ app.set("views", path.join(root, "views"));
 app.locals.appUrl = env.appUrl;
 app.locals.formatDate = (value) => value ? new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(new Date(value)) : "No expiry";
 
-app.use(helmet({ contentSecurityPolicy: false }));
+app.use(helmet({
+  contentSecurityPolicy: false,
+  // Allow store logos/uploads to load on frontend domains (e.g. *.enviroon.com).
+  crossOriginResourcePolicy: { policy: "cross-origin" },
+}));
 app.use(morgan(env.nodeEnv === "production" ? "combined" : "dev"));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
