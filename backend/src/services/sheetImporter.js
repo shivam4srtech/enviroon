@@ -78,11 +78,21 @@ function logoDevUrl(domain) {
   return `https://img.logo.dev/${encodeURIComponent(cleanDomain)}?${query.toString()}`;
 }
 
+function googleFaviconUrl(domain) {
+  const cleanDomain = text(domain).replace(/^www\./, "");
+  if (!cleanDomain) return DEFAULT_LOGO;
+  return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(cleanDomain)}&sz=128`;
+}
+
 function imageExtension(buffer, contentType = "") {
   if (buffer.length >= 8 && buffer.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return "png";
   if (buffer.length >= 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) return "jpg";
   if (buffer.length >= 6 && ["GIF87a", "GIF89a"].includes(buffer.subarray(0, 6).toString("ascii"))) return "gif";
   if (buffer.length >= 12 && buffer.subarray(0, 4).toString("ascii") === "RIFF" && buffer.subarray(8, 12).toString("ascii") === "WEBP") return "webp";
+
+  const head = buffer.subarray(0, Math.min(buffer.length, 256)).toString("utf8").trimStart();
+  if (/^<\?xml/i.test(head) || /^<svg[\s>]/i.test(head) || /svg/i.test(contentType)) return "svg";
+
   if (/png/i.test(contentType)) return "png";
   if (/jpe?g/i.test(contentType)) return "jpg";
   if (/gif/i.test(contentType)) return "gif";
@@ -111,17 +121,56 @@ async function bufferFromResponse(response) {
 async function downloadLogoToLocalUrl(sourceUrl, slug) {
   if (!sourceUrl) return DEFAULT_LOGO;
 
-  const response = await fetch(sourceUrl);
+  const response = await fetch(sourceUrl, {
+    redirect: "follow",
+    headers: {
+      "user-agent": "Mozilla/5.0 (compatible; EnviroonImporter/1.0)",
+      accept: "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+    },
+  });
   if (!response.ok) throw new Error(`Logo download failed (${response.status}).`);
 
   const image = await bufferFromResponse(response);
+  if (!image.length) throw new Error("Remote logo is empty.");
+
   const extension = imageExtension(image, response.headers.get("content-type") || "");
   if (!extension) throw new Error("Remote logo is not a supported image type.");
 
   await mkdir(LOGO_UPLOAD_DIRECTORY, { recursive: true });
-  const filename = `${slugify(slug) || crypto.randomUUID()}-${Date.now()}.${extension}`;
+  const filename = `${slugify(slug) || crypto.randomUUID()}-${Date.now()}-${crypto.randomBytes(3).toString("hex")}.${extension}`;
   await writeFile(path.join(LOGO_UPLOAD_DIRECTORY, filename), image, { flag: "wx" });
   return `/uploads/store-logos/${filename}`;
+}
+
+function logoCandidateUrls({ imageInstruction, websiteUrl, affiliateUrl }) {
+  const candidates = [];
+  const fromSheet = extractUrl(imageInstruction);
+  if (fromSheet) candidates.push(fromSheet);
+
+  const domain = domainFromUrl(websiteUrl) || domainFromUrl(affiliateUrl) || domainFromUrl(fromSheet);
+  if (domain) {
+    const logoDev = logoDevUrl(domain);
+    if (logoDev) candidates.push(logoDev);
+    const favicon = googleFaviconUrl(domain);
+    if (favicon) candidates.push(favicon);
+  }
+
+  return [...new Set(candidates.filter(Boolean))];
+}
+
+async function resolveStoreLogoUrl({ imageInstruction, websiteUrl, affiliateUrl, slug, existingLogoUrl = "" }) {
+  const candidates = logoCandidateUrls({ imageInstruction, websiteUrl, affiliateUrl });
+
+  for (const candidate of candidates) {
+    try {
+      const localUrl = await downloadLogoToLocalUrl(candidate, slug);
+      if (localUrl) return localUrl;
+    } catch {
+      // Try the next candidate (sheet URL, logo.dev, favicon).
+    }
+  }
+
+  return text(existingLogoUrl) || DEFAULT_LOGO;
 }
 
 function splitLines(value) {
@@ -144,7 +193,7 @@ function rowValues(row, ...headers) {
   const values = [];
 
   for (const [key, value] of Object.entries(row)) {
-    if (key === "__sheetRow") continue;
+    if (key.startsWith("__")) continue;
     const normalizedKey = normalizeHeader(key).replace(/\s+\d+$/, "");
     if (wanted.has(normalizedKey) && text(value)) values.push(text(value));
   }
@@ -178,6 +227,76 @@ function sectionHtml(title, value, list = false) {
   }
 
   return `<h3>${htmlEscape(title)}</h3>${paragraphHtml(trimmed)}`;
+}
+
+function screenshotImageUrls(row) {
+  const raw = firstNonEmpty(...rowValues(row, "Screenshot Image", "screenshot image", "screenshot_image", "Screenshot Images"));
+  if (!raw) return [];
+
+  return raw
+    .split(/\r?\n/)
+    .map((line) => extractUrl(line))
+    .filter(Boolean);
+}
+
+function productDescriptionBlocks(value) {
+  const trimmed = text(value);
+  if (!trimmed) return [];
+
+  return trimmed
+    .split(/\n\s*\n/)
+    .map((block) => text(block))
+    .filter(Boolean)
+    .map((block) => {
+      const lines = block.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+      const [title = "", ...bodyLines] = lines;
+      return {
+        title,
+        body: bodyLines.join("\n"),
+      };
+    });
+}
+
+function buildProductShowcaseHtml(images, blocks) {
+  const count = Math.max(images.length, blocks.length);
+  if (count === 0) return "";
+
+  const items = [];
+  for (let index = 0; index < count; index += 1) {
+    const imageUrl = images[index] || "";
+    const block = blocks[index] || { title: "", body: "" };
+    const title = text(block.title);
+    const body = text(block.body);
+    if (!imageUrl && !title && !body) continue;
+
+    const imageHtml = imageUrl
+      ? `<img src="${htmlEscape(imageUrl)}" alt="${htmlEscape(title || "Product screenshot")}" loading="lazy" referrerpolicy="no-referrer" />`
+      : "";
+    const titleHtml = title ? `<h4>${htmlEscape(title)}</h4>` : "";
+    const bodyHtml = body
+      ? body
+          .split(/\n{2,}/)
+          .map((paragraph) => `<p>${htmlEscape(paragraph).replace(/\r?\n/g, "<br>")}</p>`)
+          .join("")
+      : "";
+
+    items.push(`<article class="product-showcase-item">${imageHtml}${titleHtml}${bodyHtml}</article>`);
+  }
+
+  if (!items.length) return "";
+  return `<h3>Product Description</h3><section class="product-showcase">${items.join("")}</section>`;
+}
+
+function productDescriptionSection(row) {
+  const images = screenshotImageUrls(row);
+  const productText = rowValue(row, "Product Description", "product description", "Product Descriptions");
+  const blocks = productDescriptionBlocks(productText);
+
+  if (images.length || blocks.length) {
+    return buildProductShowcaseHtml(images, blocks);
+  }
+
+  return "";
 }
 
 function parseFaqs(value) {
@@ -332,6 +451,56 @@ function quoteSheetTitle(title) {
   return `'${String(title).replace(/'/g, "''")}'`;
 }
 
+function backgroundColorFromCell(cell) {
+  return cell?.effectiveFormat?.backgroundColor
+    || cell?.effectiveFormat?.backgroundColorStyle?.rgbColor
+    || {};
+}
+
+/** Match reference importer: single-channel fill (pure green) or dominant green = service. */
+function isServiceBackgroundColor(bg) {
+  const color = bg && typeof bg === "object" ? bg : {};
+  const keys = Object.keys(color).filter((key) => key !== "alpha" && color[key] != null);
+  if (keys.length === 0) return false;
+
+  // Reference service meta check: Object.keys(backgroundColor).length == 1
+  if (keys.length === 1) return true;
+
+  if (color.green === 1 && (!color.red || color.red === 0) && (!color.blue || color.blue === 0)) return true;
+
+  const red = Number(color.red) || 0;
+  const green = Number(color.green) || 0;
+  const blue = Number(color.blue) || 0;
+  return green >= 0.6 && green > red && green > blue;
+}
+
+function rowKindFromBackground(bg) {
+  return isServiceBackgroundColor(bg) ? "service" : "product";
+}
+
+async function columnABackgroundColors(spreadsheetId, sheetTitle, token, dataRowCount) {
+  if (dataRowCount < 1) return [];
+
+  const range = `${quoteSheetTitle(sheetTitle)}!A2:A${dataRowCount + 1}`;
+  const query = new URLSearchParams({
+    includeGridData: "true",
+    ranges: range,
+    fields: "sheets.data.rowData.values.effectiveFormat.backgroundColor,sheets.data.rowData.values.effectiveFormat.backgroundColorStyle",
+  });
+  const response = await fetch(
+    `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}?${query.toString()}`,
+    { headers: { Authorization: `Bearer ${token}` } },
+  );
+  const payload = await response.json();
+
+  if (!response.ok) {
+    throw Object.assign(new Error(payload.error?.message || "Could not read Google Sheet row colors."), { status: 422 });
+  }
+
+  const rowData = payload.sheets?.[0]?.data?.[0]?.rowData || [];
+  return rowData.map((row) => backgroundColorFromCell(row?.values?.[0]));
+}
+
 async function rowsFromGoogleSheetsApi(sheetUrl) {
   const credentials = await serviceAccountCredentials();
   if (!credentials) return null;
@@ -363,8 +532,13 @@ async function rowsFromGoogleSheetsApi(sheetUrl) {
 
   const [headers = [], ...valueRows] = valuesPayload.values || [];
   const cleanHeaders = headers.map((header) => text(header));
+  const backgrounds = await columnABackgroundColors(id, title, token, valueRows.length);
+
   return valueRows.map((cells, index) => {
-    const row = { __sheetRow: index + 2 };
+    const row = {
+      __sheetRow: index + 2,
+      __rowKind: rowKindFromBackground(backgrounds[index]),
+    };
     cells.forEach((cell, cellIndex) => {
       const header = cleanHeaders[cellIndex] || `Column ${cellIndex + 1}`;
       if (row[header] && text(cell)) {
@@ -416,7 +590,7 @@ function rowsFromCsv(csv) {
   const headers = (parsed.shift() || []).map((header) => text(header));
 
   return parsed.map((cells, index) => {
-    const row = { __sheetRow: index + 2 };
+    const row = { __sheetRow: index + 2, __rowKind: "product" };
     cells.forEach((cell, cellIndex) => {
       const header = headers[cellIndex] || `Column ${cellIndex + 1}`;
       if (row[header] && text(cell)) {
@@ -438,7 +612,7 @@ function buildDescription(row) {
   const parts = [
     sectionHtml("About", rowValue(row, "about", "About")),
     sectionHtml("More About Store", rowValue(row, "More About Store")),
-    sectionHtml("Product Description", rowValue(row, "Product Description")),
+    productDescriptionSection(row),
     sectionHtml("Current Coupon Highlights", couponDescriptions, true),
     sectionHtml("Coupon Codes", couponCodes, true),
     sectionHtml("Contact", contact),
@@ -465,32 +639,30 @@ function nameFromStoreCell(value) {
   }
 }
 
-async function storeValuesFromRow(row) {
+async function storeValuesFromRow(row, { existingLogoUrl = "" } = {}) {
   const storeCell = rowValue(row, "store_url", "Store", "store", "name", "Name");
   const name = nameFromStoreCell(storeCell);
   const affiliateUrl = extractUrl(rowValue(row, "Aff Url", "Affiliate URL", "affiliate_url", "affiliate url"));
   const explicitWebsiteUrl = extractUrl(rowValue(row, "website_url", "website", "Website", "store website", "home url", "store_url"));
-  const websiteUrl = explicitWebsiteUrl || originFromUrl(affiliateUrl);
+  const websiteUrl = explicitWebsiteUrl || originFromUrl(affiliateUrl) || originFromUrl(extractUrl(storeCell));
   const slug = slugify(name || websiteUrl.replace(/^https?:\/\/(www\.)?/, ""));
   const titleProduct = rowValue(row, "seo_titles_product", "seo titles_product", "titles_product", "title product");
-  const titleService = rowValue(row, "seo_titles_service", "seo titles_service", "titles_service", "title service");
   const shortDescription = firstNonEmpty(rowValue(row, "one line below h1"), rowValue(row, "short_description"), rowValue(row, "about"));
+  const rowKind = row.__rowKind === "service" ? "service" : "product";
   const metaTitle = buildStoreMetaTitle(name);
   const metaDescription = buildStoreMetaDescription({
     storeName: name,
-    productPhrase: titleProduct,
-    servicePhrase: titleService,
+    phrase: titleProduct,
+    kind: rowKind,
   });
-  const imageInstruction = rowValue(row, "image", "Image");
-  const logoDomain = domainFromUrl(websiteUrl) || domainFromUrl(affiliateUrl);
-  const remoteLogoUrl = extractUrl(imageInstruction) || logoDevUrl(logoDomain);
-  let logoUrl = DEFAULT_LOGO;
-
-  try {
-    logoUrl = await downloadLogoToLocalUrl(remoteLogoUrl, slug || name || logoDomain);
-  } catch {
-    logoUrl = DEFAULT_LOGO;
-  }
+  const imageInstruction = rowValue(row, "image", "Image", "logo", "Logo", "brand image", "Brand Image");
+  const logoUrl = await resolveStoreLogoUrl({
+    imageInstruction,
+    websiteUrl,
+    affiliateUrl,
+    slug: slug || name,
+    existingLogoUrl,
+  });
 
   return {
     name,
@@ -543,11 +715,23 @@ async function categoryIdsForRow(connection, row) {
 }
 
 async function importRow(connection, row, { replaceCoupons }) {
-  const values = await storeValuesFromRow(row);
+  const storeCell = rowValue(row, "store_url", "Store", "store", "name", "Name");
+  const previewName = nameFromStoreCell(storeCell);
+  const previewAffiliate = extractUrl(rowValue(row, "Aff Url", "Affiliate URL", "affiliate_url", "affiliate url"));
+  const previewWebsite = extractUrl(rowValue(row, "website_url", "website", "Website", "store website", "home url", "store_url"))
+    || originFromUrl(previewAffiliate)
+    || originFromUrl(extractUrl(storeCell));
+  const previewSlug = slugify(previewName || previewWebsite.replace(/^https?:\/\/(www\.)?/, ""));
+
+  const [existing] = await connection.execute(
+    "SELECT id, logo_url FROM stores WHERE slug=? OR name=? LIMIT 1",
+    [previewSlug, previewName],
+  );
+  const storeId = existing[0]?.id || null;
+
+  const values = await storeValuesFromRow(row, { existingLogoUrl: existing[0]?.logo_url || "" });
   if (!values.name || !values.slug) throw new Error("Missing store name.");
 
-  const [existing] = await connection.execute("SELECT id FROM stores WHERE slug=? OR name=? LIMIT 1", [values.slug, values.name]);
-  const storeId = existing[0]?.id || null;
   const params = [values.name, values.slug, values.shortDescription, values.description, values.websiteUrl, values.affiliateUrl, values.logoUrl, values.establishedYear, values.headquarters, JSON.stringify(values.paymentMethods), values.rating, values.reviewCount, values.treesPlanted, values.treesPerOrder, values.verificationFrequency, values.verificationNote, values.aboutUpdatedAt, values.metaTitle, values.metaDescription, values.isFeatured, values.isActive];
 
   let savedStoreId = storeId;
@@ -606,15 +790,16 @@ async function importRow(connection, row, { replaceCoupons }) {
 
 export async function importStoresFromSheet(options) {
   let rows = [];
-  const response = await fetch(csvExportUrl(options.sheetUrl));
-  if (response.ok) {
-    rows = rowsFromCsv(await response.text());
+  const apiRows = await rowsFromGoogleSheetsApi(options.sheetUrl);
+
+  if (apiRows) {
+    rows = apiRows;
   } else {
-    const apiRows = await rowsFromGoogleSheetsApi(options.sheetUrl);
-    if (!apiRows) {
+    const response = await fetch(csvExportUrl(options.sheetUrl));
+    if (!response.ok) {
       throw Object.assign(new Error(`Could not fetch sheet CSV (${response.status}). Share the sheet, publish it as CSV, or add backend/service_account.json and share the sheet with its client_email.`), { status: 422 });
     }
-    rows = apiRows;
+    rows = rowsFromCsv(await response.text());
   }
 
   const rowNumbers = parseRowNumbers(options.rows);
@@ -637,10 +822,10 @@ export async function importStoresFromSheet(options) {
       await connection.beginTransaction();
       const result = await importRow(connection, row, { replaceCoupons: options.replaceCoupons });
       await connection.commit();
-      results.push({ row: row.__sheetRow, status: "imported", ...result });
+      results.push({ row: row.__sheetRow, status: "imported", kind: row.__rowKind || "product", ...result });
     } catch (error) {
       await connection.rollback();
-      results.push({ row: row.__sheetRow, status: "failed", error: error.message });
+      results.push({ row: row.__sheetRow, status: "failed", kind: row.__rowKind || "product", error: error.message });
     } finally {
       connection.release();
     }

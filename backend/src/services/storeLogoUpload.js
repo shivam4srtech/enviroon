@@ -91,7 +91,7 @@ export async function removeUploadedProjectImage(imageUrl) {
 }
 
 async function removeUploadedImage(imageUrl, directory) {
-  const match = new RegExp(`^/uploads/${directory}/([a-f0-9-]+\\.(?:png|jpg|webp|gif))$`, "i").exec(imageUrl || "");
+  const match = new RegExp(`^/uploads/${directory}/([A-Za-z0-9._-]+\\.(?:png|jpg|webp|gif|svg))$`, "i").exec(imageUrl || "");
   if (!match) return;
   await fs.rm(path.join(uploadRoot, directory, match[1]), { force: true });
 }

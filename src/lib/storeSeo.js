@@ -24,16 +24,18 @@ export function buildStoreMetaTitle(storeName, year = new Date().getFullYear()) 
   return trimToCharLimitByRemovingWords(title, META_TITLE_MAX);
 }
 
-export function buildStoreMetaDescription({ storeName, productPhrase = "", servicePhrase = "" } = {}) {
+export function buildStoreMetaDescription({ storeName, phrase = "", kind = "product" } = {}) {
   const name = trim(storeName);
-  const product = trim(productPhrase);
-  const service = trim(servicePhrase);
+  const textPhrase = trim(phrase);
+  const isService = kind === "service";
 
   let description;
-  if (product) {
-    description = `Save on ${product} with 10+ verified ${name} coupon codes, discount codes & free shipping deals`;
-  } else if (service) {
-    description = `Save on ${service} with 10+ verified ${name} coupon codes, discount codes & offers.`;
+  if (isService) {
+    description = textPhrase
+      ? `Save on ${textPhrase} with 10+ verified ${name} coupon codes, discount codes & offers.`
+      : `Save on your order with 10+ verified ${name} coupon codes, discount codes & offers.`;
+  } else if (textPhrase) {
+    description = `Save on ${textPhrase} with 10+ verified ${name} coupon codes, discount codes & free shipping deals`;
   } else {
     description = `Save on your order with 10+ verified ${name} coupon codes, discount codes & free shipping deals`;
   }
