@@ -316,6 +316,33 @@ function parseFaqs(value) {
   return faqs;
 }
 
+function couponTextBlocks(value) {
+  const trimmed = text(value);
+  if (!trimmed) return [];
+
+  return trimmed
+    .split(/\n\s*\n/)
+    .map((block) => text(block))
+    .filter(Boolean)
+    .map((block) => {
+      const lines = block.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+      const [title = "", ...bodyLines] = lines;
+      return {
+        title: title.slice(0, 200),
+        description: bodyLines.join("\n"),
+      };
+    })
+    .filter((block) => block.title);
+}
+
+function extractPercentOff(...values) {
+  for (const value of values) {
+    const match = text(value).match(/(?:\b|^)(100|[1-9]?\d)\s*%/);
+    if (match) return `${match[1]}% Off`;
+  }
+  return "";
+}
+
 function parseCoupons(row) {
   const descriptionText = firstNonEmpty(
     ...rowValues(
@@ -326,19 +353,20 @@ function parseCoupons(row) {
       "products",
     ),
   );
-  const descriptions = splitLines(descriptionText);
+  const blocks = couponTextBlocks(descriptionText);
   const codes = splitLines(firstNonEmpty(...rowValues(row, "Coupon", "Coupons", "coupon code"))).map((code) => code.toUpperCase());
 
-  return descriptions.map((line, index) => {
-    const percent = line.match(/(?:\b|^)(100|[1-9]?\d)%/);
-    const inlineCode = line.match(/\bcode\s*[:-]?\s*([A-Z0-9_-]{3,})/i);
+  return blocks.map((block, index) => {
+    const combined = `${block.title}\n${block.description}`;
+    const inlineCode = combined.match(/\bcode\s*[:-]?\s*([A-Z0-9_-]{3,})/i);
     const code = codes[index] || inlineCode?.[1] || "";
-    const freeShipping = /free\s+shipping/i.test(line);
-    const discountValue = percent ? `${percent[1]}% Off` : (freeShipping ? "Free Shipping" : "Deal");
+    const freeShipping = /free\s+shipping/i.test(combined);
+    const discountValue = extractPercentOff(block.title, block.description)
+      || (freeShipping ? "Free Shipping" : "Deal");
 
     return {
-      title: percent ? `${percent[1]}% Off Coupon` : (freeShipping ? "Free Shipping Deal" : line.slice(0, 200)),
-      description: line,
+      title: block.title,
+      description: block.description || block.title,
       code,
       couponType: code ? "code" : "deal",
       discountValue,
@@ -604,7 +632,8 @@ function rowsFromCsv(csv) {
 }
 
 function buildDescription(row) {
-  const couponDescriptions = firstNonEmpty(...rowValues(row, "Add Coupons descriptions", "Add Coupons description", "Coupon descriptions"));
+  const coupons = parseCoupons(row);
+  const couponHighlightTitles = coupons.map((coupon) => coupon.title).join("\n");
   const couponCodes = firstNonEmpty(...rowValues(row, "Coupon", "Coupons", "coupon code"));
   const contact = rowValue(row, "contact", "Contact");
   const imageNotes = rowValue(row, "image", "Image");
@@ -613,7 +642,7 @@ function buildDescription(row) {
     sectionHtml("About", rowValue(row, "about", "About")),
     sectionHtml("More About Store", rowValue(row, "More About Store")),
     productDescriptionSection(row),
-    sectionHtml("Current Coupon Highlights", couponDescriptions, true),
+    sectionHtml("Current Coupon Highlights", couponHighlightTitles, true),
     sectionHtml("Coupon Codes", couponCodes, true),
     sectionHtml("Contact", contact),
     sectionHtml("Money-Saving Tips", rowValue(row, "money-saving tips", "Money-saving tips"), true),

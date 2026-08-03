@@ -10,6 +10,12 @@ const backendUrl = withoutTrailingSlash(
     "http://localhost:4000",
 );
 
+const assetBaseUrl = withoutTrailingSlash(
+  process.env.PUBLIC_ASSET_URL ||
+    process.env.NEXT_PUBLIC_PUBLIC_ASSET_URL ||
+    backendUrl,
+);
+
 const apiUrl = withoutTrailingSlash(
   process.env.BACKEND_API_URL ||
     process.env.NEXT_PUBLIC_BACKEND_API_URL ||
@@ -20,6 +26,61 @@ function authorization() {
   const username = process.env.BACKEND_ADMIN_USERNAME || "admin";
   const password = process.env.BACKEND_ADMIN_PASSWORD || "change-this-password";
   return `Basic ${Buffer.from(`${username}:${password}`).toString("base64")}`;
+}
+
+function isIpHostname(hostname) {
+  return /^\d{1,3}(?:\.\d{1,3}){3}$/.test(hostname) || hostname.includes(":");
+}
+
+export function backendAssetUrl(path) {
+  if (!path) return path;
+
+  if (/^https?:\/\//i.test(path)) {
+    try {
+      const url = new URL(path);
+      const uploadPath = url.pathname.startsWith("/uploads/");
+      const insecureOrIp = url.protocol === "http:" || isIpHostname(url.hostname);
+      if (uploadPath && insecureOrIp) {
+        return new URL(`${url.pathname}${url.search}`, `${assetBaseUrl}/`).toString();
+      }
+    } catch {
+      return path;
+    }
+    return path;
+  }
+
+  return new URL(path, `${assetBaseUrl}/`).toString();
+}
+
+function withStoreAssets(store) {
+  if (!store) return store;
+  return {
+    ...store,
+    logo_url: backendAssetUrl(store.logo_url),
+  };
+}
+
+function withCouponAssets(coupon) {
+  if (!coupon) return coupon;
+  return {
+    ...coupon,
+    logo_url: backendAssetUrl(coupon.logo_url),
+  };
+}
+
+function normalizeFrontendPayload(data) {
+  if (!data || typeof data !== "object") return data;
+
+  if (Array.isArray(data)) {
+    return data.map((item) => (item?.logo_url !== undefined ? withStoreAssets(item) : item));
+  }
+
+  const next = { ...data };
+  if (next.store) next.store = withStoreAssets(next.store);
+  if (Array.isArray(next.stores)) next.stores = next.stores.map(withStoreAssets);
+  if (Array.isArray(next.related)) next.related = next.related.map(withStoreAssets);
+  if (Array.isArray(next.coupons)) next.coupons = next.coupons.map(withCouponAssets);
+  return next;
 }
 
 async function request(path) {
@@ -37,7 +98,7 @@ async function request(path) {
 
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Backend request failed (${response.status}).`);
-  return (await response.json()).data;
+  return normalizeFrontendPayload((await response.json()).data);
 }
 
 export const getHomeCatalog = async () => (await request("/frontend/home")) || {};
@@ -54,8 +115,3 @@ export const getBlogs = async ({ category = "", query = "" } = {}) => {
 };
 export const getBlog = (slug) => request(`/frontend/blogs/${encodeURIComponent(slug)}`);
 export const getProjects = async () => (await request("/frontend/projects")) || [];
-
-export function backendAssetUrl(path) {
-  if (!path || /^https?:\/\//i.test(path)) return path;
-  return new URL(path, apiUrl.replace(/\/api\/?$/, "/")).toString();
-}

@@ -57,26 +57,64 @@ function parseSectionBody(body = "") {
     .map((match) => stripTags(match[1]))
     .filter(Boolean);
 
+  const headings = [...body.matchAll(/<h4[^>]*>([\s\S]*?)<\/h4>/gi)]
+    .map((match) => stripTags(match[1]))
+    .filter(Boolean);
+
+  const images = [...body.matchAll(/<img[^>]*src=["']([^"']+)["'][^>]*>/gi)]
+    .map((match) => match[1])
+    .filter(Boolean);
+
+  const showcaseItems = [...body.matchAll(/<article[^>]*class=["'][^"']*product-showcase-item[^"']*["'][^>]*>([\s\S]*?)<\/article>/gi)]
+    .map((match) => {
+      const itemHtml = match[1];
+      const image = itemHtml.match(/<img[^>]*src=["']([^"']+)["'][^>]*>/i)?.[1] || "";
+      const title = stripTags(itemHtml.match(/<h4[^>]*>([\s\S]*?)<\/h4>/i)?.[1] || "");
+      const itemParagraphs = [...itemHtml.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
+        .map((paragraphMatch) => stripTags(paragraphMatch[1]))
+        .filter(Boolean);
+      return {
+        image,
+        title,
+        body: itemParagraphs.join("\n\n"),
+        paragraphs: itemParagraphs,
+      };
+    })
+    .filter((item) => item.image || item.title || item.body);
+
   const text = paragraphs.join("\n\n").trim();
 
   return {
-    html: body,
+    html: body.trim(),
     text,
     paragraphs,
     listItems,
+    headings,
+    images,
+    showcaseItems,
   };
 }
 
 export function parseStoreDescription(description = "") {
+  const emptySection = () => ({
+    text: "",
+    paragraphs: [],
+    listItems: [],
+    headings: [],
+    images: [],
+    showcaseItems: [],
+    html: "",
+  });
+
   const sections = {
-    about: { text: "", paragraphs: [], listItems: [] },
-    moreAboutStore: { text: "", paragraphs: [], listItems: [] },
-    productDescription: { text: "", paragraphs: [], listItems: [] },
-    currentCouponHighlights: { text: "", paragraphs: [], listItems: [] },
-    couponCodes: { text: "", paragraphs: [], listItems: [] },
-    contact: { text: "", paragraphs: [], listItems: [] },
-    moneySavingTips: { text: "", paragraphs: [], listItems: [] },
-    whyShop: { text: "", paragraphs: [], listItems: [] },
+    about: emptySection(),
+    moreAboutStore: emptySection(),
+    productDescription: emptySection(),
+    currentCouponHighlights: emptySection(),
+    couponCodes: emptySection(),
+    contact: emptySection(),
+    moneySavingTips: emptySection(),
+    whyShop: emptySection(),
   };
 
   if (!description) return sections;
@@ -91,16 +129,16 @@ export function parseStoreDescription(description = "") {
     }
   });
 
-  if (!sections.about?.text && !sections.about?.paragraphs?.length) {
-    const fallbackParagraphs = [...normalized.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
-      .map((match) => stripTags(match[1]))
-      .filter(Boolean);
-    sections.about = {
-      ...sections.about,
-      text: fallbackParagraphs[0] || "",
-      paragraphs: fallbackParagraphs,
-    };
-  }
-
   return sections;
+}
+
+export function pairListTips(listItems = []) {
+  const tips = [];
+  for (let index = 0; index < listItems.length; index += 2) {
+    const title = listItems[index];
+    const description = listItems[index + 1] || "";
+    if (!title) continue;
+    tips.push({ title, description });
+  }
+  return tips;
 }

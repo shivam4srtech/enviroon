@@ -11,12 +11,14 @@ function withoutTrailingSlash(value) {
 }
 
 const appUrl = withoutTrailingSlash(process.env.APP_URL || process.env.BACKEND_URL || "http://localhost:4000");
+const assetUrl = withoutTrailingSlash(process.env.PUBLIC_ASSET_URL || process.env.ASSET_URL || appUrl);
 
 export const env = {
   nodeEnv: process.env.NODE_ENV || "development",
   host: process.env.HOST || process.env.APP_HOST || "0.0.0.0",
   port: integer("PORT", 4000),
   appUrl,
+  assetUrl,
   apiUrl: withoutTrailingSlash(process.env.API_URL || `${appUrl}/api`),
   db: {
     host: process.env.DB_HOST || "127.0.0.1",

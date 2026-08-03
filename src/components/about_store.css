@@ -3,22 +3,21 @@
    ========================================================================== */
 
 .about-store-container {
-  background-color: var(--color-card-bg);
-  border: 1px solid var(--color-border-soft);
+  background-color: var(--color-card-bg, #fff);
+  border: 1px solid var(--color-border-soft, #e7e5e4);
   border-radius: 24px;
-  padding: 24px;
+  padding: 16px;
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
 }
 
-/* Header Grid Row Split */
 .about-store-header {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
-  border-bottom: 1px solid var(--color-border-soft);
-  padding-bottom: 16px;
- 
+  gap: 12px;
+  border-bottom: 1px solid var(--color-border-soft, #e7e5e4);
+  padding-bottom: 14px;
+  margin-bottom: 4px;
 }
 
 .about-store-title-block {
@@ -28,127 +27,261 @@
 }
 
 .about-store-title-block h2 {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  color: var(--color-deep-green);
+  color: var(--color-deep-green, #0b3d2e);
   letter-spacing: -0.02em;
   margin: 0;
+  line-height: 1.3;
 }
 
 .about-store-meta {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  color: var(--color-gray-text);
+  color: var(--color-gray-text, #78716c);
+  background: rgba(234, 247, 239, 0.7);
+  border: 1px solid rgba(31, 122, 77, 0.12);
+  border-radius: 999px;
+  padding: 6px 10px;
+  width: fit-content;
+}
+
+/* Nested content cards inside About */
+.about-store-section-card {
+  border: 1px solid rgba(231, 229, 228, 0.9);
+  background: linear-gradient(180deg, rgba(250, 250, 249, 0.9) 0%, rgba(255, 255, 255, 0.95) 100%);
+  border-radius: 18px;
+  padding: 16px;
+  margin-top: 14px;
+}
+
+.about-store-section-card > h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-deep-green, #0b3d2e);
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(231, 229, 228, 0.95);
+}
+
+.about-store-section-card p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #44403c;
+  margin: 0;
+}
+
+.about-store-section-card p + p {
+  margin-top: 10px;
 }
 
 /* ==========================================================================
-   ENVIROON RICH TEXT STYLE SHEET (INJECTED BACKEND HTML)
+   ENVIROON RICH TEXT
    ========================================================================== */
 
 .enviroon-rich-text {
-  font-size: 0.875rem;
-  color: var(--color-dark-text);
-  line-height: 1.625;
+  font-size: 0.9rem;
+  color: var(--color-dark-text, #1c1917);
+  line-height: 1.7;
+}
+
+.enviroon-rich-text > *:first-child {
+  margin-top: 0;
+  padding-top: 0;
 }
 
 .enviroon-rich-text h2 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--color-deep-green);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-deep-green, #0b3d2e);
   letter-spacing: -0.02em;
-  padding-top: 16px;
-  margin-bottom: 12px;
+  padding-top: 12px;
+  margin: 0 0 10px;
 }
 
 .enviroon-rich-text h3 {
   font-size: 1rem;
   font-weight: 700;
-  color: var(--color-primary-green);
+  color: var(--color-primary-green, #1f7a4d);
   letter-spacing: -0.01em;
-  padding-top: 12px;
-  margin-bottom: 8px;
-}
-
-.enviroon-rich-text p {
-  color: var(--color-gray-text);
-  margin-bottom: 16px;
-  font-size: .9rem;
+  padding-top: 8px;
+  margin: 0 0 8px;
 }
 
 .enviroon-rich-text h4 {
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   font-weight: 700;
-  color: var(--color-deep-green);
-  letter-spacing: -0.01em;
-  margin: 0 0 8px 0;
+  color: var(--color-deep-green, #0b3d2e);
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+  margin: 0 0 8px;
 }
 
-/* Product screenshot + description pairs from sheet import */
-.enviroon-rich-text .product-showcase {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  margin: 8px 0 20px;
+.enviroon-rich-text p {
+  color: #57534e;
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  line-height: 1.7;
 }
 
-.enviroon-rich-text .product-showcase-item {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--color-border-soft);
-}
-
-.enviroon-rich-text .product-showcase-item:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-.enviroon-rich-text .product-showcase-item img {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  border-radius: 16px;
-  border: 1px solid var(--color-border-soft);
-  background-color: rgba(234, 247, 239, 0.25);
-  object-fit: contain;
-}
-
-.enviroon-rich-text .product-showcase-item p {
+.enviroon-rich-text p:last-child {
   margin-bottom: 0;
 }
 
-.enviroon-rich-text .product-showcase-item p + p {
-  margin-top: 10px;
+.enviroon-rich-text strong {
+  color: var(--color-deep-green, #0b3d2e);
+  font-weight: 700;
 }
 
-.enviroon-rich-text strong {
-  color: var(--color-deep-green);
-  font-weight: 700;
+.enviroon-rich-text a {
+  color: var(--color-primary-green, #1f7a4d);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.enviroon-rich-text ul,
+.enviroon-rich-text ol {
+  padding-left: 1.2rem;
+  margin: 0 0 14px;
 }
 
 .enviroon-rich-text ul {
   list-style-type: disc;
-  padding-left: 20px;
-  margin-bottom: 16px;
 }
 
-.enviroon-rich-text ul li {
-  color: var(--color-gray-text);
+.enviroon-rich-text ol {
+  list-style-type: decimal;
+}
+
+.enviroon-rich-text li {
+  color: #57534e;
   margin-bottom: 8px;
+  line-height: 1.6;
 }
 
-/* --- HIGHLY RESPONSIVE TABLE CONFIGURATION --- */
-/* Wraps HTML tables automatically to prevent viewport blowouts on mobile */
+.enviroon-rich-text li:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   PRODUCT SHOWCASE (image + title + description pairs)
+   ========================================================================== */
+
+.enviroon-rich-text .product-showcase,
+.product-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+}
+
+.enviroon-rich-text .product-showcase-item,
+.product-showcase-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid rgba(231, 229, 228, 0.95);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.enviroon-rich-text .product-showcase-item:hover,
+.product-showcase-item:hover {
+  border-color: rgba(31, 122, 77, 0.28);
+  box-shadow: 0 8px 20px rgba(11, 61, 46, 0.06);
+}
+
+.enviroon-rich-text .product-showcase-item:last-child,
+.product-showcase-item:last-child {
+  margin-bottom: 0;
+}
+
+.enviroon-rich-text .product-showcase-item img,
+.product-showcase-item img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 320px;
+  margin: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(231, 229, 228, 0.9);
+  background:
+    linear-gradient(180deg, rgba(234, 247, 239, 0.45) 0%, rgba(250, 250, 249, 0.9) 100%);
+  object-fit: contain;
+  object-position: center;
+}
+
+.enviroon-rich-text .product-showcase-item h4,
+.product-showcase-item h4 {
+  margin: 2px 0 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--color-deep-green, #0b3d2e);
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+}
+
+.enviroon-rich-text .product-showcase-item p,
+.product-showcase-item p {
+  margin: 0;
+  color: #57534e;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.enviroon-rich-text .product-showcase-item p + p,
+.product-showcase-item p + p {
+  margin-top: 8px;
+}
+
+/* Plain product blocks (title + body without showcase markup) */
+.product-plain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.product-plain-item {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(231, 229, 228, 0.95);
+  background: #fff;
+}
+
+.product-plain-item h4 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-deep-green, #0b3d2e);
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+}
+
+.product-plain-item p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: #57534e;
+}
+
+/* ==========================================================================
+   TABLES
+   ========================================================================== */
+
 .enviroon-rich-text table {
   width: 100%;
   border-collapse: collapse;
   margin: 16px 0;
-  border: 1px solid var(--color-border-soft);
+  border: 1px solid var(--color-border-soft, #e7e5e4);
   border-radius: 12px;
   overflow: hidden;
   display: block;
@@ -158,7 +291,7 @@
 }
 
 .enviroon-rich-text thead {
-  background-color: rgba(234, 247, 239, 0.4); /* Equivalent to mint-bg/40 */
+  background-color: rgba(234, 247, 239, 0.4);
 }
 
 .enviroon-rich-text th {
@@ -166,17 +299,17 @@
   padding: 12px;
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--color-deep-green);
+  color: var(--color-deep-green, #0b3d2e);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  border-bottom: 1px solid var(--color-border-soft);
+  border-bottom: 1px solid var(--color-border-soft, #e7e5e4);
 }
 
 .enviroon-rich-text td {
   padding: 12px;
   font-size: 0.75rem;
-  color: var(--color-gray-text);
-  border-bottom: 1px solid var(--color-border-soft);
+  color: var(--color-gray-text, #78716c);
+  border-bottom: 1px solid var(--color-border-soft, #e7e5e4);
 }
 
 .enviroon-rich-text tr:last-child td {
@@ -192,13 +325,13 @@
 }
 
 /* ==========================================================================
-   FOOTNOTE VERIFICATION AREA
+   FOOTNOTE
    ========================================================================== */
 
 .about-store-footnote {
   margin-top: 24px;
-  background-color: rgba(254, 252, 243, 0.4); /* Equivalent to soft-cream/40 */
-  border: 1px solid rgba(217, 119, 6, 0.2);  /* Equivalent to accent-yellow/20 */
+  background-color: rgba(254, 252, 243, 0.4);
+  border: 1px solid rgba(217, 119, 6, 0.2);
   padding: 16px;
   border-radius: 16px;
   display: flex;
@@ -218,7 +351,7 @@
 .about-store-footnote-content h4 {
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--color-deep-green);
+  color: var(--color-deep-green, #0b3d2e);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin: 0 0 4px 0;
@@ -226,21 +359,18 @@
 
 .about-store-footnote-content p {
   font-size: 0.75rem;
-  color: var(--color-gray-text);
+  color: var(--color-gray-text, #78716c);
   line-height: 1.5;
   margin: 0;
 }
 
 /* ==========================================================================
-   MEDIA QUERIES (BREAKPOINTS)
+   BREAKPOINTS
    ========================================================================== */
-.about-store-container {
-    padding: 10px;
-  }
+
 @media (min-width: 640px) {
   .about-store-container {
-    padding: 16px;
-    padding-top: 0;
+    padding: 20px;
   }
 
   .about-store-header {
@@ -248,18 +378,73 @@
     align-items: center;
   }
 
+  .about-store-section-card {
+    padding: 18px;
+  }
+
   .enviroon-rich-text {
-    font-size: 1rem;
+    font-size: 0.95rem;
+  }
+
+  .enviroon-rich-text .product-showcase,
+  .product-showcase {
+    gap: 20px;
+  }
+
+  .enviroon-rich-text .product-showcase-item,
+  .product-showcase-item {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .enviroon-rich-text .product-showcase-item img,
+  .product-showcase-item img {
+    max-height: 380px;
+    border-radius: 14px;
   }
 
   .enviroon-rich-text td {
     font-size: 0.875rem;
-    white-space: normal; /* Allow columns to wrap naturally on wider screens */
+    white-space: normal;
   }
 
-  /* Return table layout back to standard block grid if space permits */
   .enviroon-rich-text table {
     display: table;
     overflow-x: visible;
+  }
+}
+
+@media (min-width: 1024px) {
+  .enviroon-rich-text .product-showcase-item,
+  .product-showcase-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.2fr);
+    align-items: start;
+    column-gap: 18px;
+    row-gap: 8px;
+  }
+
+  .enviroon-rich-text .product-showcase-item img,
+  .product-showcase-item img {
+    grid-row: 1 / span 3;
+    max-height: 260px;
+  }
+
+  .enviroon-rich-text .product-showcase-item h4,
+  .product-showcase-item h4 {
+    grid-column: 2;
+    margin-top: 4px;
+  }
+
+  .enviroon-rich-text .product-showcase-item p,
+  .product-showcase-item p {
+    grid-column: 2;
+  }
+
+  /* Text-only cards stay single column */
+  .enviroon-rich-text .product-showcase-item:not(:has(img)),
+  .product-showcase-item:not(:has(img)) {
+    display: flex;
+    flex-direction: column;
   }
 }

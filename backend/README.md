@@ -29,13 +29,17 @@ Backend URL control lives in `backend/.env`:
 
 ```env
 HOST=0.0.0.0
-PORT=4000
-APP_URL=http://localhost:4000
+PORT=4010
+# Public HTTPS URL used for logo/upload links on the frontend.
+# Do NOT use a bare http://IP:port here on live — browsers block mixed content.
+APP_URL=https://backend.enviroon.com
+# Optional override if uploads are served from a different public host.
+# PUBLIC_ASSET_URL=https://backend.enviroon.com
 # Optional. Defaults to APP_URL + /api.
-# API_URL=http://localhost:4000/api
+# API_URL=https://backend.enviroon.com/api
 ```
 
-Use `HOST=0.0.0.0` when you want the backend reachable by IP from another machine. For live or LAN access, change `APP_URL` to the public IP/domain, for example `http://192.168.1.50:4000`. `API_URL` is optional and only needed if your API is proxied to a custom path.
+`PORT` is only the Node listen port. `APP_URL` / `PUBLIC_ASSET_URL` must be the public HTTPS domain (for example `https://backend.enviroon.com`) so store logos work on `https://*.enviroon.com` pages. Using `http://YOUR_SERVER_IP:4010` causes Mixed Content errors.
 
 Frontend URL control lives in the project root `.env.local`:
 
@@ -55,7 +59,7 @@ The admin panel includes `/admin/import` for bulk importing stores from a Google
 
 For private sheets, place a Google service-account JSON file at `backend/service_account.json`, or set `GOOGLE_SERVICE_ACCOUNT_FILE` in `.env` to its absolute path. Then share the Google Sheet with the JSON file's `client_email` address, usually something like `name@project.iam.gserviceaccount.com`, with Viewer access.
 
-Supported columns include `store_url`, `Aff Url`, `Add Coupons descriptions`, `Coupon`, `about`, `More About Store`, `contact`, `one line below h1`, `seo titles_product`, `category`, `faqs`, `money-saving tips`, `Why Shop Through Enviroon?`, `image`, `Product Description`, and `Screenshot Image`. The importer creates/updates stores, creates missing categories, links categories, imports coupon descriptions as active coupons, pairs coupon codes from `Coupon` by line number, imports FAQ question/answer pairs, and generates SEO title/description from the store name plus the `seo titles_product` phrase. Green column-A background marks a service row (service meta description); uncolored rows use the product template. Color detection uses the Google Sheets API with `backend/service_account.json`. `Screenshot Image` URLs (one per line) are paired by index with blank-line-separated `Product Description` blocks and embedded in the store rich description as image-then-text showcase items.
+Supported columns include `store_url`, `Aff Url`, `Add Coupons descriptions`, `Coupon`, `about`, `More About Store`, `contact`, `one line below h1`, `seo titles_product`, `category`, `faqs`, `money-saving tips`, `Why Shop Through Enviroon?`, `image`, `Product Description`, and `Screenshot Image`. The importer creates/updates stores, creates missing categories, links categories, imports coupons from blank-line-separated blocks in `Add Coupons descriptions` (first line = title, following lines = description), pairs coupon codes from `Coupon` by block index, extracts discount labels from `%` in the title/description, imports FAQ question/answer pairs, and generates SEO title/description from the store name plus the `seo titles_product` phrase. Green column-A background marks a service row (service meta description); uncolored rows use the product template. Color detection uses the Google Sheets API with `backend/service_account.json`. `Screenshot Image` URLs (one per line) are paired by index with blank-line-separated `Product Description` blocks and embedded in the store rich description as image-then-text showcase items.
 
 Imported store logos are downloaded into `backend/src/public/uploads/store-logos` and stored as internal `/uploads/store-logos/...` URLs (served by the backend and rewritten to absolute URLs in the frontend API). The importer tries, in order: an image URL from the `image` sheet column, logo.dev for the merchant domain, then Google favicon as a last resort. If every download fails on an update, the existing store logo is preserved.
 

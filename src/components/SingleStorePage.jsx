@@ -26,17 +26,14 @@ import RelatedStores from "./RelatedStores";
 import MakesImpact from "./MakesImpact";
 import AsideStoreReview from "./AsideStoreReview";
 import CouponHighlight from "./CouponHighlight";
-import { parseStoreDescription } from "@/lib/storeDescription";
+import { parseStoreDescription, pairListTips } from "@/lib/storeDescription";
 
 export default function SingleStorePage({ store, coupons = [], faqs = [], related = [] }) {
   const sections = parseStoreDescription(store.description || "");
   const couponHighlights = sections.currentCouponHighlights?.listItems || [];
-  const moneySavingTips = (sections.moneySavingTips?.listItems || []).map((item, index) => ({
-    title: item,
-    description: index % 2 === 0 ? "Smart way to save more" : "A simple habit that adds up over time",
-    icon: null,
-  }));
+  const moneySavingTips = pairListTips(sections.moneySavingTips?.listItems || []);
   const whyShopPoints = (sections.whyShop?.paragraphs || []).filter(Boolean);
+  const aboutFallback = store.short_description || "";
 
   return (
     <div className="min-h-screen bg-[var(--color-mint-bg)]/20 pt-20 pb-20">
@@ -54,13 +51,6 @@ export default function SingleStorePage({ store, coupons = [], faqs = [], relate
             
             {/* Coupons Section */}
             <div className="space-y-3 md:-mt-20">
-              {/* <div className="flex items-center space-x-2">
-                <Gift className="w-5 h-5 text-[var(--color-primary-green)]" />
-                <h2 className="text-xl font-bold text-[var(--color-deep-green)] tracking-tight">
-                  Available Coupons & Deals
-                </h2>
-              </div> */}
-
               <Coupon storeName={store.name} coupons={coupons}/>
             </div>
             {/* About page */}
@@ -73,7 +63,16 @@ export default function SingleStorePage({ store, coupons = [], faqs = [], relate
 
           {/* ASIDE BLOCK: Related Stores (4 Columns on Desktop) */}
           <aside className="md:col-span-4 md:space-y-4 space-y-3">
-            <AboutStrAside storeName={store.name} description={store.short_description} establishedYear={store.established_year} headquarters={store.headquarters} categories={store.categories} acceptedPaymentMethods={store.paymentMethods} sections={sections}/>
+            <AboutStrAside
+              storeName={store.name}
+              description={aboutFallback}
+              establishedYear={store.established_year}
+              headquarters={store.headquarters}
+              categories={store.categories}
+              acceptedPaymentMethods={store.paymentMethods}
+              sections={sections}
+              contact={sections.contact?.text || sections.contact?.paragraphs?.[0] || ""}
+            />
             <AsideStoreReview rating={store.rating} reviewCount={store.review_count} couponCount={coupons.length} verificationFrequency={store.verification_frequency} verificationNote={store.verification_note} treesPlanted={store.trees_planted}/>
             <WhyShopAside points={whyShopPoints}/>
             <SavingTipsAside storeName={store.name} tips={moneySavingTips}/>

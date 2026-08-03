@@ -1,14 +1,33 @@
 import * as catalog from "../data/catalogRepository.js";
 import { env } from "../config/env.js";
 
-function withAssetUrl(store) {
-  if (!store?.logo_url || /^https?:\/\//i.test(store.logo_url)) return store;
-  return { ...store, logo_url: new URL(store.logo_url, env.appUrl).toString() };
+function isIpHostname(hostname) {
+  return /^\d{1,3}(?:\.\d{1,3}){3}$/.test(hostname) || hostname.includes(":");
 }
 
 function assetUrl(value) {
-  if (!value || /^https?:\/\//i.test(value)) return value;
-  return new URL(value, env.appUrl).toString();
+  if (!value) return value;
+
+  if (/^https?:\/\//i.test(value)) {
+    try {
+      const url = new URL(value);
+      const uploadPath = url.pathname.startsWith("/uploads/");
+      const insecureOrIp = url.protocol === "http:" || isIpHostname(url.hostname);
+      if (uploadPath && insecureOrIp) {
+        return new URL(`${url.pathname}${url.search}`, env.assetUrl).toString();
+      }
+    } catch {
+      return value;
+    }
+    return value;
+  }
+
+  return new URL(value, env.assetUrl).toString();
+}
+
+function withAssetUrl(store) {
+  if (!store?.logo_url) return store;
+  return { ...store, logo_url: assetUrl(store.logo_url) };
 }
 
 function couponsWithAssets(coupons) {
