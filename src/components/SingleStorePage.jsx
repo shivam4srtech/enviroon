@@ -26,12 +26,12 @@ import RelatedStores from "./RelatedStores";
 import MakesImpact from "./MakesImpact";
 import AsideStoreReview from "./AsideStoreReview";
 import CouponHighlight from "./CouponHighlight";
-import { parseStoreDescription, pairListTips } from "@/lib/storeDescription";
+import { parseStoreDescription, resolveMoneySavingTips } from "@/lib/storeDescription";
 
 export default function SingleStorePage({ store, coupons = [], faqs = [], related = [] }) {
   const sections = parseStoreDescription(store.description || "");
   const couponHighlights = sections.currentCouponHighlights?.listItems || [];
-  const moneySavingTips = pairListTips(sections.moneySavingTips?.listItems || []);
+  const moneySavingTips = resolveMoneySavingTips(sections.moneySavingTips);
   const whyShopPoints = (sections.whyShop?.paragraphs || []).filter(Boolean);
   const aboutFallback = store.short_description || "";
 

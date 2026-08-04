@@ -48,7 +48,52 @@ function normalizeHeading(value = "") {
   }
 }
 
-function parseSectionBody(body = "") {
+function looksLikeProductTitle(value = "") {
+  const text = String(value).trim();
+  if (!text || text.length > 180) return false;
+  return /sale price|on sale|\/month|\$\s?\d|plan\s*[-–—]|priced at|available for/i.test(text);
+}
+
+function inferShowcaseFromParagraphs(paragraphs = []) {
+  const items = [];
+  let index = 0;
+
+  while (index < paragraphs.length) {
+    const current = paragraphs[index];
+
+    if (looksLikeProductTitle(current)) {
+      let cursor = index + 1;
+      while (cursor < paragraphs.length && paragraphs[cursor] === current) cursor += 1;
+
+      const bodyParts = [];
+      while (cursor < paragraphs.length && !looksLikeProductTitle(paragraphs[cursor])) {
+        bodyParts.push(paragraphs[cursor]);
+        cursor += 1;
+      }
+
+      items.push({
+        image: "",
+        title: current,
+        body: bodyParts.join("\n\n"),
+        paragraphs: bodyParts,
+      });
+      index = cursor;
+      continue;
+    }
+
+    items.push({
+      image: "",
+      title: "",
+      body: current,
+      paragraphs: [current],
+    });
+    index += 1;
+  }
+
+  return items.filter((item) => item.title || item.body);
+}
+
+function parseSectionBody(body = "", sectionKey = "") {
   const paragraphs = [...body.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
     .map((match) => stripTags(match[1]))
     .filter(Boolean);
@@ -65,7 +110,7 @@ function parseSectionBody(body = "") {
     .map((match) => match[1])
     .filter(Boolean);
 
-  const showcaseItems = [...body.matchAll(/<article[^>]*class=["'][^"']*product-showcase-item[^"']*["'][^>]*>([\s\S]*?)<\/article>/gi)]
+  let showcaseItems = [...body.matchAll(/<article[^>]*class=["'][^"']*product-showcase-item[^"']*["'][^>]*>([\s\S]*?)<\/article>/gi)]
     .map((match) => {
       const itemHtml = match[1];
       const image = itemHtml.match(/<img[^>]*src=["']([^"']+)["'][^>]*>/i)?.[1] || "";
@@ -81,6 +126,19 @@ function parseSectionBody(body = "") {
       };
     })
     .filter((item) => item.image || item.title || item.body);
+
+  if (!showcaseItems.length && headings.length) {
+    showcaseItems = headings.map((title, index) => ({
+      image: images[index] || "",
+      title,
+      body: paragraphs[index] || "",
+      paragraphs: paragraphs[index] ? [paragraphs[index]] : [],
+    }));
+  }
+
+  if (!showcaseItems.length && sectionKey === "productDescription" && paragraphs.length) {
+    showcaseItems = inferShowcaseFromParagraphs(paragraphs);
+  }
 
   const text = paragraphs.join("\n\n").trim();
 
@@ -125,7 +183,7 @@ export function parseStoreDescription(description = "") {
   matches.forEach(([, heading, body]) => {
     const key = normalizeHeading(heading);
     if (sections[key]) {
-      sections[key] = parseSectionBody(body);
+      sections[key] = parseSectionBody(body, key);
     }
   });
 
@@ -141,4 +199,10 @@ export function pairListTips(listItems = []) {
     tips.push({ title, description });
   }
   return tips;
+}
+
+export function resolveMoneySavingTips(section = {}) {
+  if (section.listItems?.length) return pairListTips(section.listItems);
+  if (section.paragraphs?.length) return pairListTips(section.paragraphs);
+  return [];
 }

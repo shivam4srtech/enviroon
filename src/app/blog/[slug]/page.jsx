@@ -24,7 +24,7 @@ export async function generateMetadata({ params }) {
   const currentUrl = `https://enviroon.com/blog/${post.slug}`;
   
   return {
-    title: `${post.title} | Enviroon Research`,
+    title: `${post.title}`,
     description: post.excerpt,
     alternates: {
       canonical: currentUrl,

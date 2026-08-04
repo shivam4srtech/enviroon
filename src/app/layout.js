@@ -18,7 +18,7 @@ export const metadata = {
   // 1. Core Titles and Page Descriptions
   title: {
     default: "Enviroon | Smart Coupon Codes That Plant Trees & Save Earth",
-    template: "%s | Enviroon"
+    template: "%s"
   },
   description: "Save money while saving the planet. Enviroon brings you verified discount codes, tech deals, and eco-friendly shopping vouchers that automatically fund global reforestation with every checkout.",
   
