@@ -18,6 +18,8 @@ import StoreFaqs from "./StoreFaqs";
 import AboutStore from "./AboutStore";
 import CouponSummary from "./CouponSummary";
 import PopularStoresSidebar from "./PopularStoresSidebar";
+import CategorySidebar from "./CategorySidebar";
+import YouMayAlsoLikeSidebar from "./YouMayAlsoLikeSidebar";
 import StoreHero from "./StoreHero";
 import AboutStrAside from "./AboutStrAside";
 import WhyShopAside from "./WhyShopAside";
@@ -28,16 +30,42 @@ import AsideStoreReview from "./AsideStoreReview";
 import CouponHighlight from "./CouponHighlight";
 import { parseStoreDescription, resolveMoneySavingTips } from "@/lib/storeDescription";
 
-export default function SingleStorePage({ store, coupons = [], faqs = [], related = [] }) {
+export default function SingleStorePage({
+  store,
+  coupons = [],
+  faqs = [],
+  related = [],
+  popularStores = [],
+  nearbyCategories = [],
+  latestStores = [],
+}) {
   const sections = parseStoreDescription(store.description || "");
   const couponHighlights = sections.currentCouponHighlights?.listItems || [];
   const moneySavingTips = resolveMoneySavingTips(sections.moneySavingTips);
   const whyShopPoints = (sections.whyShop?.paragraphs || []).filter(Boolean);
   const aboutFallback = store.short_description || "";
+  const incrementAmount = Number(store.trees_per_order) > 0 ? Number(store.trees_per_order) : 10;
+  const [treesPlanted, setTreesPlanted] = useState(Number(store.trees_planted) || 0);
+
+  async function handleGetCode() {
+    setTreesPlanted((current) => current + incrementAmount);
+
+    try {
+      const response = await fetch(`/api/stores/${encodeURIComponent(store.slug)}/trees`, {
+        method: "POST",
+      });
+      if (!response.ok) return;
+      const payload = await response.json();
+      const nextCount = Number(payload?.data?.trees_planted);
+      if (Number.isFinite(nextCount)) setTreesPlanted(nextCount);
+    } catch {
+      // Keep the optimistic count if the increment request fails.
+    }
+  }
 
   return (
     <div className="min-h-screen bg-[var(--color-mint-bg)]/20 pt-20 pb-20">
-       <StoreHero storeName={store.name} logoSrc={store.logo_url} storeUrl={store.affiliate_url || store.website_url} description={store.short_description} treesPlanted={store.trees_planted}/>
+       <StoreHero storeName={store.name} logoSrc={store.logo_url} storeUrl={store.affiliate_url || store.website_url} description={store.short_description} treesPlanted={treesPlanted}/>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         
@@ -51,7 +79,7 @@ export default function SingleStorePage({ store, coupons = [], faqs = [], relate
             
             {/* Coupons Section */}
             <div className="space-y-3 md:-mt-20">
-              <Coupon storeName={store.name} coupons={coupons}/>
+              <Coupon storeName={store.name} coupons={coupons} onGetCode={handleGetCode}/>
             </div>
             {/* About page */}
             <AboutStore storeName={store.name} rawHtmlContent={store.description} lastUpdated={store.about_updated_at} sections={sections}/>
@@ -73,12 +101,13 @@ export default function SingleStorePage({ store, coupons = [], faqs = [], relate
               sections={sections}
               contact={sections.contact?.text || sections.contact?.paragraphs?.[0] || ""}
             />
-            <AsideStoreReview rating={store.rating} reviewCount={store.review_count} couponCount={coupons.length} verificationFrequency={store.verification_frequency} verificationNote={store.verification_note} treesPlanted={store.trees_planted}/>
+            <AsideStoreReview rating={store.rating} reviewCount={store.review_count} couponCount={coupons.length} verificationFrequency={store.verification_frequency} verificationNote={store.verification_note} treesPlanted={treesPlanted}/>
             <WhyShopAside points={whyShopPoints}/>
             <SavingTipsAside storeName={store.name} tips={moneySavingTips}/>
             
-            {/* popular store */}
-            <PopularStoresSidebar stores={related}/>
+            <PopularStoresSidebar stores={popularStores.length ? popularStores : related}/>
+            <CategorySidebar categories={nearbyCategories}/>
+            <YouMayAlsoLikeSidebar stores={latestStores}/>
           </aside>
 
         </div>
@@ -87,7 +116,7 @@ export default function SingleStorePage({ store, coupons = [], faqs = [], relate
             <StoreFaqs faqs={faqs}/>
         </div>
         <RelatedStores stores={related}/>
-        <MakesImpact treesPlanted={store.trees_planted} storeName={store.name}/>
+        <MakesImpact treesPlanted={treesPlanted} storeName={store.name}/>
 
       </div>
     </div>

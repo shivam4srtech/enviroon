@@ -4,12 +4,15 @@ import React, { useState } from "react";
 import { History, Image as ImageIcon, ShieldCheck, FileText, ChevronDown, Users, Tag } from "lucide-react";
 import CouponModal from "./CouponModal";
 
-export default function CouponCard({ storeName = "IUGA", coupons: couponRecords = [] }) {
+export default function CouponCard({ storeName = "IUGA", coupons: couponRecords = [], onGetCode }) {
   const [activeModalCoupon, setActiveModalCoupon] = useState(null);
-  
-  // Tracks independent expanded states per coupon block
   const [expandedCardId, setExpandedCardId] = useState(null);
   const [activeSubSection, setActiveSubSection] = useState(null);
+
+  function handleGetCode(coupon) {
+    setActiveModalCoupon(coupon);
+    onGetCode?.();
+  }
 
   const coupons = couponRecords.map((coupon) => {
     const badgeValue = (coupon.discount_value || "DEAL").replace(/\s*off$/i, "");
@@ -113,7 +116,7 @@ export default function CouponCard({ storeName = "IUGA", coupons: couponRecords 
                   </div>
                   
                   <button 
-                    onClick={() => setActiveModalCoupon(coupon)}
+                    onClick={() => handleGetCode(coupon)}
                     className="h-10 sm:h-11 bg-[#0B3D2E] hover:bg-[#1F7A4D] text-white font-bold text-xs px-4 sm:px-5 rounded-r-xl transition-all shadow-xs flex items-center gap-1.5 whitespace-nowrap"
                   >
                     <span>{coupon.ctaText}</span>

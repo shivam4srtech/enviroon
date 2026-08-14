@@ -79,16 +79,19 @@ function normalizeFrontendPayload(data) {
   if (next.store) next.store = withStoreAssets(next.store);
   if (Array.isArray(next.stores)) next.stores = next.stores.map(withStoreAssets);
   if (Array.isArray(next.related)) next.related = next.related.map(withStoreAssets);
+  if (Array.isArray(next.popularStores)) next.popularStores = next.popularStores.map(withStoreAssets);
+  if (Array.isArray(next.latestStores)) next.latestStores = next.latestStores.map(withStoreAssets);
   if (Array.isArray(next.coupons)) next.coupons = next.coupons.map(withCouponAssets);
   return next;
 }
 
-async function request(path) {
+async function request(path, { method = "GET", cache = "no-store" } = {}) {
   let response;
   try {
     response = await fetch(`${apiUrl}${path}`, {
+      method,
       headers: { Authorization: authorization() },
-      cache: "no-store",
+      cache,
     });
   } catch (error) {
     if (error?.digest === "DYNAMIC_SERVER_USAGE") throw error;
@@ -106,6 +109,8 @@ export const getCategories = async () => (await request("/frontend/categories"))
 export const getCategory = (slug) => request(`/frontend/categories/${encodeURIComponent(slug)}`);
 export const getStores = async (query = "") => (await request(`/frontend/stores${query ? `?q=${encodeURIComponent(query)}` : ""}`)) || [];
 export const getStore = (slug) => request(`/frontend/stores/${encodeURIComponent(slug)}`);
+export const incrementStoreTrees = (slug) =>
+  request(`/frontend/stores/${encodeURIComponent(slug)}/trees`, { method: "POST" });
 export const getBlogs = async ({ category = "", query = "" } = {}) => {
   const params = new URLSearchParams();
   if (category) params.set("category", category);
@@ -115,3 +120,17 @@ export const getBlogs = async ({ category = "", query = "" } = {}) => {
 };
 export const getBlog = (slug) => request(`/frontend/blogs/${encodeURIComponent(slug)}`);
 export const getProjects = async () => (await request("/frontend/projects")) || [];
+
+export async function getSitemapCatalog() {
+  const [stores, categories, blogs] = await Promise.all([
+    request("/frontend/stores", { cache: "force-cache" }),
+    request("/frontend/categories", { cache: "force-cache" }),
+    request("/frontend/blogs", { cache: "force-cache" }),
+  ]);
+
+  return {
+    stores: stores || [],
+    categories: categories || [],
+    blogs: blogs || { posts: [], categories: [] },
+  };
+}

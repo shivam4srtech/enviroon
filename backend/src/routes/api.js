@@ -10,6 +10,7 @@ apiRoutes.get("/frontend/home", asyncHandler(frontend.home));
 apiRoutes.get("/frontend/categories", asyncHandler(frontend.categories));
 apiRoutes.get("/frontend/categories/:slug", asyncHandler(frontend.category));
 apiRoutes.get("/frontend/stores", asyncHandler(frontend.stores));
+apiRoutes.post("/frontend/stores/:slug/trees", asyncHandler(frontend.incrementTrees));
 apiRoutes.get("/frontend/stores/:slug", asyncHandler(frontend.store));
 apiRoutes.get("/frontend/blogs", asyncHandler(frontend.blogs));
 apiRoutes.get("/frontend/blogs/:slug", asyncHandler(frontend.blog));

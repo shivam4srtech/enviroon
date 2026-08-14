@@ -24,12 +24,12 @@ export const metadata = {
   
   // 2. Fundamental Search Engine Indexing Guidelines
   robots: {
-    index: false,
-    follow: false,
+    index: true,
+    follow: true,
     nocache: false, //kepp it false
     googleBot: {
-      index: false,
-      follow: false,
+      index: true,
+      follow: true,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,

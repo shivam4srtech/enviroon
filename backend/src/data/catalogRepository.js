@@ -124,6 +124,47 @@ export async function updateStoreLogo(id, logoUrl) {
   await db.execute("UPDATE stores SET logo_url = ? WHERE id = ?", [logoUrl, id]);
 }
 
+export async function incrementStoreTrees(id, amount) {
+  const increment = Number(amount);
+  const trees = Number.isFinite(increment) && increment > 0 ? Math.max(1, Math.round(increment)) : 10;
+  await db.execute("UPDATE stores SET trees_planted = trees_planted + ? WHERE id = ? AND is_active = 1", [trees, id]);
+  const [rows] = await db.execute("SELECT trees_planted FROM stores WHERE id = ?", [id]);
+  return rows[0] || null;
+}
+
+function nearbyWindow(items, index, limit = 10) {
+  if (!items.length) return [];
+  if (index < 0) return items.slice(0, limit);
+
+  const next = items.slice(index + 1, index + 1 + limit);
+  if (next.length >= limit) return next;
+
+  const needed = limit - next.length;
+  const previous = items.slice(Math.max(0, index - needed), index);
+  return [...next, ...previous];
+}
+
+export async function listNearbyStores(storeId, limit = 10) {
+  const stores = await listStores({ activeOnly: true });
+  const index = stores.findIndex((store) => Number(store.id) === Number(storeId));
+  return nearbyWindow(stores, index, limit);
+}
+
+export async function listNearbyCategories(categoryId, limit = 10) {
+  const categories = await listCategories({ activeOnly: true });
+  const index = categories.findIndex((category) => Number(category.id) === Number(categoryId));
+  return nearbyWindow(categories, index, limit);
+}
+
+export async function listLatestStores(excludeId, limit = 10) {
+  const max = Number.isInteger(Number(limit)) && Number(limit) > 0 ? Number(limit) : 10;
+  const [rows] = await db.execute(
+    `${storeSelect} WHERE s.is_active = 1 AND s.id <> ? GROUP BY s.id ORDER BY s.updated_at DESC, s.id DESC LIMIT ${max}`,
+    [excludeId],
+  );
+  return rows;
+}
+
 export async function listStoreFaqs(storeId, { activeOnly = false } = {}) {
   const active = activeOnly ? "AND is_active = 1" : "";
   const [rows] = await db.execute(`SELECT * FROM store_faqs WHERE store_id = ? ${active} ORDER BY sort_order, id`, [storeId]);

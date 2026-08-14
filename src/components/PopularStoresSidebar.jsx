@@ -3,7 +3,8 @@ import Link from "next/link";
 import { storeSubdomainUrl } from "@/lib/storeUrls";
 
 export default function PopularStoresAside({ stores = [] }) {
-  const popularStores = stores.slice(0, 9);
+  const popularStores = stores.slice(0, 10);
+  if (!popularStores.length) return null;
 
   return (
     <div className="bg-white border border-stone-200/80 rounded-2xl p-5 sm:p-6 shadow-sm w-full  text-left">

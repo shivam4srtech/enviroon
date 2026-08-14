@@ -91,7 +91,31 @@ export async function store(request, response) {
   const related = categorySlug
     ? (await catalog.listStores({ category: categorySlug, activeOnly: true })).filter((item) => item.id !== store.id).slice(0, 4)
     : [];
-  response.json({ data: { store, coupons: couponsWithAssets(coupons), faqs: store.faqs.filter((faq) => faq.is_active), related: related.map(withAssetUrl) } });
+  const [popularStores, nearbyCategories, latestStores] = await Promise.all([
+    catalog.listNearbyStores(store.id, 10),
+    catalog.listNearbyCategories(store.categories?.[0]?.id, 10),
+    catalog.listLatestStores(store.id, 10),
+  ]);
+  response.json({
+    data: {
+      store,
+      coupons: couponsWithAssets(coupons),
+      faqs: store.faqs.filter((faq) => faq.is_active),
+      related: related.map(withAssetUrl),
+      popularStores: popularStores.map(withAssetUrl),
+      nearbyCategories,
+      latestStores: latestStores.map(withAssetUrl),
+    },
+  });
+}
+
+export async function incrementTrees(request, response) {
+  const summary = await catalog.findStoreBySlug(request.params.slug);
+  if (!summary) throw notFound("Store not found.");
+  const amount = Number(summary.trees_per_order) > 0 ? Number(summary.trees_per_order) : 10;
+  const updated = await catalog.incrementStoreTrees(summary.id, amount);
+  if (!updated) throw notFound("Store not found.");
+  response.json({ data: { trees_planted: Number(updated.trees_planted) || 0 } });
 }
 
 export async function blogs(request, response) {
