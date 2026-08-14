@@ -109,8 +109,9 @@ export const getCategories = async () => (await request("/frontend/categories"))
 export const getCategory = (slug) => request(`/frontend/categories/${encodeURIComponent(slug)}`);
 export const getStores = async (query = "") => (await request(`/frontend/stores${query ? `?q=${encodeURIComponent(query)}` : ""}`)) || [];
 export const getStore = (slug) => request(`/frontend/stores/${encodeURIComponent(slug)}`);
-export const incrementStoreTrees = (slug) =>
-  request(`/frontend/stores/${encodeURIComponent(slug)}/trees`, { method: "POST" });
+export async function incrementStoreTrees(slug) {
+  return request(`/frontend/stores/${encodeURIComponent(slug)}/trees`, { method: "POST" });
+}
 export const getBlogs = async ({ category = "", query = "" } = {}) => {
   const params = new URLSearchParams();
   if (category) params.set("category", category);
