@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { storeSubdomainUrl } from "@/lib/storeUrls";
+import { mainSitePath } from "@/lib/mainSiteUrls";
 
 export default function PopularStoresAside({ stores = [] }) {
   const popularStores = stores.slice(0, 10);
@@ -11,7 +12,9 @@ export default function PopularStoresAside({ stores = [] }) {
       
       {/* Component Title */}
       <h3 className="text-base font-bold text-stone-900 tracking-tight mb-5">
-        Popular Stores
+        <Link href={mainSitePath("/stores")} className="hover:text-[var(--color-primary-green)] transition-colors">
+          Popular Stores
+        </Link>
       </h3>
 
       {/* 10-Store Symmetric Layout Grid */}

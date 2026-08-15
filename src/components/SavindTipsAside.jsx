@@ -40,10 +40,9 @@ export default function SavingTipsAside({ storeName = "IUGA", tips = [] }) {
       {/* Structured Rows List Layout */}
       <div className="divide-y divide-stone-100/80">
         {displayTips.map((tip, index) => (
-          <button
+          <div
             key={`${tip.title}-${index}`}
-            onClick={() => console.log(`Navigating to details for: ${tip.title}`)}
-            className="w-full flex items-center justify-between py-4 first:pt-0 pb-0  group text-left transition-colors"
+            className="w-full flex items-center justify-between py-4 first:pt-0 pb-0 text-left"
           >
             {/* Left Content Side */}
             <div className="flex items-start space-x-3.5 pr-2">
@@ -66,9 +65,8 @@ export default function SavingTipsAside({ storeName = "IUGA", tips = [] }) {
             </div>
 
             {/* Right Side Indicator Action Arrow */}
-            <ChevronRight className="w-4 h-4 text-stone-400 flex-shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-stone-700" />
-
-          </button>
+            <ChevronRight className="w-4 h-4 text-stone-300 flex-shrink-0" />
+          </div>
         ))}
       </div>
 

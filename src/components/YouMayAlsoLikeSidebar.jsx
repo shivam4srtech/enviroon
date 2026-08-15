@@ -2,15 +2,18 @@
 
 import Link from "next/link";
 import { storeSubdomainUrl } from "@/lib/storeUrls";
+import { mainSitePath } from "@/lib/mainSiteUrls";
 
 export default function YouMayAlsoLikeSidebar({ stores = [] }) {
-  const latestStores = stores.slice(0, 10);
+  const latestStores = stores.filter((store) => store?.slug).slice(0, 10);
   if (!latestStores.length) return null;
 
   return (
     <div className="bg-white border border-stone-200/80 rounded-2xl p-5 sm:p-6 shadow-sm w-full text-left">
       <h3 className="text-base font-bold text-stone-900 tracking-tight mb-5">
-        You may also like
+        <Link href={mainSitePath("/stores")} className="hover:text-[var(--color-primary-green)] transition-colors">
+          You may also like
+        </Link>
       </h3>
 
       <div className="grid grid-cols-3 gap-x-2 gap-y-4">

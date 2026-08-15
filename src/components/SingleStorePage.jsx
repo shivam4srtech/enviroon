@@ -65,7 +65,7 @@ export default function SingleStorePage({
 
   return (
     <div className="min-h-screen bg-[var(--color-mint-bg)]/20 pt-20 pb-20">
-       <StoreHero storeName={store.name} logoSrc={store.logo_url} storeUrl={store.affiliate_url || store.website_url} description={store.short_description} treesPlanted={treesPlanted}/>
+       <StoreHero storeName={store.name} logoSrc={store.logo_url} storeUrl={store.affiliate_url || store.website_url} description={store.short_description} treesPlanted={treesPlanted} categories={store.categories}/>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         

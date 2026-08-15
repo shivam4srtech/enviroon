@@ -2,9 +2,12 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ChevronRight, ExternalLink } from "lucide-react";
+import { mainSitePath } from "@/lib/mainSiteUrls";
 
-export default function StoreHero({ storeName = "IUGA", logoSrc, storeUrl = "https://www.iuga.com", description, treesPlanted = 0 }) {
+export default function StoreHero({ storeName = "IUGA", logoSrc, storeUrl = "https://www.iuga.com", description, treesPlanted = 0, categories = [] }) {
+  const primaryCategory = categories.find((category) => category?.slug && category?.name);
   return (
     <section className="relative w-full overflow-hidden bg-stone-50 pb-6 pt-4 sm:pb-8">
       
@@ -26,9 +29,24 @@ export default function StoreHero({ storeName = "IUGA", logoSrc, storeUrl = "htt
         
         {/* ================= 2. BREADCRUMB INDICATOR ROW ================= */}
         <nav className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] sm:text-[11px] font-semibold text-stone-500 uppercase tracking-wider">
-          <span className="hover:text-[var(--color-primary-green,#0B3D2E)] cursor-pointer transition-colors">Home</span>
+          <Link href={mainSitePath("/")} className="hover:text-[var(--color-primary-green,#0B3D2E)] transition-colors">
+            Home
+          </Link>
           <ChevronRight className="w-3 h-3 text-stone-400 flex-shrink-0" />
-          <span className="hover:text-[var(--color-primary-green,#0B3D2E)] cursor-pointer transition-colors">Brands</span>
+          <Link href={mainSitePath("/stores")} className="hover:text-[var(--color-primary-green,#0B3D2E)] transition-colors">
+            Brands
+          </Link>
+          {primaryCategory ? (
+            <>
+              <ChevronRight className="w-3 h-3 text-stone-400 flex-shrink-0" />
+              <Link
+                href={mainSitePath(`/category/${primaryCategory.slug}`)}
+                className="hover:text-[var(--color-primary-green,#0B3D2E)] transition-colors"
+              >
+                {primaryCategory.name}
+              </Link>
+            </>
+          ) : null}
           <ChevronRight className="w-3 h-3 text-stone-400 flex-shrink-0" />
           <span className="text-stone-800 font-bold">{storeName}</span>
         </nav>

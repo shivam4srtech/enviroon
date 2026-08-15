@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { mainSitePath } from "@/lib/mainSiteUrls";
+
 export default function AboutStrAside({
   storeName = "IUGA",
   description = "",
@@ -6,9 +9,13 @@ export default function AboutStrAside({
   acceptedPaymentMethods = [],
   contact = "",
 }) {
-  const categoryNames = categories
-    .map((category) => category?.name || category)
-    .filter(Boolean);
+  const categoryItems = categories
+    .map((category) => {
+      if (!category) return null;
+      if (typeof category === "string") return { name: category, slug: "" };
+      return { name: category.name, slug: category.slug };
+    })
+    .filter((category) => category?.name);
 
   const paymentMethods = acceptedPaymentMethods.filter(Boolean);
 
@@ -31,9 +38,31 @@ export default function AboutStrAside({
       <div className="pt-5 space-y-4">
         <div className="space-y-1">
           <h4 className="text-xs font-bold text-stone-900 tracking-tight">Categories</h4>
-          <p className="text-xs sm:text-sm text-[var(--color-primary-green)] font-bold hover:underline cursor-pointer inline-block">
-            {categoryNames.join(", ") || "Uncategorized"}
-          </p>
+          {categoryItems.length ? (
+            <div className="flex flex-wrap gap-x-1 gap-y-1">
+              {categoryItems.map((category, index) => (
+                <span key={category.slug || category.name} className="inline-flex items-center">
+                  {category.slug ? (
+                    <Link
+                      href={mainSitePath(`/category/${category.slug}`)}
+                      className="text-xs sm:text-sm text-[var(--color-primary-green)] font-bold hover:underline"
+                    >
+                      {category.name}
+                    </Link>
+                  ) : (
+                    <span className="text-xs sm:text-sm text-[var(--color-primary-green)] font-bold">
+                      {category.name}
+                    </span>
+                  )}
+                  {index < categoryItems.length - 1 ? (
+                    <span className="text-xs sm:text-sm text-stone-400 font-bold ml-1">,</span>
+                  ) : null}
+                </span>
+              ))}
+            </div>
+          ) : (
+            <p className="text-xs sm:text-sm text-stone-500 font-medium">Uncategorized</p>
+          )}
         </div>
 
         {paymentMethods.length > 0 ? (
