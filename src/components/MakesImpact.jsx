@@ -2,7 +2,9 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { mainSitePath } from "@/lib/mainSiteUrls";
 
 export default function MakesImpact({treesPlanted = 0, storeName = "IUGA",}) {
   return (
@@ -19,8 +21,7 @@ export default function MakesImpact({treesPlanted = 0, storeName = "IUGA",}) {
                 src="/images/green-tree.png"
                 alt="Hands holding a growing green seedling plant"
                 fill
-                sizes="(max-w-768px) 64px, 80px"
-                priority
+                sizes="80px"
                 className="object-contain object-left-bottom"
               />
             </div>
@@ -38,13 +39,13 @@ export default function MakesImpact({treesPlanted = 0, storeName = "IUGA",}) {
           </div>
 
           {/* ================= RIGHT SIDE: ACTION CTA BUTTON ================= */}
-          <button
-            onClick={() => console.log("Navigating to project ecosystem impact page...")}
+          <Link
+            href={mainSitePath("/our-project")}
             className="w-full md:w-auto flex items-center justify-center space-x-2 bg-[var(--color-primary-green)] hover:bg-[var(--color-primary-green)]/90 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-xs hover:shadow-sm transition-all whitespace-nowrap group"
           >
             <span>Learn More About Our Projects</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </button>
+          </Link>
 
         </div>
       </div>
@@ -93,19 +94,11 @@ export default function MakesImpact({treesPlanted = 0, storeName = "IUGA",}) {
                     <div className="relative w-32 h-full flex-shrink-0 self-end -mr-2 -mb-2">
       
                       <Image
-      
                         src="/images/tree-on-hand.webp"
-      
-                        alt="Reforestation match progress counter asset visual"
-      
+                        alt=""
                         width={140}
-      
                         height={140}
-      
-                        priority
-      
                         className="object-contain object-bottom select-none pointer-events-none"
-      
                       />
       
                     </div>

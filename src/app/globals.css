@@ -37,7 +37,10 @@ body {
   color: var(--foreground);
   font-family: var(--font-montserrat);
   font-weight: 500;
-  
+}
+
+.font-extrabold {
+  font-weight: 700;
 }
 button{
   cursor: pointer;

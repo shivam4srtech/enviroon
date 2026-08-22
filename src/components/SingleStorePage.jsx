@@ -1,18 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { 
-  ChevronRight, 
-  Home, 
-  Gift, 
-  HelpCircle, 
-  ChevronDown, 
-  ChevronUp, 
-  Building2, 
-  ShieldCheck, 
-  ArrowRight,
-  TrendingUp
-} from "lucide-react";
 import Coupon from "./Coupon";
 import StoreFaqs from "./StoreFaqs";
 import AboutStore from "./AboutStore";
@@ -43,7 +31,6 @@ export default function SingleStorePage({
   const couponHighlights = sections.currentCouponHighlights?.listItems || [];
   const moneySavingTips = resolveMoneySavingTips(sections.moneySavingTips);
   const whyShopPoints = (sections.whyShop?.paragraphs || []).filter(Boolean);
-  const aboutFallback = store.short_description || "";
   const incrementAmount = Number(store.trees_per_order) > 0 ? Number(store.trees_per_order) : 10;
   const [treesPlanted, setTreesPlanted] = useState(Number(store.trees_planted) || 0);
 
@@ -93,7 +80,6 @@ export default function SingleStorePage({
           <aside className="md:col-span-4 md:space-y-4 space-y-3">
             <AboutStrAside
               storeName={store.name}
-              description={aboutFallback}
               establishedYear={store.established_year}
               headquarters={store.headquarters}
               categories={store.categories}
@@ -113,7 +99,7 @@ export default function SingleStorePage({
         </div>
         {/* Stunning Accordion FAQs Section */}
         <div className="mt-4">
-            <StoreFaqs faqs={faqs}/>
+            <StoreFaqs faqs={faqs} storeName={store.name}/>
         </div>
         <RelatedStores stores={related}/>
         <MakesImpact treesPlanted={treesPlanted} storeName={store.name}/>

@@ -9,6 +9,7 @@ import {
   storeUploadedProjectImage,
 } from "../services/storeLogoUpload.js";
 import { importStoresFromSheet } from "../services/sheetImporter.js";
+import { revalidateFrontendSitemap } from "../services/frontendRevalidation.js";
 
 const definitions = {
   categories: { singular: "Category", input: categoryInput, list: catalog.listCategories, get: catalog.getCategory, save: catalog.saveCategory, remove: catalog.deleteCategory },
@@ -57,6 +58,7 @@ export async function importSheet(request, response) {
   };
 
   const summary = await importStoresFromSheet(values);
+  revalidateFrontendSitemap();
   response.render("admin/import", {
     title: "Import Stores",
     values,
@@ -113,6 +115,12 @@ export async function save(request, response) {
     return response.status(422).render("admin/form", { title: request.params.id ? `Edit ${config.singular}` : `New ${config.singular}`, resource: request.params.resource, record: { ...values, id: request.params.id }, errors, relatedCoupons, relatedFaqs, returnTo: String(request.body.returnTo || ""), ...await formOptions(request.params.resource) });
   }
   const savedId = await config.save(request.params.id || null, values);
+  if (request.params.resource === "stores") {
+    const savedStore = await catalog.getStore(savedId);
+    revalidateFrontendSitemap({ slug: savedStore?.slug });
+  } else if (["categories", "blogs"].includes(request.params.resource)) {
+    revalidateFrontendSitemap();
+  }
   if (typeof request.body.returnTo === "string" && request.body.returnTo.startsWith("/admin/")) {
     return response.redirect(request.body.returnTo);
   }
@@ -125,7 +133,12 @@ export async function save(request, response) {
 export async function remove(request, response) {
   const store = request.params.resource === "stores" ? await catalog.getStore(request.params.id) : null;
   await definition(request.params.resource).remove(request.params.id);
-  if (store) await removeUploadedLogo(store.logo_url);
+  if (store) {
+    await removeUploadedLogo(store.logo_url);
+    revalidateFrontendSitemap({ slug: store.slug });
+  } else if (["categories", "blogs"].includes(request.params.resource)) {
+    revalidateFrontendSitemap();
+  }
   response.redirect(`/admin/${request.params.resource}?deleted=1`);
 }
 

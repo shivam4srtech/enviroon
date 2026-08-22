@@ -2,6 +2,8 @@ import { getSitemapCatalog } from "@/lib/backend";
 import { siteUrl } from "@/lib/site";
 import { storeSubdomainUrl } from "@/lib/storeUrls";
 
+export const revalidate = 60;
+
 function lastModified(value) {
   if (!value) return undefined;
   const date = value instanceof Date ? value : new Date(value);

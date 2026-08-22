@@ -1,38 +1,10 @@
 "use client";
 
 import React from "react";
-import { BookOpen, Calendar, Check } from "lucide-react";
+import { BookOpen, Check } from "lucide-react";
 import "./about_store.css";
 
-function formatVerifiedUpdate(value) {
-  if (!value) return "May 2026";
-
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-
-  const parts = new Intl.DateTimeFormat("en-US", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-  }).formatToParts(date);
-
-  const getPart = (type) => parts.find((part) => part.type === type)?.value || "";
-  return `${getPart("day")} ${getPart("month").toUpperCase()} ${getPart("year")} at ${getPart("hour")}:${getPart("minute")} ${getPart("dayPeriod")}`;
-}
-
-function SectionCard({ title, children }) {
-  return (
-    <section className="about-store-section-card">
-      <h3>{title}</h3>
-      {children}
-    </section>
-  );
-}
-
-function ProductDescriptionSection({ section }) {
+function ProductDescriptionBody({ section }) {
   const showcaseItems = section?.showcaseItems || [];
   const html = section?.html || "";
   const paragraphs = section?.paragraphs || [];
@@ -40,82 +12,71 @@ function ProductDescriptionSection({ section }) {
 
   if (showcaseItems.length) {
     return (
-      <SectionCard title="Product Description">
-        <div className="enviroon-rich-text">
-          <section className="product-showcase">
-            {showcaseItems.map((item, index) => (
-              <article key={`showcase-${index}`} className="product-showcase-item">
-                {item.image ? (
-                  <img
-                    src={item.image}
-                    alt={item.title || "Product screenshot"}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                  />
-                ) : null}
-                {item.title ? <h4>{item.title}</h4> : null}
-                {(item.paragraphs?.length ? item.paragraphs : item.body ? [item.body] : []).map((paragraph, paragraphIndex) => (
-                  <p key={`showcase-${index}-p-${paragraphIndex}`}>{paragraph}</p>
-                ))}
-              </article>
-            ))}
-          </section>
-        </div>
-      </SectionCard>
+      <div className="enviroon-rich-text">
+        <section className="product-showcase">
+          {showcaseItems.map((item, index) => (
+            <article key={`showcase-${index}`} className="product-showcase-item">
+              {item.image ? (
+                <img
+                  src={item.image}
+                  alt={item.title || "Product screenshot"}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                />
+              ) : null}
+              {item.title ? <h4>{item.title}</h4> : null}
+              {(item.paragraphs?.length ? item.paragraphs : item.body ? [item.body] : []).map((paragraph, paragraphIndex) => (
+                <p key={`showcase-${index}-p-${paragraphIndex}`}>{paragraph}</p>
+              ))}
+            </article>
+          ))}
+        </section>
+      </div>
     );
   }
 
   if (html && (/<img[\s>]/i.test(html) || /<h4[\s>]/i.test(html) || /product-showcase/i.test(html))) {
-    return (
-      <SectionCard title="Product Description">
-        <article className="enviroon-rich-text" dangerouslySetInnerHTML={{ __html: html }} />
-      </SectionCard>
-    );
+    return <article className="enviroon-rich-text" dangerouslySetInnerHTML={{ __html: html }} />;
   }
 
   if (headings.length) {
     return (
-      <SectionCard title="Product Description">
-        <div className="product-plain-list">
-          {headings.map((heading, index) => (
-            <div key={`heading-${index}`} className="product-plain-item">
-              <h4>{heading}</h4>
-              {paragraphs[index] ? <p>{paragraphs[index]}</p> : null}
-            </div>
-          ))}
-          {paragraphs.slice(headings.length).map((paragraph, index) => (
-            <div key={`extra-${index}`} className="product-plain-item">
-              <p>{paragraph}</p>
-            </div>
-          ))}
-        </div>
-      </SectionCard>
+      <div className="product-plain-list">
+        {headings.map((heading, index) => (
+          <div key={`heading-${index}`} className="product-plain-item">
+            <h4>{heading}</h4>
+            {paragraphs[index] ? <p>{paragraphs[index]}</p> : null}
+          </div>
+        ))}
+        {paragraphs.slice(headings.length).map((paragraph, index) => (
+          <div key={`extra-${index}`} className="product-plain-item">
+            <p>{paragraph}</p>
+          </div>
+        ))}
+      </div>
     );
   }
 
   if (!paragraphs.length && !section?.body) return null;
 
   return (
-    <SectionCard title="Product Description">
-      <div className="product-plain-list">
-        {(paragraphs.length ? paragraphs : [section.body]).filter(Boolean).map((paragraph, index) => (
-          <div key={`product-p-${index}`} className="product-plain-item">
-            <p>{paragraph}</p>
-          </div>
-        ))}
-      </div>
-    </SectionCard>
+    <div className="product-plain-list">
+      {(paragraphs.length ? paragraphs : [section.body]).filter(Boolean).map((paragraph, index) => (
+        <div key={`product-p-${index}`} className="product-plain-item">
+          <p>{paragraph}</p>
+        </div>
+      ))}
+    </div>
   );
 }
 
-export default function AboutStore({ storeName = "IUGA", rawHtmlContent, lastUpdated, sections = {} }) {
+export default function AboutStore({ storeName = "IUGA", rawHtmlContent, sections = {} }) {
   const defaultMockHtml = `
     <h2>Our Sustainable Commitment & Brand Heritage</h2>
     <p>Founded with the explicit vision of merging high-performance athletic design with zero-compromise environmental stewardship, our partner brand has completely overhauled its traditional supply chain footprint.</p>
   `;
 
   const displayContent = rawHtmlContent || defaultMockHtml;
-  const verifiedUpdate = formatVerifiedUpdate(lastUpdated);
   const benefits = [
     "Verified & tested coupons",
     "No extra cost to you",
@@ -153,28 +114,22 @@ export default function AboutStore({ storeName = "IUGA", rawHtmlContent, lastUpd
         <div className="about-store-header">
           <div className="about-store-title-block">
             <BookOpen style={{ width: "20px", height: "20px", color: "var(--color-primary-green)" }} />
-            <h2>About {storeName} Coupons</h2>
-          </div>
-          <div className="about-store-meta">
-            <Calendar style={{ width: "14px", height: "14px", color: "var(--color-primary-green)" }} />
-            <span>Verified Update: {verifiedUpdate}</span>
+            <h2>{storeName} Product Description</h2>
           </div>
         </div>
 
         {hasStructuredContent ? (
-          <div className="space-y-5">
+          <div className="about-store-body">
             {hasMoreAbout ? (
-              <SectionCard title="More About Store">
-                <div className="product-plain-list">
-                  {(moreAboutParagraphs.length ? moreAboutParagraphs : [moreAboutBody]).map((paragraph, index) => (
-                    <div key={`more-${index}`} className="product-plain-item">
-                      <p>{paragraph}</p>
-                    </div>
-                  ))}
-                </div>
-              </SectionCard>
+              <div className="product-plain-list">
+                {(moreAboutParagraphs.length ? moreAboutParagraphs : [moreAboutBody]).map((paragraph, index) => (
+                  <div key={`more-${index}`} className="product-plain-item">
+                    <p>{paragraph}</p>
+                  </div>
+                ))}
+              </div>
             ) : null}
-            {hasProduct ? <ProductDescriptionSection section={sections.productDescription} /> : null}
+            {hasProduct ? <ProductDescriptionBody section={sections.productDescription} /> : null}
           </div>
         ) : (
           <article className="enviroon-rich-text" dangerouslySetInnerHTML={{ __html: displayContent }} />

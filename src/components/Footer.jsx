@@ -1,12 +1,31 @@
-'use client'
 import React from "react";
-import { Leaf, Linkedin, Twitter, Facebook, ArrowUpRight } from "lucide-react";
-import { FaFacebook, FaLinkedin  } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
+import { Leaf, ArrowUpRight } from "lucide-react";
+
+function LinkedInIcon({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zm7.5 0h3.84v1.98h.06c.54-1.02 1.86-2.1 3.82-2.1 4.08 0 4.83 2.69 4.83 6.18V23h-4v-6.62c0-1.58-.03-3.61-2.2-3.61-2.2 0-2.54 1.72-2.54 3.5V23h-4V8.5z" />
+    </svg>
+  );
+}
+
+function XIcon({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M18.244 2H21.5l-7.5 8.57L22.5 22h-6.57l-5.14-6.72L5.2 22H1.94l8.02-9.16L1.5 2h6.73l4.64 6.17L18.244 2zm-1.15 18h1.82L7.02 3.94H5.07L17.094 20z" />
+    </svg>
+  );
+}
+
+function FacebookIcon({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M22 12.06C22 6.51 17.52 2 12 2S2 6.51 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z" />
+    </svg>
+  );
+}
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
     <footer className="bg-[#0B3D2E] text-white relative overflow-hidden pt-20 pb-10">
       
@@ -36,7 +55,7 @@ export default function Footer() {
               <h4 className="text-xs font-bold uppercase tracking-widest text-[#F5B942]">
                 Subscribe to Impact News
               </h4>
-              <form onSubmit={(e) => e.preventDefault()} className="flex max-w-md bg-white/5 p-1.5 rounded-full border border-white/10 focus-within:border-[#1F7A4D] transition-colors">
+              <form className="flex max-w-md bg-white/5 p-1.5 rounded-full border border-white/10 focus-within:border-[#1F7A4D] transition-colors">
                 <input
                   type="email"
                   placeholder="Enter company email"
@@ -44,7 +63,7 @@ export default function Footer() {
                   required
                 />
                 <button
-                  type="submit"
+                  type="button"
                   className="bg-[#1F7A4D] hover:bg-[#1F7A4D]/80 text-white px-5 py-2 rounded-full text-xs font-bold transition-all flex-shrink-0"
                 >
                   Subscribe
@@ -119,19 +138,19 @@ export default function Footer() {
         {/* Bottom Section: Socials & Copyright */}
         <div className="flex flex-col sm:flex-row items-center justify-between pt-8 gap-4">
           <p className="text-xs text-[#EAF7EF]/50">
-            &copy; {currentYear} EnviroonLtd. All rights reserved. Built for transparent global reforestation.
+            &copy; 2026 EnviroonLtd. All rights reserved. Built for transparent global reforestation.
           </p>
           
           {/* Social Links */}
           <div className="flex space-x-4">
             <a href="#" className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-[#EAF7EF]/70 hover:bg-[#1F7A4D] hover:text-white transition-all" aria-label="LinkedIn">
-              <FaLinkedin  className="w-4 h-4" />
+              <LinkedInIcon className="w-4 h-4" />
             </a>
             <a href="#" className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-[#EAF7EF]/70 hover:bg-[#1F7A4D] hover:text-white transition-all" aria-label="Twitter">
-              <FaXTwitter className="w-4 h-4" />
+              <XIcon className="w-4 h-4" />
             </a>
             <a href="#" className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-[#EAF7EF]/70 hover:bg-[#1F7A4D] hover:text-white transition-all" aria-label="Facebook">
-              <FaFacebook className="w-4 h-4" />
+              <FacebookIcon className="w-4 h-4" />
             </a>
           </div>
         </div>

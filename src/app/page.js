@@ -8,6 +8,15 @@ import ImpactfulProject from "@/components/ImpactfulProject";
 import TopBrand from "@/components/TopBrand";
 import LatestRead from "@/components/LatestRead";
 import { getHomeCatalog } from "@/lib/backend";
+import { withIndexableMetadata } from "@/lib/seo";
+
+export const metadata = withIndexableMetadata({
+  alternates: {
+    canonical: "/",
+  },
+});
+
+export const revalidate = 60;
 
 export default async function Home() {
   const catalog = (await getHomeCatalog()) || {};

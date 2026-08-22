@@ -5,12 +5,13 @@ import {
   ChevronDown, 
   ChevronUp
 } from "lucide-react";
-export default function StoreFaqs({ faqs = [] }){
+export default function StoreFaqs({ faqs = [], storeName = "" }){
   // State for Accordion FAQs
   const [openFaq, setOpenFaq] = useState(null);
   const toggleFaq = (index) => {
     setOpenFaq(openFaq === index ? null : index);
   };
+  const heading = storeName ? `${storeName} Frequently Asked Questions` : "Frequently Asked Questions";
     return(
         <>
                 {/* Stunning Accordion FAQs Section */}
@@ -18,7 +19,7 @@ export default function StoreFaqs({ faqs = [] }){
               <div className="flex items-center space-x-2 border-b border-[var(--color-border-soft)] pb-4">
                 <HelpCircle className="w-5 h-5 text-[var(--color-primary-green)]" />
                 <h2 className="md:text-xl text-lg font-bold text-[var(--color-deep-green)] tracking-tight">
-                  Frequently Asked Questions
+                  {heading}
                 </h2>
               </div>
 

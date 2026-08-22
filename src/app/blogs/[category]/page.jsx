@@ -2,6 +2,19 @@ import React from 'react';
 import CategoryBlogs from '../../../components/blog/CategoryBlogs';
 import BlogSidebar from '../../../components/blog/BlogSidebar';
 import { getBlogs } from '@/lib/backend';
+import { withIndexableMetadata } from '@/lib/seo';
+import { mainSitePath } from '@/lib/mainSiteUrls';
+
+export async function generateMetadata({ params }) {
+  const { category } = await params;
+  return withIndexableMetadata({
+    title: `${category} Blog | Enviroon`,
+    description: `Read ${category} articles, coupon tips, and eco shopping guides on Enviroon.`,
+    alternates: {
+      canonical: mainSitePath(`/blogs/${category}`),
+    },
+  });
+}
 
 export default async function CategoryArchivePage({ params }) {
   const resolvedParams = await params;

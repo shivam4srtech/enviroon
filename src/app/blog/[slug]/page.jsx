@@ -2,6 +2,8 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import { blogData, relatedPosts, tableOfContentsData } from '../../../data/blogData';
 import { getBlog } from '@/lib/backend';
+import { withIndexableMetadata } from '@/lib/seo';
+import { siteUrl } from '@/lib/site';
 
 // Reusable Subcomponent Imports
 import BlogHero from '../../../components/blog/BlogHero';
@@ -21,9 +23,9 @@ export async function generateMetadata({ params }) {
   const post = data?.post || (slug === blogData.slug ? blogData : null);
   if (!post) return {};
   // Configured to support API data hydration loops cleanly
-  const currentUrl = `https://enviroon.com/blog/${post.slug}`;
+  const currentUrl = new URL(`/blog/${post.slug}`, `${siteUrl}/`).toString();
   
-  return {
+  return withIndexableMetadata({
     title: `${post.title}`,
     description: post.excerpt,
     alternates: {
@@ -53,7 +55,7 @@ export async function generateMetadata({ params }) {
       description: post.excerpt,
       images: [post.featuredImage?.url || post.featured_image_url].filter(Boolean),
     },
-  };
+  });
 }
 
 function normalizePost(post) {

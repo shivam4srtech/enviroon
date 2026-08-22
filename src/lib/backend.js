@@ -85,14 +85,23 @@ function normalizeFrontendPayload(data) {
   return next;
 }
 
-async function request(path, { method = "GET", cache = "no-store" } = {}) {
+async function request(path, { method = "GET", cache, next } = {}) {
   let response;
   try {
-    response = await fetch(`${apiUrl}${path}`, {
+    const options = {
       method,
       headers: { Authorization: authorization() },
-      cache,
-    });
+    };
+
+    if (cache) {
+      options.cache = cache;
+    } else if (method === "GET") {
+      options.next = next || { revalidate: 60 };
+    } else {
+      options.cache = "no-store";
+    }
+
+    response = await fetch(`${apiUrl}${path}`, options);
   } catch (error) {
     if (error?.digest === "DYNAMIC_SERVER_USAGE") throw error;
     console.error(`Unable to reach backend API at ${apiUrl}${path}:`, error);
@@ -123,10 +132,11 @@ export const getBlog = (slug) => request(`/frontend/blogs/${encodeURIComponent(s
 export const getProjects = async () => (await request("/frontend/projects")) || [];
 
 export async function getSitemapCatalog() {
+  const sitemapCache = { next: { revalidate: 60, tags: ["sitemap"] } };
   const [stores, categories, blogs] = await Promise.all([
-    request("/frontend/stores", { cache: "force-cache" }),
-    request("/frontend/categories", { cache: "force-cache" }),
-    request("/frontend/blogs", { cache: "force-cache" }),
+    request("/frontend/stores", sitemapCache),
+    request("/frontend/categories", sitemapCache),
+    request("/frontend/blogs", sitemapCache),
   ]);
 
   return {

@@ -3,7 +3,6 @@ import { mainSitePath } from "@/lib/mainSiteUrls";
 
 export default function AboutStrAside({
   storeName = "IUGA",
-  description = "",
   sections = {},
   categories = [],
   acceptedPaymentMethods = [],
@@ -19,17 +18,23 @@ export default function AboutStrAside({
 
   const paymentMethods = acceptedPaymentMethods.filter(Boolean);
 
+  const aboutParagraphs = (sections.about?.paragraphs || []).filter(Boolean);
   const about =
-    sections.about?.text ||
-    sections.about?.paragraphs?.[0] ||
-    description ||
-    `${storeName} offers verified savings through Enviroon.`;
+    aboutParagraphs.length
+      ? aboutParagraphs
+      : sections.about?.text
+        ? [sections.about.text]
+        : [`${storeName} offers verified savings through Enviroon.`];
 
   return (
     <div className="bg-white border border-stone-200/80 rounded-2xl p-5 sm:p-6 shadow-sm w-full text-left">
       <div className="space-y-2">
         <h3 className="text-lg font-bold text-stone-900 tracking-tight">About {storeName}</h3>
-        <p className="text-xs sm:text-sm text-stone-600 font-medium leading-relaxed">{about}</p>
+        {about.map((paragraph, index) => (
+          <p key={`about-${index}`} className="text-xs sm:text-sm text-stone-600 font-medium leading-relaxed whitespace-pre-wrap">
+            {paragraph}
+          </p>
+        ))}
         {contact ? (
           <p className="text-xs sm:text-sm text-stone-500 font-medium leading-relaxed pt-1">{contact}</p>
         ) : null}

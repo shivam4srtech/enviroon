@@ -26,7 +26,15 @@ app.use(morgan(env.nodeEnv === "production" ? "combined" : "dev"));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(methodOverride("_method"));
-app.use(express.static(path.join(root, "public")));
+
+const publicDir = path.join(root, "public");
+app.use("/uploads", express.static(path.join(publicDir, "uploads"), {
+  fallthrough: false,
+  index: false,
+  maxAge: "365d",
+  immutable: true,
+}));
+app.use(express.static(publicDir));
 
 app.get("/health", (request, response) => response.json({ status: "ok" }));
 app.use("/api", apiRoutes);

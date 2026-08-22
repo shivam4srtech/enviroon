@@ -188,6 +188,28 @@ function normalizeHeader(value) {
   return text(value).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
 
+function compactHeader(value) {
+  return text(value).toLowerCase().replace(/[^a-z0-9]+/g, "").replace(/\d+$/, "");
+}
+
+function aboutStoreValue(row) {
+  let aboutStore = "";
+  let about = "";
+
+  for (const [key, value] of Object.entries(row)) {
+    if (key.startsWith("__") || !text(value)) continue;
+    const compact = compactHeader(key);
+    if (!compact || compact.includes("moreabout")) continue;
+    if (compact === "aboutstore" || compact.includes("aboutstore")) {
+      aboutStore = text(value);
+      break;
+    }
+    if (compact === "about" && !about) about = text(value);
+  }
+
+  return aboutStore || about;
+}
+
 function rowValues(row, ...headers) {
   const wanted = new Set(headers.map(normalizeHeader));
   const values = [];
@@ -639,7 +661,7 @@ function buildDescription(row) {
   const imageNotes = rowValue(row, "image", "Image");
 
   const parts = [
-    sectionHtml("About", rowValue(row, "about", "About")),
+    sectionHtml("About Store", aboutStoreValue(row)),
     sectionHtml("More About Store", rowValue(row, "More About Store")),
     productDescriptionSection(row),
     sectionHtml("Current Coupon Highlights", couponHighlightTitles, true),
@@ -676,7 +698,7 @@ async function storeValuesFromRow(row, { existingLogoUrl = "" } = {}) {
   const websiteUrl = explicitWebsiteUrl || originFromUrl(affiliateUrl) || originFromUrl(extractUrl(storeCell));
   const slug = slugify(name || websiteUrl.replace(/^https?:\/\/(www\.)?/, ""));
   const titleProduct = rowValue(row, "seo_titles_product", "seo titles_product", "titles_product", "title product");
-  const shortDescription = firstNonEmpty(rowValue(row, "one line below h1"), rowValue(row, "short_description"), rowValue(row, "about"));
+  const shortDescription = firstNonEmpty(rowValue(row, "one line below h1"), rowValue(row, "short_description"));
   const rowKind = row.__rowKind === "service" ? "service" : "product";
   const metaTitle = buildStoreMetaTitle(name);
   const metaDescription = buildStoreMetaDescription({
@@ -867,4 +889,41 @@ export async function importStoresFromSheet(options) {
     failed: results.filter((result) => result.status === "failed").length,
     results,
   };
+}
+
+export async function repairMissingStoreLogos() {
+  await mkdir(LOGO_UPLOAD_DIRECTORY, { recursive: true });
+  const [stores] = await db.execute(
+    "SELECT id, slug, website_url, affiliate_url, logo_url FROM stores WHERE is_active = 1",
+  );
+  let repaired = 0;
+  let present = 0;
+
+  for (const store of stores) {
+    const filename = String(store.logo_url || "").match(/\/uploads\/store-logos\/([^/?#]+)/i)?.[1];
+    if (filename && existsSync(path.join(LOGO_UPLOAD_DIRECTORY, filename))) {
+      present += 1;
+      continue;
+    }
+
+    const localUrl = await resolveStoreLogoUrl({
+      imageInstruction: "",
+      websiteUrl: store.website_url,
+      affiliateUrl: store.affiliate_url,
+      slug: store.slug,
+      existingLogoUrl: "",
+    });
+
+    if (!localUrl) {
+      console.warn(`No logo source found for ${store.slug}.`);
+      continue;
+    }
+
+    await db.execute("UPDATE stores SET logo_url=? WHERE id=?", [localUrl, store.id]);
+    repaired += 1;
+    console.log(`Repaired ${store.slug} -> ${localUrl}`);
+  }
+
+  console.log(`Store logos: ${repaired} repaired, ${present} already on disk.`);
+  return repaired;
 }

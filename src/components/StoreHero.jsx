@@ -11,19 +11,8 @@ export default function StoreHero({ storeName = "IUGA", logoSrc, storeUrl = "htt
   return (
     <section className="relative w-full overflow-hidden bg-stone-50 pb-6 pt-4 sm:pb-8">
       
-      {/* ================= 1. SECTION BACKGROUND IMAGE LAYER ================= */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/images/store_bg.webp"
-          alt="Store environment backdrop canvas texture"
-          fill
-          priority
-          className="object-cover object-center pointer-events-none select-none opacity-40"
-          sizes="100vw"
-        />
-        {/* Soft layout bleed protection overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-white/90 via-transparent to-white/95" />
-      </div>
+      <div className="absolute inset-0 z-0 bg-gradient-to-b from-[#EAF7EF] via-stone-50 to-white" />
+      <div className="absolute inset-0 z-0 opacity-40 bg-[radial-gradient(circle_at_top_right,#c8e6c9_0%,transparent_42%),radial-gradient(circle_at_bottom_left,#e7e5e4_0%,transparent_38%)]" />
 
       <div className="max-w-7xl mx-auto px-5 relative z-10 space-y-4 sm:space-y-6">
         
@@ -62,7 +51,11 @@ export default function StoreHero({ storeName = "IUGA", logoSrc, storeUrl = "htt
               {logoSrc ? (
                 <img
                   src={logoSrc}
-                  alt={`${storeName} official storefront network token`}
+                  alt={`${storeName} logo`}
+                  width={160}
+                  height={160}
+                  decoding="async"
+                  fetchPriority="high"
                   className="object-contain max-h-[85%] max-w-[85%]"
                 />
               ) : (
@@ -158,19 +151,11 @@ export default function StoreHero({ storeName = "IUGA", logoSrc, storeUrl = "htt
               <div className="relative w-32 h-full flex-shrink-0 self-end -mr-2 -mb-2">
 
                 <Image
-
                   src="/images/tree-on-hand.webp"
-
-                  alt="Reforestation match progress counter asset visual"
-
+                  alt=""
                   width={140}
-
                   height={140}
-
-                  priority
-
                   className="object-contain object-bottom select-none pointer-events-none"
-
                 />
 
               </div>

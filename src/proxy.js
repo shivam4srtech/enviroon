@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 const storeCache = new Map();
-const CACHE_TTL_MS = 120 * 1000;
+const CACHE_TTL_MS = 5 * 60 * 1000;
 const RESERVED_SUBDOMAINS = new Set(["www", "backend", "admin", "api", "static", "assets"]);
 
 function withoutTrailingSlash(value) {
@@ -155,18 +155,11 @@ export async function proxy(request) {
   const subdomain = storeSubdomainFromHost(hostname);
   if (!subdomain) return NextResponse.next();
 
-  const storeData = await fetchStoreData(subdomain);
-  if (!storeData?.slug) {
-    const missingUrl = request.nextUrl.clone();
-    missingUrl.pathname = "/stores/__missing_store__";
-    return NextResponse.rewrite(missingUrl);
-  }
-
   if (pathname !== "/" && pathname !== "") {
-    return NextResponse.redirect(new URL(`https://${storeData.slug}.${baseDomain}/`), 301);
+    return NextResponse.redirect(new URL(`https://${subdomain}.${baseDomain}/`), 301);
   }
 
-  url.pathname = `/stores/${storeData.slug}`;
+  url.pathname = `/stores/${subdomain}`;
   return NextResponse.rewrite(url);
 }
 

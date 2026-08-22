@@ -28,6 +28,7 @@ function normalizeHeading(value = "") {
 
   switch (normalized) {
     case "about":
+    case "aboutstore":
       return "about";
     case "moreaboutstore":
       return "moreAboutStore";

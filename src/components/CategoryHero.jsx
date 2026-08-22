@@ -12,11 +12,11 @@ export default function CategoryHero({ categoryTitle = "Coupons & Deals" }) {
       {/* Absolute image overlay mapped inside the section container to replicate image_fa2e3f.jpg */}
       <Image
         src="/images/category_banner.webp"
-        alt="Eco-friendly shopping bag background banner"
+        alt=""
         fill
-        priority
+        quality={50}
         className="z-0 object-contain object-right-bottom select-none pointer-events-none hidden sm:block"
-        sizes="100vw"
+        sizes="(max-width: 640px) 0px, 50vw"
       />
 
       {/* Main Structural Content Box */}

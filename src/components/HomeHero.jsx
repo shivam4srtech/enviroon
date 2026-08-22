@@ -1,24 +1,22 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Play, TreePine, Users, Globe } from "lucide-react";
-import { GiThreeLeaves } from "react-icons/gi";
+import { Play, TreePine, Users, Globe, Leaf } from "lucide-react";
 
 export default function HomeHero() {
   return (
     <section className="relative w-full min-h-[400px] sm:min-h-[400px] flex items-center pt-24 pb-16 overflow-hidden bg-[#F7F9F6] mt-16">
       
       {/* ================= 1. FULL-BLEED BACKGROUND IMAGE LAYER ================= */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 hidden lg:block">
         <Image
           src="/images/banner.webp"
-          alt="Enviroon Ecosystem Hand-holding seedling illustration background"
+          alt=""
           fill
           priority
-          className="object-cover object-center lg:object-right select-none pointer-events-none"
-          sizes="100vw"
+          quality={55}
+          className="object-cover object-right select-none pointer-events-none"
+          sizes="(max-width: 1023px) 0px, 100vw"
         />
         
         {/* Responsive Content Readability Masks */}
@@ -39,7 +37,7 @@ export default function HomeHero() {
               You Shop.<br />
               <span className="text-[#1F7A4D] inline-flex items-center gap-2">
                 We Plant.
-               <GiThreeLeaves />
+               <Leaf className="w-8 h-8 sm:w-10 sm:h-10" />
               </span>
             </h1>
             

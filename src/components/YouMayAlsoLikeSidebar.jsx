@@ -27,10 +27,12 @@ export default function YouMayAlsoLikeSidebar({ stores = [] }) {
             <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-stone-200/70 bg-white flex items-center justify-center p-2.5 transition-all duration-200 shadow-3xs group-hover:border-[var(--color-primary-green)] group-hover:shadow-xs">
               {store.logo_url ? (
                 <img
-                  width={100}
-                  height={100}
+                  width={48}
+                  height={48}
                   src={store.logo_url}
                   alt={`${store.name} brand emblem`}
+                  loading="lazy"
+                  decoding="async"
                   className="max-w-full max-h-full object-contain transition-transform duration-200 group-hover:scale-105"
                   onError={(e) => {
                     e.target.style.display = "none";

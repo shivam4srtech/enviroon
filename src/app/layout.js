@@ -3,13 +3,26 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { siteAssetUrl, siteUrl } from "@/lib/site";
+import { indexableRobots } from "@/lib/seo";
 
 const montserrat = Montserrat({ 
   subsets: ['latin'],
   variable: '--font-montserrat',
-  weight: ['300', '400', '500', '600', '700', '800'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
 });
+
+function backendOrigin() {
+  const raw =
+    process.env.NEXT_PUBLIC_PUBLIC_ASSET_URL ||
+    process.env.NEXT_PUBLIC_BACKEND_URL ||
+    "https://backend.enviroon.com";
+  try {
+    return new URL(raw).origin;
+  } catch {
+    return "https://backend.enviroon.com";
+  }
+}
 
 
 
@@ -23,18 +36,7 @@ export const metadata = {
   description: "Save money while saving the planet. Enviroon brings you verified discount codes, tech deals, and eco-friendly shopping vouchers that automatically fund global reforestation with every checkout.",
   
   // 2. Fundamental Search Engine Indexing Guidelines
-  robots: {
-    index: true,
-    follow: true,
-    nocache: false, //kepp it false
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  robots: indexableRobots,
 
   // 3. Global Discovery & Context Engineering
   keywords: [
@@ -94,10 +96,16 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className="scroll-smooth">
-    
-     
-      <body className={`${montserrat.variable} font-montserrat antialiased selection:bg-[#1F7A4D] selection:text-white`}>
+      className={`${montserrat.variable} scroll-smooth`}>
+      <head>
+        <meta
+          name="robots"
+          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        />
+        <link rel="preconnect" href={backendOrigin()} />
+        <link rel="dns-prefetch" href={backendOrigin()} />
+      </head>
+      <body className={`${montserrat.className} antialiased selection:bg-[#1F7A4D] selection:text-white`}>
         <Header/>
           {children}
         <Footer/>

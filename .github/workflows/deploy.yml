@@ -20,8 +20,18 @@ jobs:
           script: |
             cd /home/enviroon/public_html/frontend
 
+            UPLOADS_DIR=backend/src/public/uploads
+            UPLOADS_BACKUP=/home/enviroon/persistent-uploads
+            mkdir -p "$UPLOADS_BACKUP"
+            if [ -d "$UPLOADS_DIR" ]; then
+              cp -a "$UPLOADS_DIR"/. "$UPLOADS_BACKUP"/
+            fi
+
             git fetch origin
             git reset --hard origin/main
+
+            mkdir -p "$UPLOADS_DIR"
+            cp -a "$UPLOADS_BACKUP"/. "$UPLOADS_DIR"/
 
             npm install
             npm run build
@@ -31,6 +41,7 @@ jobs:
 
             # Run database migrations
             npm run db:migrate
+            npm run db:repair-logos
             cd ..
 
             pm2 restart enviroon-frontend || pm2 start npm --name enviroon-frontend -- start

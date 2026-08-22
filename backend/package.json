@@ -7,6 +7,7 @@
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "db:migrate": "node src/scripts/migrate.js",
+    "db:repair-logos": "node src/scripts/repairStoreLogos.js",
     "db:seed": "node src/scripts/seed.js",
     "db:setup": "npm run db:migrate && npm run db:seed",
     "check": "node --check src/server.js"

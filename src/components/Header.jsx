@@ -8,7 +8,6 @@ import { mainSitePath } from "@/lib/mainSiteUrls";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
 
   // Unified Single Data Structure for Global Route Maintenance
@@ -19,19 +18,6 @@ export default function Header() {
     { name: "Blog", href: mainSitePath("/blogs"), path: "/blogs" },
     { name: "Contact", href: mainSitePath("/contact"), path: "/contact" },
   ];
-
-  // Handle glassmorphism effect on scroll
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   // Block body document scrolling safely when mobile flyout overlay dashboard is triggered
   useEffect(() => {
@@ -46,13 +32,7 @@ export default function Header() {
   }, [isOpen]);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-[#EAF7EF]/80 backdrop-blur-md shadow-sm "
-          : "bg-transparent"
-      }`}
-    >
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[#EAF7EF]/90 backdrop-blur-md shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 ">
           
