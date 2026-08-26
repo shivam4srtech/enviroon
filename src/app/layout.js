@@ -34,6 +34,15 @@ export const metadata = {
     template: "%s"
   },
   description: "Save money while saving the planet. Enviroon brings you verified discount codes, tech deals, and eco-friendly shopping vouchers that automatically fund global reforestation with every checkout.",
+
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon.png", type: "image/png", sizes: "32x32" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: "/favicon.ico",
+  },
   
   // 2. Fundamental Search Engine Indexing Guidelines
   robots: indexableRobots,
@@ -62,7 +71,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: siteAssetUrl("/og-default.jpg"), // Replace with your real public assets route
+        url: siteAssetUrl("/og-default.jpg"),
         width: 1200,
         height: 630,
         alt: "Enviroon - Smart Coupon Codes That Plant Trees",
@@ -77,7 +86,7 @@ export const metadata = {
     description: "Shop your favorite stores, unlock massive premium discount codes, and offset your carbon footprint in real-time. Join the circular retail revolution.",
     site: "@EnviroonOfficial",
     creator: "@EnviroonOfficial",
-    images: [siteAssetUrl("/twitter-card.jpg")], // Replace with your real public assets route
+    images: [siteAssetUrl("/twitter-card.jpg")],
   },
 
   // 6. Verification Portals for Search Consoles

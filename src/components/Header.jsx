@@ -3,8 +3,9 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Leaf, ArrowRight } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { mainSitePath } from "@/lib/mainSiteUrls";
+import BrandLogo from "@/components/BrandLogo";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -38,9 +39,7 @@ export default function Header() {
           
           {/* Logo Identity Segment */}
           <Link href={mainSitePath("/")} className="flex items-center space-x-2 flex-shrink-0 group">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#1F7A4D] group-hover:bg-[#0B3D2E] flex items-center justify-center shadow-md shadow-[#1F7A4D]/20 transition-colors duration-300">
-              <Leaf className="w-4 h-4 sm:w-5 sm:h-5 text-white transform group-hover:rotate-12 transition-transform duration-300" />
-            </div>
+            <BrandLogo size="md" priority />
             <span className="text-lg sm:text-xl font-bold text-[#0B3D2E] tracking-tight">
               Envir<span className="text-[#1F7A4D] group-hover:text-[#0B3D2E] transition-colors duration-300">oon</span>
             </span>

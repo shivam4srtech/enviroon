@@ -1,5 +1,6 @@
 import React from "react";
-import { Leaf, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
 
 function LinkedInIcon({ className }) {
   return (
@@ -38,9 +39,7 @@ export default function Footer() {
           {/* Brand Info & Newsletter */}
           <div className="lg:col-span-4 space-y-6">
             <div className="flex items-center space-x-2">
-              <div className="w-10 h-10 rounded-xl bg-[#1F7A4D] flex items-center justify-center">
-                <Leaf className="w-5 h-5 text-white" />
-              </div>
+              <BrandLogo size="md" />
               <span className="text-xl font-bold text-white tracking-tight">
                 Envir<span className="text-[#1F7A4D]">oon</span>
               </span>

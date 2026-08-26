@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { blogData, relatedPosts, tableOfContentsData } from '../../../data/blogData';
 import { getBlog } from '@/lib/backend';
 import { withIndexableMetadata } from '@/lib/seo';
-import { siteUrl } from '@/lib/site';
+import { siteAssetUrl, siteUrl } from '@/lib/site';
 
 // Reusable Subcomponent Imports
 import BlogHero from '../../../components/blog/BlogHero';
@@ -122,7 +122,7 @@ export default async function BlogDetailPage({ params }) {
       "name": "Enviroon",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://enviroon.com/logo.png"
+        "url": siteAssetUrl("/logo.png")
       }
     },
     "mainEntityOfPage": {
