@@ -4,24 +4,17 @@ Standalone admin backend for dynamic categories, stores, and coupons. It provide
 
 ## Setup
 
-Requirements: Node.js 20+ and MySQL 8+.
+Requirements: Node.js 20.9+ (for the full project) and MySQL 8+.
 
-```powershell
-cd backend
-Copy-Item .env.example .env
-npm install
+Follow the [root setup instructions](../README.md#getting-started) to install dependencies, create the development database, and configure `backend/.env` and the frontend's `.env.local`. Then, from the backend directory:
+
+```bash
 npm run db:migrate
 npm run db:seed
 npm run dev
 ```
 
-Create the database before migrating:
-
-```sql
-CREATE DATABASE enviroon CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
-
-Update `.env` with the MySQL credentials and replace the example admin password. Opening `http://localhost:4000` redirects to the management area under `/admin`.
+Only seed a development database. Set matching admin credentials in both environment files. Opening `http://localhost:4000` redirects to the management area under `/admin`.
 
 ## Local, LAN, and live URL settings
 
@@ -70,7 +63,7 @@ The store CRUD mirrors the single-store page data: hero summary, rich about cont
 ## Routes
 
 - `GET /api/categories`, `/api/stores`, and `/api/coupons`
-- All `/api` requests require Basic authentication.
+- All `/api` requests use Basic authentication when admin credentials are configured (required in production; authentication is bypassed in development if both credentials are unset).
 - `POST`, `PUT`, and `DELETE` are available on `/api/:resource`.
 - CRUD templates under `/admin/categories`, `/admin/stores`, and `/admin/coupons`
 
@@ -86,3 +79,4 @@ API filters include `?active=1`, `?q=search`, `?category=category-slug`, and cou
 The backend deliberately remains separate from the Next.js app. The existing frontend can migrate from hardcoded arrays to these JSON endpoints one component at a time.
 
 `npm run db:seed` loads a complete idempotent development catalog with 8 categories, 10 fully populated stores, 20 active coupons, category relationships, and 3 FAQs per store. Use `npm run db:setup` to migrate and seed in one command.
+

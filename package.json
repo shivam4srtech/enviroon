@@ -2,6 +2,16 @@
   "name": "enviroon",
   "version": "0.1.0",
   "private": true,
+  "description": "Eco-conscious shopping, coupon discovery, and environmental project storefront.",
+  "license": "MIT",
+  "homepage": "https://enviroon.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shivam4srtech/enviroon.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shivam4srtech/enviroon/issues"
+  },
   "scripts": {
     "dev": "next dev",
     "dev:backend": "npm --prefix backend run dev",

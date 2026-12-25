@@ -2,6 +2,17 @@
   "name": "enviroon-backend",
   "version": "1.0.0",
   "private": true,
+  "description": "Enviroon catalog management, admin interface, and authenticated MySQL-backed API.",
+  "license": "MIT",
+  "homepage": "https://enviroon.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shivam4srtech/enviroon.git",
+    "directory": "backend"
+  },
+  "bugs": {
+    "url": "https://github.com/shivam4srtech/enviroon/issues"
+  },
   "type": "module",
   "scripts": {
     "dev": "node --watch src/server.js",
